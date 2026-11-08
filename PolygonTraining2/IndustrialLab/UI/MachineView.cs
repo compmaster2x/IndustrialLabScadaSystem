@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using IndustrialLab.Machines;
+
+namespace PolygonTraining2.IndustrialLab.UI
+{
+    public partial class MachineView : UserControl
+    {
+        private Machine machine; // Reference to the associated machine
+        public MachineView()
+        {
+            InitializeComponent();
+        }
+
+        public MachineView(Machine machine) // Constructor that takes a Machine object as a parameter
+        {
+            InitializeComponent();
+            
+            this.machine = machine; // Store the reference to the associated machine
+
+            lblName.Text = machine.Name;
+            lblStatus.Text = machine.Status;
+            this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
+        }
+
+
+        private void MachineView_DoubleClick(object sender, EventArgs e)
+        {
+            if (machine is Furnace furnace)
+            {
+                FurnaceWindow window = new FurnaceWindow(furnace); // Create a new FurnaceWindow and pass the associated furnace to it
+                window.Show();
+            }
+        }
+    }
+}

@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using IndustrialLab.Machines;
+
+namespace PolygonTraining2.IndustrialLab.UI
+{
+    
+    public partial class FurnaceWindow : Form
+    {
+        private Furnace furnace;
+        public FurnaceWindow()
+        {   
+            InitializeComponent();
+        }
+
+        public FurnaceWindow(Furnace furnace)
+        {
+            InitializeComponent();
+
+            this.furnace = furnace; // Store the reference to the associated furnace
+
+            lblName.Text = furnace.Name;
+            lblStatus.Text = furnace.Status;
+        }
+
+
+
+        
+    }
+}
