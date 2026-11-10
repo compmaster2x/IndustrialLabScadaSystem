@@ -30,8 +30,18 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblStatus.Text = furnace.Status;
         }
 
+        private void btnStart_Click(object sender, EventArgs e)
+        {
+            furnace.Start();
+            lblStatus.Text = furnace.Status;
+        }
+
+        private void btnStop_Click(object sender, EventArgs e)
+        {
+            furnace.Stop();
+            lblStatus.Text = furnace.Status;
+        }
 
 
-        
     }
 }

@@ -8,7 +8,7 @@ namespace PolygonTraining2
 {
     public partial class mainForm : Form
     {
-        private int furnaceCount = 0;
+        private int furnaceCount = 0; // Counter for the number of furnaces created
 
         public mainForm()
         {
@@ -16,42 +16,42 @@ namespace PolygonTraining2
             
         }
 
-        private void equipmentList_MouseDown(object sender, MouseEventArgs e)
+        private void equipmentList_MouseDown(object sender, MouseEventArgs e) // Event handler for mouse down on the equipment list
         {
-            if (equipmentList.SelectedItem != null)
+            if (equipmentList.SelectedItem != null) // Check if an item is selected in the equipment list
             {
-                equipmentList.DoDragDrop(
-                    equipmentList.SelectedItem,
-                    DragDropEffects.Copy
+                equipmentList.DoDragDrop( // Start a drag-and-drop operation with the selected item
+                    equipmentList.SelectedItem, // The data to be dragged (the selected item)
+                    DragDropEffects.Copy // The allowed effect for the drag-and-drop operation (copy in this case)
                 );
             }
         }
 
-        private void mainWorkspace_DragEnter(object sender, DragEventArgs e)
+        private void mainWorkspace_DragEnter(object sender, DragEventArgs e) // Event handler for drag enter on the main workspace
         {
-            e.Effect = DragDropEffects.Copy;
+            e.Effect = DragDropEffects.Copy; // Set the effect to copy when an item is dragged into the main workspace
         }
 
-        private void mainWorkspace_DragDrop(object sender, DragEventArgs e)
+        private void mainWorkspace_DragDrop(object sender, DragEventArgs e) // Event handler for drag drop on the main workspace
         {
-            if (e.Data.GetDataPresent(typeof(string)))
+            if (e.Data.GetDataPresent(typeof(string))) // Check if the dragged data is of type string
             {
-                string equipment = (string)e.Data.GetData(typeof(string));
+                string equipment = (string)e.Data.GetData(typeof(string)); // Get the dragged equipment name
 
-                if (equipment == "Furnace")
+                if (equipment == "Furnace") // Check if the dragged equipment is a furnace
                 {
-                    furnaceCount++;
+                    furnaceCount++; // Increment the furnace count
 
-                    Furnace furnace = new Furnace($"Furnace {furnaceCount:00}");
+                    Furnace furnace = new Furnace($"Furnace {furnaceCount:00}"); // Create a new furnace instance with a unique name based on the count
 
-                    MachineView furnaceView = new MachineView(furnace);
+                    MachineView furnaceView = new MachineView(furnace); // Create a new MachineView for the furnace
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y)); // Convert the drop point from screen coordinates to client coordinates of the main workspace
 
-                    furnaceView.Location = location;
+                    furnaceView.Location = location; // Set the location of the furnace view to the drop point
 
-                    mainWorkspace.Controls.Add(furnaceView);
-                    furnaceView.BringToFront();
+                    mainWorkspace.Controls.Add(furnaceView); // Add the furnace view to the main workspace controls
+                    furnaceView.BringToFront(); // Bring the furnace view to the front of the main workspace controls
                 }
             }
         }
@@ -60,3 +60,6 @@ namespace PolygonTraining2
 
     }
 }
+
+
+//checkpoint1

@@ -80,6 +80,7 @@
             btnStart.TabIndex = 1;
             btnStart.Text = "button1";
             btnStart.UseVisualStyleBackColor = true;
+            btnStart.Click += btnStart_Click;
             // 
             // btnStop
             // 
@@ -89,6 +90,7 @@
             btnStop.TabIndex = 1;
             btnStop.Text = "button1";
             btnStop.UseVisualStyleBackColor = true;
+            btnStop.Click += btnStop_Click;
             // 
             // FurnaceWindow
             // 

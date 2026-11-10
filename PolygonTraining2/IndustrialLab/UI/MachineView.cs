@@ -24,7 +24,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             InitializeComponent();
             
             this.machine = machine; // Store the reference to the associated machine
-
+            machine.StatusChanged += Machine_StatusChanged;
             lblName.Text = machine.Name;
             lblStatus.Text = machine.Status;
             this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
@@ -39,5 +39,14 @@ namespace PolygonTraining2.IndustrialLab.UI
                 window.Show();
             }
         }
+
+
+        private void Machine_StatusChanged(object sender, EventArgs e)
+        {
+            lblStatus.Text = machine.Status;
+        }
+
+
+
     }
 }
