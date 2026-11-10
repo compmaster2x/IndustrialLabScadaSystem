@@ -34,6 +34,9 @@
             lblFuel = new Label();
             btnStart = new Button();
             btnStop = new Button();
+            trkTargetTemperature = new TrackBar();
+            lblTargetTemperature = new Label();
+            ((System.ComponentModel.ISupportInitialize)trkTargetTemperature).BeginInit();
             SuspendLayout();
             // 
             // lblName
@@ -66,7 +69,7 @@
             // lblFuel
             // 
             lblFuel.AutoSize = true;
-            lblFuel.Location = new Point(84, 157);
+            lblFuel.Location = new Point(84, 210);
             lblFuel.Name = "lblFuel";
             lblFuel.Size = new Size(50, 20);
             lblFuel.TabIndex = 0;
@@ -76,9 +79,9 @@
             // 
             btnStart.Location = new Point(59, 317);
             btnStart.Name = "btnStart";
-            btnStart.Size = new Size(75, 23);
+            btnStart.Size = new Size(92, 40);
             btnStart.TabIndex = 1;
-            btnStart.Text = "button1";
+            btnStart.Text = "start";
             btnStart.UseVisualStyleBackColor = true;
             btnStart.Click += btnStart_Click;
             // 
@@ -86,17 +89,42 @@
             // 
             btnStop.Location = new Point(59, 363);
             btnStop.Name = "btnStop";
-            btnStop.Size = new Size(75, 23);
+            btnStop.Size = new Size(92, 42);
             btnStop.TabIndex = 1;
-            btnStop.Text = "button1";
+            btnStop.Text = "stop";
             btnStop.UseVisualStyleBackColor = true;
             btnStop.Click += btnStop_Click;
+            // 
+            // trkTargetTemperature
+            // 
+            trkTargetTemperature.LargeChange = 50;
+            trkTargetTemperature.Location = new Point(303, 121);
+            trkTargetTemperature.Maximum = 1000;
+            trkTargetTemperature.Minimum = 200;
+            trkTargetTemperature.Name = "trkTargetTemperature";
+            trkTargetTemperature.Size = new Size(104, 45);
+            trkTargetTemperature.SmallChange = 10;
+            trkTargetTemperature.TabIndex = 2;
+            trkTargetTemperature.TickFrequency = 100;
+            trkTargetTemperature.Value = 800;
+            trkTargetTemperature.Scroll += trkTargetTemperature_Scroll;
+            // 
+            // lblTargetTemperature
+            // 
+            lblTargetTemperature.AutoSize = true;
+            lblTargetTemperature.Location = new Point(477, 124);
+            lblTargetTemperature.Name = "lblTargetTemperature";
+            lblTargetTemperature.Size = new Size(52, 20);
+            lblTargetTemperature.TabIndex = 3;
+            lblTargetTemperature.Text = "800 °C";
             // 
             // FurnaceWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(lblTargetTemperature);
+            Controls.Add(trkTargetTemperature);
             Controls.Add(btnStop);
             Controls.Add(btnStart);
             Controls.Add(lblFuel);
@@ -105,6 +133,7 @@
             Controls.Add(lblName);
             Name = "FurnaceWindow";
             Text = "FurnaceWindow";
+            ((System.ComponentModel.ISupportInitialize)trkTargetTemperature).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -117,5 +146,7 @@
         private Label lblFuel;
         private Button btnStart;
         private Button btnStop;
+        private TrackBar trkTargetTemperature;
+        private Label lblTargetTemperature;
     }
 }

@@ -47,5 +47,13 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+
+        private void trkTargetTemperature_Scroll(object sender, EventArgs e)
+        {
+            lblTargetTemperature.Text = $"{trkTargetTemperature.Value} °C";
+        }
+
+
+
     }
 }
