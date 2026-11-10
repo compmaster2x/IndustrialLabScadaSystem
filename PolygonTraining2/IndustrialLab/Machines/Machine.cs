@@ -15,7 +15,7 @@
             set
             {
                 status = value;
-                StatusChanged?.Invoke(this, EventArgs.Empty);
+                StatusChanged?.Invoke(this, EventArgs.Empty); // Raise the StatusChanged event whenever the status is updated
             }
         }
 

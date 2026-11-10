@@ -28,18 +28,22 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             lblName.Text = furnace.Name;
             lblStatus.Text = furnace.Status;
+            lblFuel.Text = $"{furnace.Fuel} %";
         }
 
         private void btnStart_Click(object sender, EventArgs e)
         {
             furnace.Start();
             lblStatus.Text = furnace.Status;
+            lblTemperature.Text = "800 Cdeg"; 
+            
         }
 
         private void btnStop_Click(object sender, EventArgs e)
         {
             furnace.Stop();
             lblStatus.Text = furnace.Status;
+            lblTemperature.Text = "0 Cdeg";
         }
 
 
