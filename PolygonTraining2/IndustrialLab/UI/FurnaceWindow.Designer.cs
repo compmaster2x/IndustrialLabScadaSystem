@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             lblName = new Label();
             lblStatus = new Label();
             lblTemperature = new Label();
@@ -36,6 +37,7 @@
             btnStop = new Button();
             trkTargetTemperature = new TrackBar();
             lblTargetTemperature = new Label();
+            timerTemperature = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)trkTargetTemperature).BeginInit();
             SuspendLayout();
             // 
@@ -118,6 +120,11 @@
             lblTargetTemperature.TabIndex = 3;
             lblTargetTemperature.Text = "800 °C";
             // 
+            // timerTemperature
+            // 
+            timerTemperature.Interval = 1000;
+            timerTemperature.Tick += timerTemperature_Tick;
+            // 
             // FurnaceWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -148,5 +155,6 @@
         private Button btnStop;
         private TrackBar trkTargetTemperature;
         private Label lblTargetTemperature;
+        private System.Windows.Forms.Timer timerTemperature;
     }
 }

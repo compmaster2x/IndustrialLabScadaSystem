@@ -15,6 +15,7 @@ namespace PolygonTraining2.IndustrialLab.UI
     public partial class FurnaceWindow : Form
     {
         private Furnace furnace;
+        private int currentTemperature = 20;
         public FurnaceWindow()
         {   
             InitializeComponent();
@@ -35,15 +36,17 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             furnace.Start();
             lblStatus.Text = furnace.Status;
-            lblTemperature.Text = "800 Cdeg"; 
-            
+            //lblTemperature.Text = "800 Cdeg";
+            currentTemperature = 20;
+            timerTemperature.Start();
         }
 
         private void btnStop_Click(object sender, EventArgs e)
         {
             furnace.Stop();
             lblStatus.Text = furnace.Status;
-            lblTemperature.Text = "0 Cdeg";
+            //lblTemperature.Text = "0 Cdeg";
+            timerTemperature.Stop();
         }
 
 
@@ -52,6 +55,21 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             lblTargetTemperature.Text = $"{trkTargetTemperature.Value} °C";
         }
+
+        private void timerTemperature_Tick(object sender, EventArgs e)
+        {
+            if (currentTemperature < trkTargetTemperature.Value)
+            {
+                currentTemperature = Math.Min(currentTemperature + 10, trkTargetTemperature.Value);
+            }
+            else if (currentTemperature > trkTargetTemperature.Value)
+            {
+                currentTemperature = Math.Max(currentTemperature - 10, trkTargetTemperature.Value);
+            }
+
+            lblTemperature.Text = $"{currentTemperature} °C";
+        }
+
 
 
 
