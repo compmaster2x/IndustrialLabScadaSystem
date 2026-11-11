@@ -16,6 +16,8 @@ namespace PolygonTraining2.IndustrialLab.UI
     {
         private Furnace furnace;
         private int currentTemperature = 20;
+        private int fuelConsumption;
+        private int mode = 1;
         public FurnaceWindow()
         {   
             InitializeComponent();
@@ -58,6 +60,8 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void timerTemperature_Tick(object sender, EventArgs e)
         {
+
+            
             if (currentTemperature < trkTargetTemperature.Value)
             {
                 currentTemperature = Math.Min(currentTemperature + 10, trkTargetTemperature.Value);
@@ -68,7 +72,45 @@ namespace PolygonTraining2.IndustrialLab.UI
             }
 
             lblTemperature.Text = $"{currentTemperature} °C";
+
+
+            if (currentTemperature < trkTargetTemperature.Value)
+            {
+                
+                if (currentTemperature < 300)
+                {
+                    fuelConsumption = 1;
+                    mode = 1;
+                }
+                    
+                else if (currentTemperature < 500)
+                {
+                    fuelConsumption = 2;
+                    mode = 2;
+                }
+                    
+                else
+                {
+                    fuelConsumption = 3;
+                    mode = 3;
+                }
+                    
+            }
+            else if (currentTemperature == trkTargetTemperature.Value)
+            {
+                fuelConsumption = mode;
+            }
+            else
+            {
+                fuelConsumption = 0;
+            }
+
+            furnace.Fuel = Math.Max(0, furnace.Fuel - fuelConsumption);
+            lblFuel.Text = $"{furnace.Fuel} %";
         }
+
+
+
 
 
 
