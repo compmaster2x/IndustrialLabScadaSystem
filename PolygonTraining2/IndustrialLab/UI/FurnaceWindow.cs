@@ -37,7 +37,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             furnace.Start();
             lblStatus.Text = furnace.Status;
             //lblTemperature.Text = "800 Cdeg";
-            currentTemperature = 20;
+            
             timerTemperature.Start();
         }
 
