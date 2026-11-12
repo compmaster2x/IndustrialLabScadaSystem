@@ -38,6 +38,11 @@ namespace PolygonTraining2.IndustrialLab.UI
                 FurnaceWindow window = new FurnaceWindow(furnace); // Create a new FurnaceWindow and pass the associated furnace to it
                 window.Show();
             }
+            else if (machine is Crusher crusher)
+            {
+                CrusherWindow window = new CrusherWindow(crusher);
+                window.Show();
+            }
         }
 
 

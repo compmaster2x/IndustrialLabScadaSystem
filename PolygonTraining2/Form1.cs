@@ -8,12 +8,13 @@ namespace PolygonTraining2
 {
     public partial class mainForm : Form
     {
-        private int furnaceCount = 0; // Counter for the number of furnaces created
+        private int furnaceCount = 0;
+        private int crusherCount = 0;
 
         public mainForm()
         {
             InitializeComponent();
-            
+
         }
 
         private void equipmentList_MouseDown(object sender, MouseEventArgs e) // Event handler for mouse down on the equipment list
@@ -53,13 +54,33 @@ namespace PolygonTraining2
                     mainWorkspace.Controls.Add(furnaceView); // Add the furnace view to the main workspace controls
                     furnaceView.BringToFront(); // Bring the furnace view to the front of the main workspace controls
                 }
+                else if (equipment == "Crusher")
+                {
+                    crusherCount++;
+
+                    Crusher crusher = new Crusher($"Crusher {crusherCount:00}");
+
+                    MachineView crusherView = new MachineView(crusher);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    crusherView.Location = location;
+
+                    mainWorkspace.Controls.Add(crusherView);
+                    crusherView.BringToFront();
+                }
+
+
             }
+
         }
 
+        private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
-
+        }
     }
 }
 
 
-//checkpoint7
+//checkpoint8

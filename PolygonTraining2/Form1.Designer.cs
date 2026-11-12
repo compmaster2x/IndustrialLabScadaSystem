@@ -170,6 +170,7 @@
             equipmentList.Name = "equipmentList";
             equipmentList.Size = new Size(169, 1024);
             equipmentList.TabIndex = 1;
+            equipmentList.SelectedIndexChanged += equipmentList_SelectedIndexChanged;
             equipmentList.MouseDown += equipmentList_MouseDown;
             // 
             // lblEquipment
