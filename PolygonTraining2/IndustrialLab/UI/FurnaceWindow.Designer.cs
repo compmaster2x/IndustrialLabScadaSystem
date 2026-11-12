@@ -44,7 +44,7 @@
             // lblName
             // 
             lblName.AutoSize = true;
-            lblName.Location = new Point(371, 27);
+            lblName.Location = new Point(140, 19);
             lblName.Name = "lblName";
             lblName.Size = new Size(50, 20);
             lblName.TabIndex = 0;
@@ -53,7 +53,7 @@
             // lblStatus
             // 
             lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(371, 72);
+            lblStatus.Location = new Point(140, 70);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(50, 20);
             lblStatus.TabIndex = 0;
@@ -79,7 +79,7 @@
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(59, 317);
+            btnStart.Location = new Point(168, 210);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(92, 40);
             btnStart.TabIndex = 1;
@@ -89,7 +89,7 @@
             // 
             // btnStop
             // 
-            btnStop.Location = new Point(59, 363);
+            btnStop.Location = new Point(280, 208);
             btnStop.Name = "btnStop";
             btnStop.Size = new Size(92, 42);
             btnStop.TabIndex = 1;
@@ -100,7 +100,7 @@
             // trkTargetTemperature
             // 
             trkTargetTemperature.LargeChange = 50;
-            trkTargetTemperature.Location = new Point(303, 121);
+            trkTargetTemperature.Location = new Point(168, 121);
             trkTargetTemperature.Maximum = 1000;
             trkTargetTemperature.Minimum = 200;
             trkTargetTemperature.Name = "trkTargetTemperature";
@@ -114,7 +114,7 @@
             // lblTargetTemperature
             // 
             lblTargetTemperature.AutoSize = true;
-            lblTargetTemperature.Location = new Point(477, 124);
+            lblTargetTemperature.Location = new Point(297, 121);
             lblTargetTemperature.Name = "lblTargetTemperature";
             lblTargetTemperature.Size = new Size(52, 20);
             lblTargetTemperature.TabIndex = 3;
@@ -129,7 +129,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(403, 287);
             Controls.Add(lblTargetTemperature);
             Controls.Add(trkTargetTemperature);
             Controls.Add(btnStop);

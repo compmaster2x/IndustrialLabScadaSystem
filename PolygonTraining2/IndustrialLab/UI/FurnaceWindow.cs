@@ -38,7 +38,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             furnace.Start();
             lblStatus.Text = furnace.Status;
-            //lblTemperature.Text = "800 Cdeg";
+            
             
             timerTemperature.Start();
         }
@@ -47,8 +47,8 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             furnace.Stop();
             lblStatus.Text = furnace.Status;
-            //lblTemperature.Text = "0 Cdeg";
-            timerTemperature.Stop();
+            
+            
         }
 
 
@@ -60,8 +60,28 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void timerTemperature_Tick(object sender, EventArgs e)
         {
+            if (furnace.Status == "Stopped" || furnace.Fuel <= 0)
+            {
+                if (currentTemperature > 20)
+                {
+                    currentTemperature = Math.Max(20, currentTemperature - 10);
+                    lblTemperature.Text = $"{currentTemperature} °C";
+                }
+                else
+                {
+                    timerTemperature.Stop();
+                }
 
-            
+                return;
+            }
+            if (furnace.Fuel <= 0)
+            {
+                timerTemperature.Stop();
+                furnace.Stop();
+                lblStatus.Text = furnace.Status;
+                return;
+            }
+
             if (currentTemperature < trkTargetTemperature.Value)
             {
                 currentTemperature = Math.Min(currentTemperature + 10, trkTargetTemperature.Value);
