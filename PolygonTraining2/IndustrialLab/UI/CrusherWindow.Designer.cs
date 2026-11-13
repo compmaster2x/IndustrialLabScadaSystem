@@ -63,7 +63,7 @@
             // lblRawOre
             // 
             lblRawOre.AutoSize = true;
-            lblRawOre.Location = new Point(33, 107);
+            lblRawOre.Location = new Point(33, 91);
             lblRawOre.Name = "lblRawOre";
             lblRawOre.Size = new Size(50, 20);
             lblRawOre.TabIndex = 1;

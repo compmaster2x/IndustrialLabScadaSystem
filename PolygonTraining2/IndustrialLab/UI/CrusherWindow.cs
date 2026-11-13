@@ -26,6 +26,9 @@ namespace PolygonTraining2.IndustrialLab.UI
             InitializeComponent();
             this.crusher = crusher;
             CreateFuelLeds();
+            crusher.LoadOre(50, crusher.OreType);
+
+            lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
         }
 
         private void CreateFuelLeds()
