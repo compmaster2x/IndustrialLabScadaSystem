@@ -27,7 +27,12 @@ namespace PolygonTraining2.IndustrialLab.UI
             this.crusher = crusher;
             CreateFuelLeds();
             crusher.LoadOre(50, crusher.OreType);
+            cmbOreType.Items.Add("Iron Ore");
+            cmbOreType.Items.Add("Copper Ore");
+            cmbOreType.Items.Add("Gold Ore");
+            cmbOreType.Items.Add("Coal");
 
+            cmbOreType.SelectedItem = crusher.OreType;
             lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
         }
 
@@ -45,7 +50,10 @@ namespace PolygonTraining2.IndustrialLab.UI
             }
         }
 
-
+        private void cmbOreType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            crusher.OreType = cmbOreType.SelectedItem.ToString();
+        }
 
 
 

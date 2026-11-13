@@ -119,6 +119,7 @@
             cmbOreType.Name = "cmbOreType";
             cmbOreType.Size = new Size(121, 28);
             cmbOreType.TabIndex = 4;
+            cmbOreType.SelectedIndexChanged += cmbOreType_SelectedIndexChanged;
             // 
             // btnTransport
             // 
