@@ -34,8 +34,12 @@
             lblProcessedOre = new Label();
             progressProcessing = new Label();
             progressBar1 = new ProgressBar();
-            this.btnStart = new Button();
+            btnStart = new Button();
             btnStop = new Button();
+            cmbOreType = new ComboBox();
+            btnTransport = new Button();
+            pnlFuelLeds = new Panel();
+            lblFuel = new Label();
             SuspendLayout();
             // 
             // lblName
@@ -92,12 +96,12 @@
             // 
             // btnStart
             // 
-            this.btnStart.Location = new Point(33, 310);
-            this.btnStart.Name = "btnStart";
-            this.btnStart.Size = new Size(101, 48);
-            this.btnStart.TabIndex = 3;
-            this.btnStart.Text = "button1";
-            this.btnStart.UseVisualStyleBackColor = true;
+            btnStart.Location = new Point(33, 310);
+            btnStart.Name = "btnStart";
+            btnStart.Size = new Size(101, 48);
+            btnStart.TabIndex = 3;
+            btnStart.Text = "button1";
+            btnStart.UseVisualStyleBackColor = true;
             // 
             // btnStop
             // 
@@ -108,14 +112,51 @@
             btnStop.Text = "button1";
             btnStop.UseVisualStyleBackColor = true;
             // 
+            // cmbOreType
+            // 
+            cmbOreType.FormattingEnabled = true;
+            cmbOreType.Location = new Point(131, 118);
+            cmbOreType.Name = "cmbOreType";
+            cmbOreType.Size = new Size(121, 28);
+            cmbOreType.TabIndex = 4;
+            // 
+            // btnTransport
+            // 
+            btnTransport.Location = new Point(376, 140);
+            btnTransport.Name = "btnTransport";
+            btnTransport.Size = new Size(75, 23);
+            btnTransport.TabIndex = 5;
+            btnTransport.Text = "button1";
+            btnTransport.UseVisualStyleBackColor = true;
+            // 
+            // pnlFuelLeds
+            // 
+            pnlFuelLeds.Location = new Point(322, 24);
+            pnlFuelLeds.Name = "pnlFuelLeds";
+            pnlFuelLeds.Size = new Size(35, 180);
+            pnlFuelLeds.TabIndex = 6;
+            // 
+            // lblFuel
+            // 
+            lblFuel.AutoSize = true;
+            lblFuel.Location = new Point(387, 82);
+            lblFuel.Name = "lblFuel";
+            lblFuel.Size = new Size(50, 20);
+            lblFuel.TabIndex = 7;
+            lblFuel.Text = "label1";
+            // 
             // CrusherWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Fuchsia;
             ClientSize = new Size(467, 382);
+            Controls.Add(lblFuel);
+            Controls.Add(pnlFuelLeds);
+            Controls.Add(btnTransport);
+            Controls.Add(cmbOreType);
             Controls.Add(btnStop);
-            Controls.Add(this.btnStart);
+            Controls.Add(btnStart);
             Controls.Add(progressBar1);
             Controls.Add(progressProcessing);
             Controls.Add(lblProcessedOre);
@@ -139,5 +180,9 @@
         private ProgressBar progressBar1;
         private Button btnStart;
         private Button btnStop;
+        private ComboBox cmbOreType;
+        private Button btnTransport;
+        private Panel pnlFuelLeds;
+        private Label lblFuel;
     }
 }

@@ -58,7 +58,7 @@
             Controls.Add(lblStatus);
             Controls.Add(lblName);
             Name = "MachineView";
-            Size = new Size(264, 208);
+            Size = new Size(250, 167);
             ResumeLayout(false);
             PerformLayout();
         }

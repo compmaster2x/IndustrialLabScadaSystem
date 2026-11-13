@@ -6,8 +6,35 @@
         public int ProcessedOre { get; set; } = 0;
         public int ProcessingSpeed { get; set; } = 5;
 
+        public string OreType { get; set; } = "Iron Ore";
+        public int Fuel { get; set; } = 100;
+        public bool IsProcessing { get; set; } = false;
+
         public Crusher(string name) : base(name)
         {
         }
+
+
+        public void LoadOre(int amount, string oreType)
+        {
+            if (oreType == OreType)
+            {
+                RawOre += amount;
+            }
+        }
+
+
+        public void ProcessOre()
+        {
+            if (RawOre > 0 && Fuel > 0)
+            {
+                RawOre--;
+                ProcessedOre += 2;
+                Fuel--;
+            }
+        }
+
+
+
     }
 }
