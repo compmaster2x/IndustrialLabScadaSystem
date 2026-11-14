@@ -7,11 +7,13 @@
         public int ProcessingSpeed { get; set; } = 5;
 
         public string OreType { get; set; } = "Iron Ore";
+        public string ProcessedOreType { get; set; } = "";
         public int Fuel { get; set; } = 100;
         public bool IsProcessing { get; set; } = false;
 
         public Crusher(string name) : base(name)
         {
+            RawOre = 50;
         }
 
 
@@ -30,6 +32,7 @@
             {
                 RawOre--;
                 ProcessedOre += 2;
+                ProcessedOreType = OreType;
                 Fuel--;
             }
         }

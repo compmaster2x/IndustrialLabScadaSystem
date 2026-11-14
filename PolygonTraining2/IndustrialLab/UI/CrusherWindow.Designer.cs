@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             lblName = new Label();
             lblStatus = new Label();
             lblRawOre = new Label();
@@ -40,6 +41,7 @@
             btnTransport = new Button();
             pnlFuelLeds = new Panel();
             lblFuel = new Label();
+            processingTimer2 = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // lblName
@@ -185,5 +187,6 @@
         private Button btnTransport;
         private Panel pnlFuelLeds;
         private Label lblFuel;
+        private System.Windows.Forms.Timer processingTimer2;
     }
 }

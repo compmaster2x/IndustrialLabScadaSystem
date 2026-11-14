@@ -20,13 +20,16 @@ namespace PolygonTraining2.IndustrialLab.UI
     {
         private Crusher crusher;
         private Panel[] fuelLeds = new Panel[10];
+        
+        private int processingProgress = 0;
+
 
         public CrusherWindow(Crusher crusher)
         {
             InitializeComponent();
             this.crusher = crusher;
             CreateFuelLeds();
-            crusher.LoadOre(50, crusher.OreType);
+            UpdateFuelLeds();
             cmbOreType.Items.Add("Iron Ore");
             cmbOreType.Items.Add("Copper Ore");
             cmbOreType.Items.Add("Gold Ore");
@@ -34,6 +37,18 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             cmbOreType.SelectedItem = crusher.OreType;
             lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
+
+
+            
+            processingTimer2.Interval = 100;
+            processingTimer2.Tick += ProcessingTimer2_Tick;
+
+            progressBar1.Minimum = 0;
+            progressBar1.Maximum = 50;
+            progressBar1.Value = 0;
+
+            btnStart.Click += btnStart_Click;
+            btnStop.Click += btnStop_Click;
         }
 
         private void CreateFuelLeds()
@@ -52,11 +67,72 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void cmbOreType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (crusher.ProcessedOre > 0)
+            {
+                cmbOreType.SelectedItem = crusher.OreType;
+                return;
+            }
+
             crusher.OreType = cmbOreType.SelectedItem.ToString();
+
+            lblRawOre.Text = $"Raw Ore: {crusher.OreType}";
+        }
+
+        private void btnStart_Click(object sender, EventArgs e)
+        {
+            if (crusher.RawOre > 0 && crusher.Fuel > 0)
+            {
+                processingProgress = 0;
+                progressBar1.Value = 0;
+                processingTimer2.Start();
+                lblStatus.Text = "Running";
+            }
+        }
+
+        private void btnStop_Click(object sender, EventArgs e)
+        {
+            processingTimer2.Stop();
+            processingProgress = 0;
+            progressBar1.Value = 0;
+            lblStatus.Text = "Stopped";
         }
 
 
+        private void ProcessingTimer2_Tick(object sender, EventArgs e)
+        {
+            processingProgress++;// Increment the processing progress
+            progressBar1.Value = processingProgress; // Update the progress bar value
+            
+            if (processingProgress >= 50) // Check if the processing progress has reached the threshold
+            {
+                crusher.ProcessOre(); // Call the ProcessOre method of the crusher to process the ore
+                UpdateFuelLeds();
+                lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})"; // Update the label to show the current raw ore amount
+                lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})"; // Update the label to show the current processed ore amount
 
+                processingProgress = 0; // Reset the processing progress
+                progressBar1.Value = 0; // Reset the progress bar value
+
+                if (crusher.RawOre <= 0 || crusher.Fuel <= 0) // Check if the crusher has run out of raw ore or fuel
+                {
+                    processingTimer2.Stop(); // Stop the processing timer
+                    lblStatus.Text = "Stopped"; // Update the status label to indicate that processing has stopped  
+                }
+            }
+        }
+
+        private void UpdateFuelLeds()
+        {
+            int activeLeds = crusher.Fuel / 10; // Calculate the number of active LEDs based on the fuel level (assuming each LED represents 10 units of fuel)
+
+            for (int i = 0; i < fuelLeds.Length; i++) // Loop through each LED panel
+            {
+                if (i < activeLeds) // If the current index is less than the number of active LEDs
+                    fuelLeds[i].BackColor = Color.LimeGreen; // Set the LED color to green to indicate active fuel
+                else
+                    fuelLeds[i].BackColor = Color.Gray;     // Set the LED color to gray to indicate inactive fuel
+            }
+        }
 
 
     }
