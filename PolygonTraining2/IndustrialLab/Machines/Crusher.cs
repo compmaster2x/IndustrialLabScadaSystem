@@ -5,7 +5,7 @@
         public int RawOre { get; set; } = 0;
         public int ProcessedOre { get; set; } = 0;
         public int ProcessingSpeed { get; set; } = 5;
-
+        public int SpeedMode { get; set; } = 1;
         public string OreType { get; set; } = "Iron Ore";
         public string ProcessedOreType { get; set; } = "";
         public double Fuel { get; set; } = 100;

@@ -37,9 +37,14 @@ namespace PolygonTraining2.IndustrialLab.UI
             btnTransport.Click += btnTransport_Click;
             cmbOreType.SelectedItem = crusher.OreType;
             lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
+            trackSpeed.Value = crusher.SpeedMode; // Set the trackSpeed value based on the crusher's SpeedMode
+
+            lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})";// Set the label to show the current processed ore amount
+
+            lblSpeed.Text = trackSpeed.Value == 0 ? "ECO" :
+                            trackSpeed.Value == 1 ? "NORMAL" : "TURBO"; // Set the label to show the current speed mode based on the trackSpeed value
 
 
-            
             processingTimer2.Interval = 100;
             processingTimer2.Tick += ProcessingTimer2_Tick;
 
@@ -96,30 +101,6 @@ namespace PolygonTraining2.IndustrialLab.UI
             progressBar1.Value = 0;
             lblStatus.Text = "Stopped";
         }
-
-
-        //private void ProcessingTimer2_Tick(object sender, EventArgs e)
-        //{
-        //    processingProgress++;// Increment the processing progress
-        //    progressBar1.Value = processingProgress; // Update the progress bar value
-
-        //    if (processingProgress >= 50) // Check if the processing progress has reached the threshold
-        //    {
-        //        crusher.ProcessOre(); // Call the ProcessOre method of the crusher to process the ore
-        //        UpdateFuelLeds();
-        //        lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})"; // Update the label to show the current raw ore amount
-        //        lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})"; // Update the label to show the current processed ore amount
-
-        //        processingProgress = 0; // Reset the processing progress
-        //        progressBar1.Value = 0; // Reset the progress bar value
-
-        //        if (crusher.RawOre <= 0 || crusher.Fuel <= 0) // Check if the crusher has run out of raw ore or fuel
-        //        {
-        //            processingTimer2.Stop(); // Stop the processing timer
-        //            lblStatus.Text = "Stopped"; // Update the status label to indicate that processing has stopped  
-        //        }
-        //    }
-        //}
 
 
         private void ProcessingTimer2_Tick(object sender, EventArgs e)
@@ -194,6 +175,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void trackSpeed_Scroll(object sender, EventArgs e)
         {
+            crusher.SpeedMode = trackSpeed.Value; // Update the crusher's SpeedMode based on the trackSpeed value
             switch (trackSpeed.Value)
             {
                 case 0:
