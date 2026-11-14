@@ -127,9 +127,9 @@
             // 
             btnTransport.Location = new Point(376, 140);
             btnTransport.Name = "btnTransport";
-            btnTransport.Size = new Size(75, 23);
+            btnTransport.Size = new Size(79, 40);
             btnTransport.TabIndex = 5;
-            btnTransport.Text = "button1";
+            btnTransport.Text = "trans";
             btnTransport.UseVisualStyleBackColor = true;
             // 
             // pnlFuelLeds

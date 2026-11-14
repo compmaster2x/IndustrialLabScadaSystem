@@ -34,7 +34,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             cmbOreType.Items.Add("Copper Ore");
             cmbOreType.Items.Add("Gold Ore");
             cmbOreType.Items.Add("Coal");
-
+            btnTransport.Click += btnTransport_Click;
             cmbOreType.SelectedItem = crusher.OreType;
             lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
 
@@ -133,6 +133,17 @@ namespace PolygonTraining2.IndustrialLab.UI
                     fuelLeds[i].BackColor = Color.Gray;     // Set the LED color to gray to indicate inactive fuel
             }
         }
+
+        private void btnTransport_Click(object sender, EventArgs e)
+        {
+            crusher.ProcessedOre = 0;
+            crusher.ProcessedOreType = "";
+
+            lblProcessedOre.Text = "Processed Ore: 0";
+
+            cmbOreType.Enabled = true;
+        }
+
 
 
     }
