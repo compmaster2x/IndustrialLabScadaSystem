@@ -44,7 +44,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             processingTimer2.Tick += ProcessingTimer2_Tick;
 
             progressBar1.Minimum = 0;
-            progressBar1.Maximum = 50;
+            //progressBar1.Maximum = 100;
             progressBar1.Value = 0;
 
             btnStart.Click += btnStart_Click;
@@ -98,32 +98,80 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+        //private void ProcessingTimer2_Tick(object sender, EventArgs e)
+        //{
+        //    processingProgress++;// Increment the processing progress
+        //    progressBar1.Value = processingProgress; // Update the progress bar value
+
+        //    if (processingProgress >= 50) // Check if the processing progress has reached the threshold
+        //    {
+        //        crusher.ProcessOre(); // Call the ProcessOre method of the crusher to process the ore
+        //        UpdateFuelLeds();
+        //        lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})"; // Update the label to show the current raw ore amount
+        //        lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})"; // Update the label to show the current processed ore amount
+
+        //        processingProgress = 0; // Reset the processing progress
+        //        progressBar1.Value = 0; // Reset the progress bar value
+
+        //        if (crusher.RawOre <= 0 || crusher.Fuel <= 0) // Check if the crusher has run out of raw ore or fuel
+        //        {
+        //            processingTimer2.Stop(); // Stop the processing timer
+        //            lblStatus.Text = "Stopped"; // Update the status label to indicate that processing has stopped  
+        //        }
+        //    }
+        //}
+
+
         private void ProcessingTimer2_Tick(object sender, EventArgs e)
         {
-            processingProgress++;// Increment the processing progress
-            progressBar1.Value = processingProgress; // Update the progress bar value
-            
-            if (processingProgress >= 50) // Check if the processing progress has reached the threshold
+            processingProgress++;
+            progressBar1.Value = processingProgress;
+
+            int cycleTime = 50;
+            double fuelCost = 1;
+
+            switch (trackSpeed.Value)
             {
-                crusher.ProcessOre(); // Call the ProcessOre method of the crusher to process the ore
+                case 0:
+                    cycleTime = 100;
+                    fuelCost = 0.5;
+                    break;
+
+                case 1:
+                    cycleTime = 50;
+                    fuelCost = 1;
+                    break;
+
+                case 2:
+                    cycleTime = 20;
+                    fuelCost = 2;
+                    break;
+            }
+
+            progressBar1.Maximum = cycleTime;
+
+            if (processingProgress >= cycleTime)
+            {
+                crusher.ProcessOre(fuelCost);
                 UpdateFuelLeds();
-                lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})"; // Update the label to show the current raw ore amount
-                lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})"; // Update the label to show the current processed ore amount
 
-                processingProgress = 0; // Reset the processing progress
-                progressBar1.Value = 0; // Reset the progress bar value
+                lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
+                lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})";
 
-                if (crusher.RawOre <= 0 || crusher.Fuel <= 0) // Check if the crusher has run out of raw ore or fuel
+                processingProgress = 0;
+                progressBar1.Value = 0;
+
+                if (crusher.RawOre <= 0 || crusher.Fuel < fuelCost)
                 {
-                    processingTimer2.Stop(); // Stop the processing timer
-                    lblStatus.Text = "Stopped"; // Update the status label to indicate that processing has stopped  
+                    processingTimer2.Stop();
+                    lblStatus.Text = "Stopped";
                 }
             }
         }
 
         private void UpdateFuelLeds()
         {
-            int activeLeds = crusher.Fuel / 10; // Calculate the number of active LEDs based on the fuel level (assuming each LED represents 10 units of fuel)
+            int activeLeds = (int)(crusher.Fuel / 10); // Calculate the number of active LEDs based on the fuel level (assuming each LED represents 10 units of fuel)
 
             for (int i = 0; i < fuelLeds.Length; i++) // Loop through each LED panel
             {
@@ -143,6 +191,25 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             cmbOreType.Enabled = true;
         }
+
+        private void trackSpeed_Scroll(object sender, EventArgs e)
+        {
+            switch (trackSpeed.Value)
+            {
+                case 0:
+                    lblSpeed.Text = "ECO";
+                    break;
+
+                case 1:
+                    lblSpeed.Text = "NORMAL";
+                    break;
+
+                case 2:
+                    lblSpeed.Text = "TURBO";
+                    break;
+            }
+        }
+
 
 
 

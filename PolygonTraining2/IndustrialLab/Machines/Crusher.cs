@@ -8,7 +8,7 @@
 
         public string OreType { get; set; } = "Iron Ore";
         public string ProcessedOreType { get; set; } = "";
-        public int Fuel { get; set; } = 100;
+        public double Fuel { get; set; } = 100;
         public bool IsProcessing { get; set; } = false;
 
         public Crusher(string name) : base(name)
@@ -26,14 +26,14 @@
         }
 
 
-        public void ProcessOre()
+        public void ProcessOre(double fuelCost)
         {
-            if (RawOre > 0 && Fuel > 0)
+            if (RawOre > 0 && Fuel >= fuelCost)
             {
                 RawOre--;
                 ProcessedOre += 2;
                 ProcessedOreType = OreType;
-                Fuel--;
+                Fuel -= fuelCost;
             }
         }
 

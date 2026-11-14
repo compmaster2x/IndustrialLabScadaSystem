@@ -33,7 +33,7 @@
             lblStatus = new Label();
             lblRawOre = new Label();
             lblProcessedOre = new Label();
-            progressProcessing = new Label();
+            lblSpeed = new Label();
             progressBar1 = new ProgressBar();
             btnStart = new Button();
             btnStop = new Button();
@@ -42,6 +42,8 @@
             pnlFuelLeds = new Panel();
             lblFuel = new Label();
             processingTimer2 = new System.Windows.Forms.Timer(components);
+            trackSpeed = new TrackBar();
+            ((System.ComponentModel.ISupportInitialize)trackSpeed).BeginInit();
             SuspendLayout();
             // 
             // lblName
@@ -80,14 +82,14 @@
             lblProcessedOre.TabIndex = 1;
             lblProcessedOre.Text = "label3";
             // 
-            // progressProcessing
+            // lblSpeed
             // 
-            progressProcessing.AutoSize = true;
-            progressProcessing.Location = new Point(33, 200);
-            progressProcessing.Name = "progressProcessing";
-            progressProcessing.Size = new Size(50, 20);
-            progressProcessing.TabIndex = 1;
-            progressProcessing.Text = "label3";
+            lblSpeed.AutoSize = true;
+            lblSpeed.Location = new Point(199, 117);
+            lblSpeed.Name = "lblSpeed";
+            lblSpeed.Size = new Size(50, 20);
+            lblSpeed.TabIndex = 1;
+            lblSpeed.Text = "label3";
             // 
             // progressBar1
             // 
@@ -117,7 +119,7 @@
             // cmbOreType
             // 
             cmbOreType.FormattingEnabled = true;
-            cmbOreType.Location = new Point(131, 118);
+            cmbOreType.Location = new Point(33, 114);
             cmbOreType.Name = "cmbOreType";
             cmbOreType.Size = new Size(121, 28);
             cmbOreType.TabIndex = 4;
@@ -148,12 +150,25 @@
             lblFuel.TabIndex = 7;
             lblFuel.Text = "label1";
             // 
+            // trackSpeed
+            // 
+            trackSpeed.Location = new Point(258, 100);
+            trackSpeed.Maximum = 2;
+            trackSpeed.Name = "trackSpeed";
+            trackSpeed.Orientation = Orientation.Vertical;
+            trackSpeed.Size = new Size(45, 104);
+            trackSpeed.TabIndex = 8;
+            trackSpeed.TickStyle = TickStyle.Both;
+            trackSpeed.Value = 1;
+            trackSpeed.Scroll += trackSpeed_Scroll;
+            // 
             // CrusherWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Fuchsia;
             ClientSize = new Size(467, 382);
+            Controls.Add(trackSpeed);
             Controls.Add(lblFuel);
             Controls.Add(pnlFuelLeds);
             Controls.Add(btnTransport);
@@ -161,13 +176,14 @@
             Controls.Add(btnStop);
             Controls.Add(btnStart);
             Controls.Add(progressBar1);
-            Controls.Add(progressProcessing);
+            Controls.Add(lblSpeed);
             Controls.Add(lblProcessedOre);
             Controls.Add(lblRawOre);
             Controls.Add(lblStatus);
             Controls.Add(lblName);
             Name = "CrusherWindow";
             Text = "CrusherWindow";
+            ((System.ComponentModel.ISupportInitialize)trackSpeed).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -178,7 +194,7 @@
         private Label lblStatus;
         private Label lblRawOre;
         private Label lblProcessedOre;
-        private Label progressProcessing;
+        private Label lblSpeed;
         private Label label6;
         private ProgressBar progressBar1;
         private Button btnStart;
@@ -188,5 +204,6 @@
         private Panel pnlFuelLeds;
         private Label lblFuel;
         private System.Windows.Forms.Timer processingTimer2;
+        private TrackBar trackSpeed;
     }
 }
