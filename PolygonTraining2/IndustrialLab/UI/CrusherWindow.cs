@@ -49,7 +49,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             processingTimer2.Tick += ProcessingTimer2_Tick;
 
             progressBar1.Minimum = 0;
-            //progressBar1.Maximum = 100;
+            
             progressBar1.Value = 0;
 
             btnStart.Click += btnStart_Click;
