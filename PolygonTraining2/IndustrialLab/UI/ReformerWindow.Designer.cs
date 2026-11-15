@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReformerWindow));
             pictureBoxReformer = new PictureBox();
             panel1 = new Panel();
+            label3 = new Label();
             label2 = new Label();
             label1 = new Label();
             btnStop = new Button();
@@ -72,7 +74,7 @@
             airPressureBar = new ProgressBar();
             label10 = new Label();
             label11 = new Label();
-            label3 = new Label();
+            workTimer = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pictureBoxReformer).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -106,6 +108,15 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(294, 136);
             panel1.TabIndex = 1;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(191, 96);
+            label3.Name = "label3";
+            label3.Size = new Size(50, 20);
+            label3.TabIndex = 1;
+            label3.Text = "label1";
             // 
             // label2
             // 
@@ -470,21 +481,16 @@
             label11.TabIndex = 2;
             label11.Text = "0";
             // 
-            // label3
+            // workTimer
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(191, 96);
-            label3.Name = "label3";
-            label3.Size = new Size(50, 20);
-            label3.TabIndex = 1;
-            label3.Text = "label1";
+            workTimer.Interval = 1000;
             // 
             // ReformerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Lime;
-            ClientSize = new Size(816, 572);
+            ClientSize = new Size(854, 624);
             Controls.Add(airPressureBar);
             Controls.Add(chart1);
             Controls.Add(richTextBox1);
@@ -569,5 +575,6 @@
         private Label label10;
         private Label label11;
         private Label label3;
+        private System.Windows.Forms.Timer workTimer;
     }
 }

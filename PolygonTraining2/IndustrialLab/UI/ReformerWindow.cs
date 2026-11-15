@@ -25,6 +25,9 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             InitializeComponent();
             this.reformer = reformer;
+
+            workTimer.Interval = 1000;
+            workTimer.Tick += (s, e) => reformer_work();
         }
 
         private void chart1_Click(object sender, EventArgs e)
@@ -38,6 +41,8 @@ namespace PolygonTraining2.IndustrialLab.UI
             reformer.Start();
             label2.Text = "Active";
             label3.Text = "Processing bottles...";
+            if (reformer.AutoMode)
+                workTimer.Start();
         }
 
 
@@ -46,9 +51,33 @@ namespace PolygonTraining2.IndustrialLab.UI
             reformer.Stop();
             label2.Text = "Inactive";
             label3.Text = "Waiting for bottles...";
+            workTimer.Stop();
+            if (reformer.AutoMode)
+                workTimer.Start();
         }
 
+        private void reformer_work()
+        {
+            if (reformer.PowerOn && reformer.AutoMode)
+            {
+                p1.BackColor = Color.Blue;
+                p2.BackColor = Color.Blue;
+                p3.BackColor = Color.Blue;
+                p4.BackColor = Color.Blue;
+                p5.BackColor = Color.Blue;
 
+                reformer.NextStep();
+
+                switch (reformer.CurrentStep)
+                {
+                    case 1: p1.BackColor = Color.Red; break;
+                    case 2: p2.BackColor = Color.Red; break;
+                    case 3: p3.BackColor = Color.Red; break;
+                    case 4: p4.BackColor = Color.Red; break;
+                    case 5: p5.BackColor = Color.Red; break;
+                }
+            }
+        }
 
     }
 }

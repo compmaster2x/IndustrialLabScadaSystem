@@ -6,6 +6,9 @@ namespace IndustrialLab.Machines
     {
         public bool PowerOn { get; private set; } = false;
         public int ProcessedBottles { get; private set; } = 0;
+
+        public bool AutoMode { get; set; } = true;
+        public int CurrentStep { get; private set; } = 0;
         public Reformer() : base("Reformer")
         {
 
@@ -24,7 +27,13 @@ namespace IndustrialLab.Machines
             Status = "Stopped";
         }
 
+        public void NextStep()
+        {
+            CurrentStep++;
 
+            if (CurrentStep > 5)
+                CurrentStep = 1;
+        }
 
     }
 }
