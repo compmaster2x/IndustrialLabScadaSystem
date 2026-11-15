@@ -28,11 +28,14 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblName.Text = machine.Name;
             lblStatus.Text = machine.Status;
             this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
+            lblName.DoubleClick += MachineView_DoubleClick;
+            lblStatus.DoubleClick += MachineView_DoubleClick;
         }
 
 
         private void MachineView_DoubleClick(object sender, EventArgs e)
         {
+            
             if (machine is Furnace furnace)
             {
                 FurnaceWindow window = new FurnaceWindow(furnace); // Create a new FurnaceWindow and pass the associated furnace to it
@@ -43,6 +46,17 @@ namespace PolygonTraining2.IndustrialLab.UI
                 CrusherWindow window = new CrusherWindow(crusher);
                 window.Show();
             }
+            else if (machine is Reformer reformer)
+            {
+                
+
+                ReformerWindow window = new ReformerWindow(reformer);
+
+                
+
+                window.Show();
+            }
+
         }
 
 

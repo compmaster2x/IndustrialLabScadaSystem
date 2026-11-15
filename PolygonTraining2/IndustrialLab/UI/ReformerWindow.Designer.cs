@@ -28,13 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReformerWindow));
             pictureBoxReformer = new PictureBox();
             panel1 = new Panel();
-            label3 = new Label();
             label2 = new Label();
             label1 = new Label();
             btnStop = new Button();
@@ -73,6 +72,7 @@
             airPressureBar = new ProgressBar();
             label10 = new Label();
             label11 = new Label();
+            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBoxReformer).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -107,15 +107,6 @@
             panel1.Size = new Size(294, 136);
             panel1.TabIndex = 1;
             // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(191, 96);
-            label3.Name = "label3";
-            label3.Size = new Size(50, 20);
-            label3.TabIndex = 1;
-            label3.Text = "label1";
-            // 
             // label2
             // 
             label2.AutoSize = true;
@@ -143,6 +134,7 @@
             btnStop.TabIndex = 0;
             btnStop.Text = "stop";
             btnStop.UseVisualStyleBackColor = false;
+            btnStop.Click += btnStop_Click;
             // 
             // btnStart
             // 
@@ -153,6 +145,7 @@
             btnStart.TabIndex = 0;
             btnStart.Text = "start";
             btnStart.UseVisualStyleBackColor = false;
+            btnStart.Click += btnStart_Click;
             // 
             // label4
             // 
@@ -400,7 +393,7 @@
             button5.Name = "button5";
             button5.Size = new Size(72, 70);
             button5.TabIndex = 0;
-            button5.Text = "statistics";
+            button5.Text = "MA";
             button5.UseVisualStyleBackColor = false;
             // 
             // button6
@@ -425,16 +418,16 @@
             // 
             // chart1
             // 
-            chartArea2.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            chart1.Legends.Add(legend2);
+            chartArea1.Name = "ChartArea1";
+            chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chart1.Legends.Add(legend1);
             chart1.Location = new Point(277, 356);
             chart1.Name = "chart1";
-            series2.ChartArea = "ChartArea1";
-            series2.Legend = "Legend1";
-            series2.Name = "Series1";
-            chart1.Series.Add(series2);
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chart1.Series.Add(series1);
             chart1.Size = new Size(300, 166);
             chart1.TabIndex = 7;
             chart1.Text = "chart1";
@@ -477,11 +470,21 @@
             label11.TabIndex = 2;
             label11.Text = "0";
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(191, 96);
+            label3.Name = "label3";
+            label3.Size = new Size(50, 20);
+            label3.TabIndex = 1;
+            label3.Text = "label1";
+            // 
             // ReformerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Lime;
+            ClientSize = new Size(816, 572);
             Controls.Add(airPressureBar);
             Controls.Add(chart1);
             Controls.Add(richTextBox1);
@@ -507,7 +510,6 @@
             Controls.Add(pictureBox1);
             Controls.Add(pictureBoxReformer);
             Name = "ReformerWindow";
-            Size = new Size(832, 611);
             ((System.ComponentModel.ISupportInitialize)pictureBoxReformer).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -528,7 +530,6 @@
 
         private PictureBox pictureBoxReformer;
         private Panel panel1;
-        private Label label3;
         private Label label2;
         private Label label1;
         private Button btnStop;
@@ -567,5 +568,6 @@
         private ProgressBar airPressureBar;
         private Label label10;
         private Label label11;
+        private Label label3;
     }
 }

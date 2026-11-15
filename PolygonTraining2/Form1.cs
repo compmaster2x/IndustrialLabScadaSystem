@@ -10,6 +10,7 @@ namespace PolygonTraining2
     {
         private int furnaceCount = 0;
         private int crusherCount = 0;
+        private int reformerCount = 0;
 
         public mainForm()
         {
@@ -69,6 +70,24 @@ namespace PolygonTraining2
                     mainWorkspace.Controls.Add(crusherView);
                     crusherView.BringToFront();
                 }
+                else if (equipment == "Reformer")
+                {
+                    reformerCount++;
+
+                    Reformer reformer = new Reformer();
+
+                    MachineView reformerView = new MachineView(reformer);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    reformerView.Location = location;
+
+                    mainWorkspace.Controls.Add(reformerView);
+                    reformerView.BringToFront();
+                }
+
+
+
 
 
             }
@@ -83,4 +102,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint16
+//checkpoint17
