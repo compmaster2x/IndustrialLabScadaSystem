@@ -78,6 +78,19 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+        private void button5_Click(object sender, EventArgs e)
+        {
+            reformer.AutoMode = !reformer.AutoMode;
+
+            if (reformer.AutoMode)
+                label12.Text = "Auto";
+            else
+                label12.Text = "Manual";
+        }
+
+
+
+
 
 
     }

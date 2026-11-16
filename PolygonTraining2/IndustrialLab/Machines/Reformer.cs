@@ -30,12 +30,9 @@ namespace IndustrialLab.Machines
 
         public void NextStep(int blowTime, int changeTime)
         {
-            StepTime++;
+            StepTime++; //отвечает за время работы текущего шага
 
             int requiredTime = 1;
-
-            if (CurrentStep == 2)
-                requiredTime = 1;
 
             if (CurrentStep == 3)
                 requiredTime = blowTime;
