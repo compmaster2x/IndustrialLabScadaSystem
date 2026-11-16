@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReformerWindow));
             pictureBoxReformer = new PictureBox();
             panel1 = new Panel();
@@ -58,9 +58,9 @@
             button2 = new Button();
             button1 = new Button();
             panel3 = new Panel();
-            numericUpDown3 = new NumericUpDown();
+            changeTime = new NumericUpDown();
             numericUpDown2 = new NumericUpDown();
-            numericUpDown1 = new NumericUpDown();
+            blowTime = new NumericUpDown();
             label9 = new Label();
             label8 = new Label();
             label7 = new Label();
@@ -79,9 +79,9 @@
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)changeTime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)blowTime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -319,9 +319,9 @@
             // panel3
             // 
             panel3.BackColor = Color.Orange;
-            panel3.Controls.Add(numericUpDown3);
+            panel3.Controls.Add(changeTime);
             panel3.Controls.Add(numericUpDown2);
-            panel3.Controls.Add(numericUpDown1);
+            panel3.Controls.Add(blowTime);
             panel3.Controls.Add(label9);
             panel3.Controls.Add(label8);
             panel3.Controls.Add(label7);
@@ -331,12 +331,12 @@
             panel3.Size = new Size(268, 177);
             panel3.TabIndex = 5;
             // 
-            // numericUpDown3
+            // changeTime
             // 
-            numericUpDown3.Location = new Point(145, 124);
-            numericUpDown3.Name = "numericUpDown3";
-            numericUpDown3.Size = new Size(120, 27);
-            numericUpDown3.TabIndex = 6;
+            changeTime.Location = new Point(145, 124);
+            changeTime.Name = "changeTime";
+            changeTime.Size = new Size(120, 27);
+            changeTime.TabIndex = 6;
             // 
             // numericUpDown2
             // 
@@ -345,12 +345,14 @@
             numericUpDown2.Size = new Size(120, 27);
             numericUpDown2.TabIndex = 6;
             // 
-            // numericUpDown1
+            // blowTime
             // 
-            numericUpDown1.Location = new Point(145, 41);
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(120, 27);
-            numericUpDown1.TabIndex = 6;
+            blowTime.Location = new Point(145, 41);
+            blowTime.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            blowTime.Name = "blowTime";
+            blowTime.Size = new Size(120, 27);
+            blowTime.TabIndex = 6;
+            blowTime.Value = new decimal(new int[] { 2, 0, 0, 0 });
             // 
             // label9
             // 
@@ -429,16 +431,16 @@
             // 
             // chart1
             // 
-            chartArea1.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            chart1.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chart1.Legends.Add(legend2);
             chart1.Location = new Point(277, 356);
             chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chart1.Series.Add(series1);
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            chart1.Series.Add(series2);
             chart1.Size = new Size(300, 166);
             chart1.TabIndex = 7;
             chart1.Text = "chart1";
@@ -523,9 +525,9 @@
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)changeTime).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)blowTime).EndInit();
             ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -558,9 +560,9 @@
         private Button button2;
         private Button button1;
         private Panel panel3;
-        private NumericUpDown numericUpDown3;
+        private NumericUpDown changeTime;
         private NumericUpDown numericUpDown2;
-        private NumericUpDown numericUpDown1;
+        private NumericUpDown blowTime;
         private Label label9;
         private Label label8;
         private Label label7;

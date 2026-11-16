@@ -7,6 +7,7 @@ namespace IndustrialLab.Machines
         public bool PowerOn { get; private set; } = false;
         public int ProcessedBottles { get; private set; } = 0;
 
+        public int StepTime { get; private set; } = 0;
         public bool AutoMode { get; set; } = true;
         public int CurrentStep { get; private set; } = 0;
         public Reformer() : base("Reformer")
@@ -27,13 +28,34 @@ namespace IndustrialLab.Machines
             Status = "Stopped";
         }
 
-        public void NextStep()
+        public void NextStep(int blowTime, int changeTime)
         {
-            CurrentStep++;
+            StepTime++;
 
-            if (CurrentStep > 5)
-                CurrentStep = 1;
+            int requiredTime = 1;
+
+            if (CurrentStep == 2)
+                requiredTime = 1;
+
+            if (CurrentStep == 3)
+                requiredTime = blowTime;
+
+            if (CurrentStep == 5)
+                requiredTime = changeTime;
+
+            if (StepTime >= requiredTime)
+            {
+                CurrentStep++;
+
+                if (CurrentStep > 5)
+                    CurrentStep = 1;
+
+                StepTime = 0;
+            }
         }
+
+
+
 
     }
 }

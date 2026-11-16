@@ -52,8 +52,6 @@ namespace PolygonTraining2.IndustrialLab.UI
             label2.Text = "Inactive";
             label3.Text = "Waiting for bottles...";
             workTimer.Stop();
-            if (reformer.AutoMode)
-                workTimer.Start();
         }
 
         private void reformer_work()
@@ -66,7 +64,7 @@ namespace PolygonTraining2.IndustrialLab.UI
                 p4.BackColor = Color.Blue;
                 p5.BackColor = Color.Blue;
 
-                reformer.NextStep();
+                reformer.NextStep((int)blowTime.Value, (int)changeTime.Value);
 
                 switch (reformer.CurrentStep)
                 {
@@ -78,6 +76,9 @@ namespace PolygonTraining2.IndustrialLab.UI
                 }
             }
         }
+
+
+
 
     }
 }
