@@ -51,6 +51,14 @@ namespace IndustrialLab.Machines
             }
         }
 
+        public void ManualNextStep()
+        {
+            CurrentStep++;
+            if (CurrentStep >= 5)
+                CurrentStep = 0;
+            StepTime = 0;
+        }
+
 
 
 

@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReformerWindow));
             pictureBoxReformer = new PictureBox();
             panel1 = new Panel();
@@ -53,10 +53,10 @@
             l5 = new Label();
             panel2 = new Panel();
             label5 = new Label();
-            button3 = new Button();
+            release = new Button();
             button4 = new Button();
-            button2 = new Button();
-            button1 = new Button();
+            air = new Button();
+            clamp = new Button();
             panel3 = new Panel();
             changeTime = new NumericUpDown();
             numericUpDown2 = new NumericUpDown();
@@ -76,6 +76,8 @@
             label11 = new Label();
             workTimer = new System.Windows.Forms.Timer(components);
             label12 = new Label();
+            feed = new Button();
+            takeOff = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxReformer).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -258,10 +260,12 @@
             // 
             panel2.BackColor = Color.Black;
             panel2.Controls.Add(label5);
-            panel2.Controls.Add(button3);
+            panel2.Controls.Add(release);
             panel2.Controls.Add(button4);
-            panel2.Controls.Add(button2);
-            panel2.Controls.Add(button1);
+            panel2.Controls.Add(air);
+            panel2.Controls.Add(takeOff);
+            panel2.Controls.Add(feed);
+            panel2.Controls.Add(clamp);
             panel2.Location = new Point(290, 215);
             panel2.Name = "panel2";
             panel2.Size = new Size(304, 124);
@@ -277,15 +281,15 @@
             label5.TabIndex = 1;
             label5.Text = "Control";
             // 
-            // button3
+            // release
             // 
-            button3.BackColor = Color.FromArgb(128, 128, 255);
-            button3.Location = new Point(229, 37);
-            button3.Name = "button3";
-            button3.Size = new Size(72, 39);
-            button3.TabIndex = 0;
-            button3.Text = "release";
-            button3.UseVisualStyleBackColor = false;
+            release.BackColor = Color.FromArgb(128, 128, 255);
+            release.Location = new Point(186, 37);
+            release.Name = "release";
+            release.Size = new Size(42, 39);
+            release.TabIndex = 0;
+            release.Text = "release";
+            release.UseVisualStyleBackColor = false;
             // 
             // button4
             // 
@@ -297,25 +301,25 @@
             button4.Text = "stop emergency";
             button4.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // air
             // 
-            button2.BackColor = Color.FromArgb(128, 128, 255);
-            button2.Location = new Point(108, 37);
-            button2.Name = "button2";
-            button2.Size = new Size(72, 39);
-            button2.TabIndex = 0;
-            button2.Text = "air";
-            button2.UseVisualStyleBackColor = false;
+            air.BackColor = Color.FromArgb(128, 128, 255);
+            air.Location = new Point(121, 37);
+            air.Name = "air";
+            air.Size = new Size(45, 39);
+            air.TabIndex = 0;
+            air.Text = "air";
+            air.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // clamp
             // 
-            button1.BackColor = Color.FromArgb(128, 128, 255);
-            button1.Location = new Point(0, 37);
-            button1.Name = "button1";
-            button1.Size = new Size(72, 39);
-            button1.TabIndex = 0;
-            button1.Text = "clamp";
-            button1.UseVisualStyleBackColor = false;
+            clamp.BackColor = Color.FromArgb(128, 128, 255);
+            clamp.Location = new Point(62, 37);
+            clamp.Name = "clamp";
+            clamp.Size = new Size(40, 39);
+            clamp.TabIndex = 0;
+            clamp.Text = "clamp";
+            clamp.UseVisualStyleBackColor = false;
             // 
             // panel3
             // 
@@ -433,16 +437,16 @@
             // 
             // chart1
             // 
-            chartArea1.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            chart1.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chart1.Legends.Add(legend2);
             chart1.Location = new Point(277, 356);
             chart1.Name = "chart1";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Series1";
-            chart1.Series.Add(series1);
+            series2.ChartArea = "ChartArea1";
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            chart1.Series.Add(series2);
             chart1.Size = new Size(300, 166);
             chart1.TabIndex = 7;
             chart1.Text = "chart1";
@@ -499,6 +503,26 @@
             label12.Size = new Size(41, 20);
             label12.TabIndex = 1;
             label12.Text = "Auto";
+            // 
+            // feed
+            // 
+            feed.BackColor = Color.FromArgb(128, 128, 255);
+            feed.Location = new Point(13, 37);
+            feed.Name = "feed";
+            feed.Size = new Size(40, 39);
+            feed.TabIndex = 0;
+            feed.Text = "f";
+            feed.UseVisualStyleBackColor = false;
+            // 
+            // takeOff
+            // 
+            takeOff.BackColor = Color.FromArgb(128, 128, 255);
+            takeOff.Location = new Point(241, 37);
+            takeOff.Name = "takeOff";
+            takeOff.Size = new Size(40, 39);
+            takeOff.TabIndex = 0;
+            takeOff.Text = "to";
+            takeOff.UseVisualStyleBackColor = false;
             // 
             // ReformerWindow
             // 
@@ -569,10 +593,10 @@
         private Label l5;
         private Panel panel2;
         private Label label5;
-        private Button button3;
+        private Button release;
         private Button button4;
-        private Button button2;
-        private Button button1;
+        private Button air;
+        private Button clamp;
         private Panel panel3;
         private NumericUpDown changeTime;
         private NumericUpDown numericUpDown2;
@@ -593,5 +617,7 @@
         private Label label3;
         private System.Windows.Forms.Timer workTimer;
         private Label label12;
+        private Button takeOff;
+        private Button feed;
     }
 }

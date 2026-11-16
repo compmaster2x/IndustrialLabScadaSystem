@@ -28,6 +28,12 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             workTimer.Interval = 1000;
             workTimer.Tick += (s, e) => reformer_work();
+
+            feed.Click += ManualStep_Click;
+            clamp.Click += ManualStep_Click;
+            air.Click += ManualStep_Click;
+            release.Click += ManualStep_Click;
+            takeOff.Click += ManualStep_Click;
         }
 
         private void chart1_Click(object sender, EventArgs e)
@@ -86,6 +92,41 @@ namespace PolygonTraining2.IndustrialLab.UI
                 label12.Text = "Auto";
             else
                 label12.Text = "Manual";
+        }
+
+        private void ManualStep_Click(object sender, EventArgs e)
+        {
+            if (!reformer.PowerOn || reformer.AutoMode)
+                return;
+
+            reformer.ManualNextStep();
+            UpdateManualButtons();
+
+            p1.BackColor = Color.Blue;
+            p2.BackColor = Color.Blue;
+            p3.BackColor = Color.Blue;
+            p4.BackColor = Color.Blue;
+            p5.BackColor = Color.Blue;
+
+            switch (reformer.CurrentStep)
+            {
+                case 1: p1.BackColor = Color.Red; break;
+                case 2: p2.BackColor = Color.Red; break;
+                case 3: p3.BackColor = Color.Red; break;
+                case 4: p4.BackColor = Color.Red; break;
+                case 5: p5.BackColor = Color.Red; break;
+            }
+        }
+
+
+
+        private void UpdateManualButtons()
+        {
+            feed.Enabled = reformer.CurrentStep == 0;
+            clamp.Enabled = reformer.CurrentStep == 1;
+            air.Enabled = reformer.CurrentStep == 2;
+            release.Enabled = reformer.CurrentStep == 3;
+            takeOff.Enabled = reformer.CurrentStep == 4;
         }
 
 
