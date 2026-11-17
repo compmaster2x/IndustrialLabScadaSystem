@@ -97,6 +97,7 @@ namespace PolygonTraining2.IndustrialLab.UI
                 }
 
                 airPressureBar.Value = reformer.PressureProgress; //обновление прогресс-бара давления на основе текущего прогресса давления
+                label11.Text = reformer.CurrentPressure.ToString("F1") + " bar";
             }
         }
 
