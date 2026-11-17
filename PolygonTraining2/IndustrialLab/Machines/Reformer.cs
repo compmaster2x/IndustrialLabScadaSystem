@@ -10,6 +10,14 @@ namespace IndustrialLab.Machines
         public int StepTime { get; private set; } = 0;
         public bool AutoMode { get; set; } = true;
         public int CurrentStep { get; private set; } = 0;
+
+        public int TargetPressure { get; set; } = 10;
+        public double CurrentPressure { get; set; } = 2;
+        public int PressureProgress { get; set; } = 0;
+
+        private Random random = new Random();
+
+        public int BasePressureProgress { get; private set; } = 15;
         public Reformer() : base("Reformer")
         {
 
@@ -30,12 +38,25 @@ namespace IndustrialLab.Machines
 
         public void NextStep(int blowTime, int changeTime)
         {
-            StepTime++; //отвечает за время работы текущего шага
+            StepTime++;
 
             int requiredTime = 1;
 
             if (CurrentStep == 3)
                 requiredTime = blowTime;
+
+            if (CurrentStep == 3)
+            {
+                PressureProgress = BasePressureProgress +
+                    (100 - BasePressureProgress) * StepTime / blowTime; //считает прогресс давления в процентах от BasePressureProgress до 100
+
+                if (PressureProgress > 100)
+                    PressureProgress = 100;
+
+                CurrentPressure = 2 + (TargetPressure - 2) *
+                    (PressureProgress - BasePressureProgress) /
+                    (100.0 - BasePressureProgress); //считает текущее давление в зависимости от прогресса давления
+            }
 
             if (CurrentStep == 5)
                 requiredTime = changeTime;
@@ -48,6 +69,18 @@ namespace IndustrialLab.Machines
                     CurrentStep = 1;
 
                 StepTime = 0;
+
+                if (CurrentStep == 1)
+                {
+                    BasePressureProgress = random.Next(15, 21);
+                    PressureProgress = BasePressureProgress;
+                    CurrentPressure = 2 + (TargetPressure - 2) * BasePressureProgress / 100.0;
+                }
+                else if (CurrentStep != 2 && CurrentStep != 3)
+                {
+                    PressureProgress = 0;
+                    CurrentPressure = 2 + (TargetPressure - 2) * BasePressureProgress / 100.0;
+                }
             }
         }
 

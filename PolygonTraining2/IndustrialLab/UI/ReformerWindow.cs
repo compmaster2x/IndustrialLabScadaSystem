@@ -29,6 +29,21 @@ namespace PolygonTraining2.IndustrialLab.UI
             workTimer.Interval = 1000;
             workTimer.Tick += (s, e) => reformer_work();
 
+            airPressureBar.Minimum = 0;
+            airPressureBar.Maximum = 100;
+            airPressureBar.Value = 0;
+
+            numericUpDown2.Minimum = 1;
+            numericUpDown2.Maximum = 10;
+            numericUpDown2.Value = 10;
+
+            reformer.TargetPressure = (int)numericUpDown2.Value; //для установки начального значения давления при запуске формы
+
+            numericUpDown2.ValueChanged += (s, e) => //при изменении значения в numericUpDown2, обновляем TargetPressure в объекте reformer
+            {
+                reformer.TargetPressure = (int)numericUpDown2.Value;
+            };
+
             feed.Click += ManualStep_Click;
             clamp.Click += ManualStep_Click;
             air.Click += ManualStep_Click;
@@ -76,10 +91,12 @@ namespace PolygonTraining2.IndustrialLab.UI
                 {
                     case 1: p1.BackColor = Color.Red; break;
                     case 2: p2.BackColor = Color.Red; break;
-                    case 3: p3.BackColor = Color.Red; break;
+                    case 3: p3.BackColor = Color.Red; break;    
                     case 4: p4.BackColor = Color.Red; break;
                     case 5: p5.BackColor = Color.Red; break;
                 }
+
+                airPressureBar.Value = reformer.PressureProgress; //обновление прогресс-бара давления на основе текущего прогресса давления
             }
         }
 
