@@ -64,6 +64,8 @@ namespace IndustrialLab.Machines
             if (StepTime >= requiredTime)
             {
                 CurrentStep++;
+                if (CurrentStep == 5)
+                    ProcessedBottles++;
 
                 if (CurrentStep > 5)
                     CurrentStep = 1;

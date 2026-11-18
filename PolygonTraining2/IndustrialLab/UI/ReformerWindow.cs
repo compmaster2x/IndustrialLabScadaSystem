@@ -21,6 +21,10 @@ namespace PolygonTraining2.IndustrialLab.UI
             
         }
 
+        private int chartSeconds = 0;
+        private int lastBottleCount = 0;
+        private int minuteNumber = 0;       
+
         public ReformerWindow(Reformer reformer)
         {
             InitializeComponent();
@@ -37,12 +41,23 @@ namespace PolygonTraining2.IndustrialLab.UI
             numericUpDown2.Maximum = 10;
             numericUpDown2.Value = 10;
 
+
+
             reformer.TargetPressure = (int)numericUpDown2.Value; //для установки начального значения давления при запуске формы
 
             numericUpDown2.ValueChanged += (s, e) => //при изменении значения в numericUpDown2, обновляем TargetPressure в объекте reformer
             {
                 reformer.TargetPressure = (int)numericUpDown2.Value;
             };
+
+            productionChart.Series.Clear();
+            productionChart.ChartAreas[0].AxisX.Title = "Time (min)";
+            productionChart.ChartAreas[0].AxisY.Title = "Bottles / min";
+
+            productionChart.Series.Add("Production");
+            productionChart.Series["Production"].ChartType =
+                System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            productionChart.Series["Production"].BorderWidth = 3;
 
             feed.Click += ManualStep_Click;
             clamp.Click += ManualStep_Click;
@@ -86,6 +101,20 @@ namespace PolygonTraining2.IndustrialLab.UI
                 p5.BackColor = Color.Blue;
 
                 reformer.NextStep((int)blowTime.Value, (int)changeTime.Value);
+
+                chartSeconds++; //увеличить счетчик секунд на 1
+
+                if (chartSeconds >= 10)
+                {
+                    int producedThisMinute = reformer.ProcessedBottles - lastBottleCount; //выщитать количество произведенных бутылок за последнюю минуту
+
+                    minuteNumber++; //увеличить номер минуты на 1
+
+                    productionChart.Series["Production"].Points.AddXY(minuteNumber, producedThisMinute); //добавить точку на график с координатами (номер минуты, количество произведенных бутылок за последнюю минуту)
+
+                    lastBottleCount = reformer.ProcessedBottles; //обновить количество произведенных бутылок на текущее значение, чтобы в следующей минуте можно было вычесть количество произведенных бутылок за последнюю минуту
+                    chartSeconds = 0; //сбросить счетчик секунд на 0, чтобы начать отсчет следующей минуты
+                }
 
                 switch (reformer.CurrentStep)
                 {

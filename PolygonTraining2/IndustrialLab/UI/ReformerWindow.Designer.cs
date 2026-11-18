@@ -56,6 +56,8 @@
             release = new Button();
             button4 = new Button();
             air = new Button();
+            takeOff = new Button();
+            feed = new Button();
             clamp = new Button();
             panel3 = new Panel();
             changeTime = new NumericUpDown();
@@ -69,15 +71,13 @@
             button5 = new Button();
             button6 = new Button();
             button7 = new Button();
-            chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            productionChart = new System.Windows.Forms.DataVisualization.Charting.Chart();
             pictureBox1 = new PictureBox();
             airPressureBar = new ProgressBar();
             label10 = new Label();
             label11 = new Label();
             workTimer = new System.Windows.Forms.Timer(components);
             label12 = new Label();
-            feed = new Button();
-            takeOff = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxReformer).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -85,7 +85,7 @@
             ((System.ComponentModel.ISupportInitialize)changeTime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)blowTime).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)productionChart).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -311,6 +311,26 @@
             air.Text = "air";
             air.UseVisualStyleBackColor = false;
             // 
+            // takeOff
+            // 
+            takeOff.BackColor = Color.FromArgb(128, 128, 255);
+            takeOff.Location = new Point(241, 37);
+            takeOff.Name = "takeOff";
+            takeOff.Size = new Size(40, 39);
+            takeOff.TabIndex = 0;
+            takeOff.Text = "to";
+            takeOff.UseVisualStyleBackColor = false;
+            // 
+            // feed
+            // 
+            feed.BackColor = Color.FromArgb(128, 128, 255);
+            feed.Location = new Point(13, 37);
+            feed.Name = "feed";
+            feed.Size = new Size(40, 39);
+            feed.TabIndex = 0;
+            feed.Text = "f";
+            feed.UseVisualStyleBackColor = false;
+            // 
             // clamp
             // 
             clamp.BackColor = Color.FromArgb(128, 128, 255);
@@ -435,22 +455,22 @@
             button7.Text = "!";
             button7.UseVisualStyleBackColor = false;
             // 
-            // chart1
+            // productionChart
             // 
             chartArea2.Name = "ChartArea1";
-            chart1.ChartAreas.Add(chartArea2);
+            productionChart.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
-            chart1.Legends.Add(legend2);
-            chart1.Location = new Point(277, 356);
-            chart1.Name = "chart1";
+            productionChart.Legends.Add(legend2);
+            productionChart.Location = new Point(277, 356);
+            productionChart.Name = "productionChart";
             series2.ChartArea = "ChartArea1";
             series2.Legend = "Legend1";
             series2.Name = "Series1";
-            chart1.Series.Add(series2);
-            chart1.Size = new Size(300, 166);
-            chart1.TabIndex = 7;
-            chart1.Text = "chart1";
-            chart1.Click += chart1_Click;
+            productionChart.Series.Add(series2);
+            productionChart.Size = new Size(300, 166);
+            productionChart.TabIndex = 7;
+            productionChart.Text = "chart1";
+            productionChart.Click += chart1_Click;
             // 
             // pictureBox1
             // 
@@ -504,26 +524,6 @@
             label12.TabIndex = 1;
             label12.Text = "Auto";
             // 
-            // feed
-            // 
-            feed.BackColor = Color.FromArgb(128, 128, 255);
-            feed.Location = new Point(13, 37);
-            feed.Name = "feed";
-            feed.Size = new Size(40, 39);
-            feed.TabIndex = 0;
-            feed.Text = "f";
-            feed.UseVisualStyleBackColor = false;
-            // 
-            // takeOff
-            // 
-            takeOff.BackColor = Color.FromArgb(128, 128, 255);
-            takeOff.Location = new Point(241, 37);
-            takeOff.Name = "takeOff";
-            takeOff.Size = new Size(40, 39);
-            takeOff.TabIndex = 0;
-            takeOff.Text = "to";
-            takeOff.UseVisualStyleBackColor = false;
-            // 
             // ReformerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -532,7 +532,7 @@
             ClientSize = new Size(854, 624);
             Controls.Add(label12);
             Controls.Add(airPressureBar);
-            Controls.Add(chart1);
+            Controls.Add(productionChart);
             Controls.Add(richTextBox1);
             Controls.Add(panel3);
             Controls.Add(panel2);
@@ -566,7 +566,7 @@
             ((System.ComponentModel.ISupportInitialize)changeTime).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
             ((System.ComponentModel.ISupportInitialize)blowTime).EndInit();
-            ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)productionChart).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -609,7 +609,7 @@
         private Button button5;
         private Button button6;
         private Button button7;
-        private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart productionChart;
         private PictureBox pictureBox1;
         private ProgressBar airPressureBar;
         private Label label10;
