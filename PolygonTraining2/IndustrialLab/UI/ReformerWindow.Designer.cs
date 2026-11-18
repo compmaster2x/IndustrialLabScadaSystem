@@ -54,7 +54,7 @@
             panel2 = new Panel();
             label5 = new Label();
             release = new Button();
-            button4 = new Button();
+            btnEmergencyStop = new Button();
             air = new Button();
             takeOff = new Button();
             feed = new Button();
@@ -261,7 +261,7 @@
             panel2.BackColor = Color.Black;
             panel2.Controls.Add(label5);
             panel2.Controls.Add(release);
-            panel2.Controls.Add(button4);
+            panel2.Controls.Add(btnEmergencyStop);
             panel2.Controls.Add(air);
             panel2.Controls.Add(takeOff);
             panel2.Controls.Add(feed);
@@ -291,15 +291,15 @@
             release.Text = "release";
             release.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btnEmergencyStop
             // 
-            button4.BackColor = Color.Red;
-            button4.Location = new Point(13, 82);
-            button4.Name = "button4";
-            button4.Size = new Size(268, 39);
-            button4.TabIndex = 0;
-            button4.Text = "stop emergency";
-            button4.UseVisualStyleBackColor = false;
+            btnEmergencyStop.BackColor = Color.Red;
+            btnEmergencyStop.Location = new Point(13, 82);
+            btnEmergencyStop.Name = "btnEmergencyStop";
+            btnEmergencyStop.Size = new Size(268, 39);
+            btnEmergencyStop.TabIndex = 0;
+            btnEmergencyStop.Text = "stop emergency";
+            btnEmergencyStop.UseVisualStyleBackColor = false;
             // 
             // air
             // 
@@ -529,7 +529,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Lime;
-            ClientSize = new Size(854, 624);
+            ClientSize = new Size(839, 617);
             Controls.Add(label12);
             Controls.Add(airPressureBar);
             Controls.Add(productionChart);
@@ -594,7 +594,7 @@
         private Panel panel2;
         private Label label5;
         private Button release;
-        private Button button4;
+        private Button btnEmergencyStop;
         private Button air;
         private Button clamp;
         private Panel panel3;

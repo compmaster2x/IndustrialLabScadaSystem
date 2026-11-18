@@ -23,7 +23,8 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private int chartSeconds = 0;
         private int lastBottleCount = 0;
-        private int minuteNumber = 0;       
+        private int minuteNumber = 0;
+        private int lastLoggedStep = 0;
 
         public ReformerWindow(Reformer reformer)
         {
@@ -64,6 +65,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             air.Click += ManualStep_Click;
             release.Click += ManualStep_Click;
             takeOff.Click += ManualStep_Click;
+            btnEmergencyStop.Click += btnEmergencyStop_Click;
         }
 
         private void chart1_Click(object sender, EventArgs e)
@@ -75,6 +77,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         private void btnStart_Click(object sender, EventArgs e)
         {
             reformer.Start();
+            LogEvent("START: Reformer started");
             label2.Text = "Active";
             label3.Text = "Processing bottles...";
             if (reformer.AutoMode)
@@ -85,6 +88,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         private void btnStop_Click(object sender, EventArgs e)
         {
             reformer.Stop();
+            LogEvent("STOP: Reformer stopped");
             label2.Text = "Inactive";
             label3.Text = "Waiting for bottles...";
             workTimer.Stop();
@@ -101,6 +105,20 @@ namespace PolygonTraining2.IndustrialLab.UI
                 p5.BackColor = Color.Blue;
 
                 reformer.NextStep((int)blowTime.Value, (int)changeTime.Value);
+
+                if (reformer.CurrentStep != lastLoggedStep)
+                {
+                    switch (reformer.CurrentStep)
+                    {
+                        case 1: LogEvent("STEP 1: Feeding"); break;
+                        case 2: LogEvent("STEP 2: Clamping"); break;
+                        case 3: LogEvent("STEP 3: Air supply"); break;
+                        case 4: LogEvent("STEP 4: Releasing"); break;
+                        case 5: LogEvent("STEP 5: Taking off bottle"); break;
+                    }
+
+                    lastLoggedStep = reformer.CurrentStep;
+                }
 
                 chartSeconds++; //увеличить счетчик секунд на 1
 
@@ -176,10 +194,44 @@ namespace PolygonTraining2.IndustrialLab.UI
             takeOff.Enabled = reformer.CurrentStep == 4;
         }
 
+        private void LogEvent(string message)
+        {
+            richTextBox1.AppendText(
+                $"[{DateTime.Now:HH:mm:ss}] {message}\n");
+
+            if (richTextBox1.Lines.Length > 10)
+            {
+                richTextBox1.Lines =
+                    richTextBox1.Lines.Skip(1).ToArray(); //типо первую строку удаляем, чтобы оставалось только 10 последних сообщений, а toarray делает из IEnumerable массив строк
+            }
+
+            richTextBox1.SelectionStart = richTextBox1.Text.Length;
+            richTextBox1.ScrollToCaret();
+        }
 
 
+        private void btnEmergencyStop_Click(object sender, EventArgs e)
+        {
+            if (!reformer.EmergencyStopped)
+            {
+                reformer.EmergencyStop();
+                workTimer.Stop();
 
+                LogEvent("EMERGENCY STOP: Machine locked");
 
+                label2.Text = "EMERGENCY STOP";
+                label3.Text = "Machine locked";
+            }
+            else
+            {
+                reformer.ResetEmergencyStop();
+
+                LogEvent("EMERGENCY STOP RESET");
+
+                label2.Text = "Inactive";
+                label3.Text = "Waiting for bottles...";
+            }
+        }
 
     }
 }

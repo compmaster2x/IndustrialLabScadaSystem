@@ -15,6 +15,8 @@ namespace IndustrialLab.Machines
         public double CurrentPressure { get; set; } = 2;
         public int PressureProgress { get; set; } = 0;
 
+        public bool EmergencyStopped { get; private set; } = false;
+
         private Random random = new Random();
 
         public int BasePressureProgress { get; private set; } = 15;
@@ -26,6 +28,9 @@ namespace IndustrialLab.Machines
 
         public void Start()
         {
+            if (EmergencyStopped)
+                return;
+
             PowerOn = true;
             Status = "Running";
         }
@@ -36,6 +41,18 @@ namespace IndustrialLab.Machines
             Status = "Stopped";
         }
 
+        public void EmergencyStop()
+        {
+            EmergencyStopped = true;
+            PowerOn = false;
+            Status = "Emergency Stopped";
+        }
+
+        public void ResetEmergencyStop()
+        {
+            EmergencyStopped = false;
+            Status = "Stopped";
+        }
         public void NextStep(int blowTime, int changeTime)
         {
             StepTime++;
