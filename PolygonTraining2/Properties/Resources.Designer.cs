@@ -69,5 +69,15 @@ namespace PolygonTraining2.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Снимок_экрана_2026_11_19_184420 {
+            get {
+                object obj = ResourceManager.GetObject("Снимок экрана 2026-11-19 184420", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

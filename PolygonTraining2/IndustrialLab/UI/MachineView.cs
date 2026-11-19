@@ -57,6 +57,11 @@ namespace PolygonTraining2.IndustrialLab.UI
                 window.Show();
             }
 
+            else if (machine is RollingMill rollingMill)
+            {
+                // Окно настроек добавим позже
+            }
+
         }
 
 

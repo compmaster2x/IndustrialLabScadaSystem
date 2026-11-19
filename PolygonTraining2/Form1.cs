@@ -1,7 +1,7 @@
 
 using IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.UI;
-
+using RollingMillMachine = IndustrialLab.Machines.RollingMill;
 
 
 namespace PolygonTraining2
@@ -93,6 +93,20 @@ namespace PolygonTraining2
                     reformerView.BringToFront();
                 }
 
+                else if (equipment == "Rolling Mill")
+                {
+                    RollingMillMachine rollingMill = new RollingMillMachine();
+
+                    MachineView rollingMillView = new MachineView(rollingMill); //создать новый MachineView для RollingMill
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y)); //получить координаты точки, где был сброшен объект, в координатах клиента mainWorkspace
+
+                    rollingMillView.Location = location; //установить местоположение rollingMillView в точку сброса
+
+                    mainWorkspace.Controls.Add(rollingMillView); //добавить rollingMillView в коллекцию Controls mainWorkspace
+                    rollingMillView.BringToFront(); //переместить rollingMillView на передний план в коллекции Controls mainWorkspace
+                }
+
 
 
 
@@ -124,4 +138,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint27
+//checkpoint28
