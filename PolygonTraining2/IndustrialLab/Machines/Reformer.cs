@@ -15,6 +15,9 @@ namespace IndustrialLab.Machines
         public double CurrentPressure { get; set; } = 2;
         public int PressureProgress { get; set; } = 0;
 
+        public int BlowTime { get; set; } = 5;
+        public int ChangeTime { get; set; } = 5;
+
         public bool EmergencyStopped { get; private set; } = false;
 
         private Random random = new Random();
@@ -53,19 +56,19 @@ namespace IndustrialLab.Machines
             EmergencyStopped = false;
             Status = "Stopped";
         }
-        public void NextStep(int blowTime, int changeTime)
+        public void NextStep()
         {
             StepTime++;
 
             int requiredTime = 1;
 
             if (CurrentStep == 3)
-                requiredTime = blowTime;
+                requiredTime = BlowTime;
 
             if (CurrentStep == 3)
             {
                 PressureProgress = BasePressureProgress +
-                    (100 - BasePressureProgress) * StepTime / blowTime; //считает прогресс давления в процентах от BasePressureProgress до 100
+                    (100 - BasePressureProgress) * StepTime / BlowTime; //считает прогресс давления в процентах от BasePressureProgress до 100
 
                 if (PressureProgress > 100)
                     PressureProgress = 100;
@@ -76,7 +79,7 @@ namespace IndustrialLab.Machines
             }
 
             if (CurrentStep == 5)
-                requiredTime = changeTime;
+                requiredTime = ChangeTime;
 
             if (StepTime >= requiredTime)
             {

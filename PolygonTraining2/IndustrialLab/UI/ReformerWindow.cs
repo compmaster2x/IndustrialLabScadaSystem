@@ -31,9 +31,22 @@ namespace PolygonTraining2.IndustrialLab.UI
             InitializeComponent();
             this.reformer = reformer;
 
+            blowTime.Value = reformer.BlowTime;
+            changeTime.Value = reformer.ChangeTime;
+
+            blowTime.ValueChanged += (s, e) =>
+            {
+                reformer.BlowTime = (int)blowTime.Value; //при изменении значения в blowTime, обновляем BlowTime в объекте reformer, типо из реформера берем и в реформере обновляем значение BlowTime на то, что выбрал пользователь в numericUpDown
+            };
+
+            changeTime.ValueChanged += (s, e) =>
+            {
+                reformer.ChangeTime = (int)changeTime.Value;
+            };
+
             workTimer.Interval = 1000;
             workTimer.Tick += (s, e) => reformer_work();
-
+            workTimer.Start();
             airPressureBar.Minimum = 0;
             airPressureBar.Maximum = 100;
             airPressureBar.Value = 0;
@@ -103,8 +116,6 @@ namespace PolygonTraining2.IndustrialLab.UI
                 p3.BackColor = Color.Blue;
                 p4.BackColor = Color.Blue;
                 p5.BackColor = Color.Blue;
-
-                reformer.NextStep((int)blowTime.Value, (int)changeTime.Value);
 
                 if (reformer.CurrentStep != lastLoggedStep)
                 {

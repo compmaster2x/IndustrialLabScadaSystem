@@ -11,10 +11,16 @@ namespace PolygonTraining2
         private int furnaceCount = 0;
         private int crusherCount = 0;
         private int reformerCount = 0;
+        private List<Reformer> reformers = new List<Reformer>(); //список для хранения всех экземпляров Reformer
+        private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
 
         public mainForm()
         {
             InitializeComponent();
+
+            machineTimer.Interval = 1000;
+            machineTimer.Tick += MachineTimer_Tick;
+            machineTimer.Start();
 
         }
 
@@ -75,6 +81,7 @@ namespace PolygonTraining2
                     reformerCount++;
 
                     Reformer reformer = new Reformer();
+                    reformers.Add(reformer); //добавляем новый экземпляр Reformer в список reformers    
 
                     MachineView reformerView = new MachineView(reformer);
 
@@ -94,12 +101,27 @@ namespace PolygonTraining2
 
         }
 
+
+        private void MachineTimer_Tick(object sender, EventArgs e)
+        {
+            foreach (Reformer reformer in reformers)
+            {
+                if (reformer.PowerOn && reformer.AutoMode)
+                {
+                    reformer.NextStep();
+                }
+            }
+        }
+
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
+
+
+
     }
 }
 
 
-//checkpoint26
+//checkpoint27
