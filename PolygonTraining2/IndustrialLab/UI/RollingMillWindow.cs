@@ -25,6 +25,18 @@ namespace PolygonTraining2.IndustrialLab.UI
             InitializeComponent();
 
             this.machine = machine;
+            pressureBar.Scroll += pressureBar_Scroll;
+            thickTrack.Scroll += thickTrack_Scroll;
+        }
+
+        private void pressureBar_Scroll(object sender, EventArgs e)
+        {
+            label6.Text = pressureBar.Value + " bar";
+        }
+
+        private void thickTrack_Scroll(object sender, EventArgs e)
+        {
+            label7.Text = thickTrack.Value + " mm";
         }
 
         private void label4_Click(object sender, EventArgs e)

@@ -32,70 +32,70 @@
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             pictureBox1 = new PictureBox();
-            progressBar1 = new ProgressBar();
-            progressBar2 = new ProgressBar();
-            progressBar3 = new ProgressBar();
-            progressBar4 = new ProgressBar();
+            speedBar1 = new ProgressBar();
+            inThicknessBar = new ProgressBar();
+            outThicknessBar = new ProgressBar();
+            hidroPressBar = new ProgressBar();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
-            trackBar1 = new TrackBar();
-            trackBar2 = new TrackBar();
+            speedBar = new TrackBar();
+            pressureBar = new TrackBar();
             label5 = new Label();
             label6 = new Label();
-            trackBar3 = new TrackBar();
+            thickTrack = new TrackBar();
             label7 = new Label();
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
-            radioButton3 = new RadioButton();
-            tableLayoutPanel1 = new TableLayoutPanel();
+            radStart = new RadioButton();
+            radStop = new RadioButton();
+            radReset = new RadioButton();
+            storageTable = new TableLayoutPanel();
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            label8 = new Label();
+            estimatedTime = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)speedBar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pressureBar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)thickTrack).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.Снимок_экрана_2026_11_19_184420;
-            pictureBox1.Location = new Point(151, 116);
+            pictureBox1.Location = new Point(202, 116);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(391, 159);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
-            // progressBar1
+            // speedBar1
             // 
-            progressBar1.Location = new Point(37, 38);
-            progressBar1.Name = "progressBar1";
-            progressBar1.Size = new Size(100, 23);
-            progressBar1.TabIndex = 1;
+            speedBar1.Location = new Point(37, 38);
+            speedBar1.Name = "speedBar1";
+            speedBar1.Size = new Size(100, 23);
+            speedBar1.TabIndex = 1;
             // 
-            // progressBar2
+            // inThicknessBar
             // 
-            progressBar2.Location = new Point(232, 38);
-            progressBar2.Name = "progressBar2";
-            progressBar2.Size = new Size(100, 23);
-            progressBar2.TabIndex = 1;
+            inThicknessBar.Location = new Point(232, 38);
+            inThicknessBar.Name = "inThicknessBar";
+            inThicknessBar.Size = new Size(100, 23);
+            inThicknessBar.TabIndex = 1;
             // 
-            // progressBar3
+            // outThicknessBar
             // 
-            progressBar3.Location = new Point(464, 38);
-            progressBar3.Name = "progressBar3";
-            progressBar3.Size = new Size(100, 23);
-            progressBar3.TabIndex = 1;
+            outThicknessBar.Location = new Point(464, 38);
+            outThicknessBar.Name = "outThicknessBar";
+            outThicknessBar.Size = new Size(100, 23);
+            outThicknessBar.TabIndex = 1;
             // 
-            // progressBar4
+            // hidroPressBar
             // 
-            progressBar4.Location = new Point(658, 38);
-            progressBar4.Name = "progressBar4";
-            progressBar4.Size = new Size(100, 23);
-            progressBar4.TabIndex = 1;
+            hidroPressBar.Location = new Point(658, 38);
+            hidroPressBar.Name = "hidroPressBar";
+            hidroPressBar.Size = new Size(100, 23);
+            hidroPressBar.TabIndex = 1;
             // 
             // label1
             // 
@@ -134,19 +134,21 @@
             label4.Text = "HidraulicPressure";
             label4.Click += label4_Click;
             // 
-            // trackBar1
+            // speedBar
             // 
-            trackBar1.Location = new Point(12, 96);
-            trackBar1.Name = "trackBar1";
-            trackBar1.Size = new Size(104, 45);
-            trackBar1.TabIndex = 3;
+            speedBar.Location = new Point(9, 96);
+            speedBar.Name = "speedBar";
+            speedBar.Size = new Size(104, 45);
+            speedBar.TabIndex = 3;
             // 
-            // trackBar2
+            // pressureBar
             // 
-            trackBar2.Location = new Point(-1, 204);
-            trackBar2.Name = "trackBar2";
-            trackBar2.Size = new Size(104, 45);
-            trackBar2.TabIndex = 3;
+            pressureBar.Location = new Point(-1, 204);
+            pressureBar.Maximum = 200;
+            pressureBar.Name = "pressureBar";
+            pressureBar.Size = new Size(104, 45);
+            pressureBar.TabIndex = 3;
+            pressureBar.TickFrequency = 20;
             // 
             // label5
             // 
@@ -166,12 +168,15 @@
             label6.TabIndex = 2;
             label6.Text = "pressure";
             // 
-            // trackBar3
+            // thickTrack
             // 
-            trackBar3.Location = new Point(9, 304);
-            trackBar3.Name = "trackBar3";
-            trackBar3.Size = new Size(104, 45);
-            trackBar3.TabIndex = 3;
+            thickTrack.Location = new Point(9, 304);
+            thickTrack.Maximum = 20;
+            thickTrack.Minimum = 1;
+            thickTrack.Name = "thickTrack";
+            thickTrack.Size = new Size(104, 45);
+            thickTrack.TabIndex = 3;
+            thickTrack.Value = 1;
             // 
             // label7
             // 
@@ -182,51 +187,51 @@
             label7.TabIndex = 2;
             label7.Text = "inThickness";
             // 
-            // radioButton1
+            // radStart
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(151, 281);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(114, 24);
-            radioButton1.TabIndex = 4;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "radioButton1";
-            radioButton1.UseVisualStyleBackColor = true;
+            radStart.AutoSize = true;
+            radStart.Location = new Point(151, 281);
+            radStart.Name = "radStart";
+            radStart.Size = new Size(114, 24);
+            radStart.TabIndex = 4;
+            radStart.TabStop = true;
+            radStart.Text = "radioButton1";
+            radStart.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // radStop
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(151, 311);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(114, 24);
-            radioButton2.TabIndex = 4;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "radioButton1";
-            radioButton2.UseVisualStyleBackColor = true;
+            radStop.AutoSize = true;
+            radStop.Location = new Point(151, 311);
+            radStop.Name = "radStop";
+            radStop.Size = new Size(114, 24);
+            radStop.TabIndex = 4;
+            radStop.TabStop = true;
+            radStop.Text = "radioButton1";
+            radStop.UseVisualStyleBackColor = true;
             // 
-            // radioButton3
+            // radReset
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(151, 341);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(114, 24);
-            radioButton3.TabIndex = 4;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "radioButton1";
-            radioButton3.UseVisualStyleBackColor = true;
+            radReset.AutoSize = true;
+            radReset.Location = new Point(151, 341);
+            radReset.Name = "radReset";
+            radReset.Size = new Size(114, 24);
+            radReset.TabIndex = 4;
+            radReset.TabStop = true;
+            radReset.Text = "radioButton1";
+            radReset.UseVisualStyleBackColor = true;
             // 
-            // tableLayoutPanel1
+            // storageTable
             // 
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Location = new Point(599, 116);
-            tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Size = new Size(189, 336);
-            tableLayoutPanel1.TabIndex = 5;
+            storageTable.ColumnCount = 2;
+            storageTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            storageTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            storageTable.Location = new Point(599, 116);
+            storageTable.Name = "storageTable";
+            storageTable.RowCount = 2;
+            storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            storageTable.Size = new Size(189, 336);
+            storageTable.TabIndex = 5;
             // 
             // chart1
             // 
@@ -234,7 +239,7 @@
             chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             chart1.Legends.Add(legend1);
-            chart1.Location = new Point(282, 281);
+            chart1.Location = new Point(293, 281);
             chart1.Name = "chart1";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
@@ -244,14 +249,14 @@
             chart1.TabIndex = 6;
             chart1.Text = "chart1";
             // 
-            // label8
+            // estimatedTime
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(188, 399);
-            label8.Name = "label8";
-            label8.Size = new Size(25, 20);
-            label8.TabIndex = 7;
-            label8.Text = "10";
+            estimatedTime.AutoSize = true;
+            estimatedTime.Location = new Point(188, 399);
+            estimatedTime.Name = "estimatedTime";
+            estimatedTime.Size = new Size(25, 20);
+            estimatedTime.TabIndex = 7;
+            estimatedTime.Text = "10";
             // 
             // RollingMillWindow
             // 
@@ -259,15 +264,15 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 128, 0);
             ClientSize = new Size(800, 464);
-            Controls.Add(label8);
+            Controls.Add(estimatedTime);
             Controls.Add(chart1);
-            Controls.Add(tableLayoutPanel1);
-            Controls.Add(radioButton3);
-            Controls.Add(radioButton2);
-            Controls.Add(radioButton1);
-            Controls.Add(trackBar3);
-            Controls.Add(trackBar2);
-            Controls.Add(trackBar1);
+            Controls.Add(storageTable);
+            Controls.Add(radReset);
+            Controls.Add(radStop);
+            Controls.Add(radStart);
+            Controls.Add(thickTrack);
+            Controls.Add(pressureBar);
+            Controls.Add(speedBar);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label7);
@@ -275,17 +280,17 @@
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label1);
-            Controls.Add(progressBar4);
-            Controls.Add(progressBar3);
-            Controls.Add(progressBar2);
-            Controls.Add(progressBar1);
+            Controls.Add(hidroPressBar);
+            Controls.Add(outThicknessBar);
+            Controls.Add(inThicknessBar);
+            Controls.Add(speedBar1);
             Controls.Add(pictureBox1);
             Name = "RollingMillWindow";
             Text = "RollingMill";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)speedBar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pressureBar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)thickTrack).EndInit();
             ((System.ComponentModel.ISupportInitialize)chart1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -294,25 +299,26 @@
         #endregion
 
         private PictureBox pictureBox1;
-        private ProgressBar progressBar1;
-        private ProgressBar progressBar2;
-        private ProgressBar progressBar3;
-        private ProgressBar progressBar4;
+        private ProgressBar speedBar1;
+        private ProgressBar inThicknessBar;
+        private ProgressBar outThicknessBar;
+        private ProgressBar hidroPressBar;
         private Label label1;
         private Label label2;
         private Label label3;
-        private Label label4;
-        private TrackBar trackBar1;
-        private TrackBar trackBar2;
+        private Label label4;   
+        private TrackBar speedBar;
+        private TrackBar pressureBar;
+
         private Label label5;
         private Label label6;
-        private TrackBar trackBar3;
+        private TrackBar thickTrack;
         private Label label7;
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
-        private RadioButton radioButton3;
-        private TableLayoutPanel tableLayoutPanel1;
+        private RadioButton radStart;
+        private RadioButton radStop;
+        private RadioButton radReset;
+        private TableLayoutPanel storageTable;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
-        private Label label8;
+        private Label estimatedTime;
     }
 }
