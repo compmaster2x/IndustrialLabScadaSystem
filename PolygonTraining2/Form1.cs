@@ -93,7 +93,7 @@ namespace PolygonTraining2
                     reformerView.BringToFront();
                 }
 
-                else if (equipment == "Rolling Mill")
+                else if (equipment == "RollingMill")
                 {
                     RollingMillMachine rollingMill = new RollingMillMachine();
 
@@ -105,12 +105,8 @@ namespace PolygonTraining2
 
                     mainWorkspace.Controls.Add(rollingMillView); //добавить rollingMillView в коллекцию Controls mainWorkspace
                     rollingMillView.BringToFront(); //переместить rollingMillView на передний план в коллекции Controls mainWorkspace
+                    
                 }
-
-
-
-
-
             }
 
         }
@@ -138,4 +134,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint28
+//checkpoint29

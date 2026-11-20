@@ -27,6 +27,10 @@ namespace PolygonTraining2.IndustrialLab.UI
             machine.StatusChanged += Machine_StatusChanged;
             lblName.Text = machine.Name;
             lblStatus.Text = machine.Status;
+            if (machine is RollingMill)
+            {
+                this.BackColor = Color.DarkGoldenrod;
+            }   
             this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
             lblName.DoubleClick += MachineView_DoubleClick;
             lblStatus.DoubleClick += MachineView_DoubleClick;
@@ -59,7 +63,8 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             else if (machine is RollingMill rollingMill)
             {
-                // Окно настроек добавим позже
+                RollingMillWindow window = new RollingMillWindow(rollingMill);
+                window.Show();
             }
 
         }

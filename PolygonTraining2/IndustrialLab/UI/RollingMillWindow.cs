@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IndustrialLab.Machines;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,11 +11,20 @@ using System.Windows.Forms;
 
 namespace PolygonTraining2.IndustrialLab.UI
 {
-    public partial class RollingMill : Form
+    public partial class RollingMillWindow : Form
     {
-        public RollingMill()
+        public RollingMillWindow()
         {
             InitializeComponent();
+        }
+
+        private RollingMill machine;
+
+        public RollingMillWindow(RollingMill machine)
+        {
+            InitializeComponent();
+
+            this.machine = machine;
         }
 
         private void label4_Click(object sender, EventArgs e)

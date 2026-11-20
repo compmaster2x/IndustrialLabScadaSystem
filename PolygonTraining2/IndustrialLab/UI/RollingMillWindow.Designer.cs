@@ -1,6 +1,6 @@
 ﻿namespace PolygonTraining2.IndustrialLab.UI
 {
-    partial class RollingMill
+    partial class RollingMillWindow
     {
         /// <summary>
         /// Required designer variable.
@@ -51,6 +51,7 @@
             radioButton3 = new RadioButton();
             tableLayoutPanel1 = new TableLayoutPanel();
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            label8 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)trackBar2).BeginInit();
@@ -243,12 +244,22 @@
             chart1.TabIndex = 6;
             chart1.Text = "chart1";
             // 
-            // RollingMill
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(188, 399);
+            label8.Name = "label8";
+            label8.Size = new Size(25, 20);
+            label8.TabIndex = 7;
+            label8.Text = "10";
+            // 
+            // RollingMillWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 128, 0);
             ClientSize = new Size(800, 464);
+            Controls.Add(label8);
             Controls.Add(chart1);
             Controls.Add(tableLayoutPanel1);
             Controls.Add(radioButton3);
@@ -269,7 +280,7 @@
             Controls.Add(progressBar2);
             Controls.Add(progressBar1);
             Controls.Add(pictureBox1);
-            Name = "RollingMill";
+            Name = "RollingMillWindow";
             Text = "RollingMill";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
@@ -302,5 +313,6 @@
         private RadioButton radioButton3;
         private TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private Label label8;
     }
 }
