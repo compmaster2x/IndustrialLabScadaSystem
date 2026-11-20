@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
@@ -52,6 +53,7 @@
             storageTable = new TableLayoutPanel();
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             estimatedTime = new Label();
+            productionTimer = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)speedBar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pressureBar).BeginInit();
@@ -143,7 +145,7 @@
             // 
             // pressureBar
             // 
-            pressureBar.Location = new Point(-1, 204);
+            pressureBar.Location = new Point(12, 207);
             pressureBar.Maximum = 200;
             pressureBar.Name = "pressureBar";
             pressureBar.Size = new Size(104, 45);
@@ -197,6 +199,7 @@
             radStart.TabStop = true;
             radStart.Text = "radioButton1";
             radStart.UseVisualStyleBackColor = true;
+            radStart.CheckedChanged += radStart_CheckedChanged;
             // 
             // radStop
             // 
@@ -257,6 +260,11 @@
             estimatedTime.Size = new Size(25, 20);
             estimatedTime.TabIndex = 7;
             estimatedTime.Text = "10";
+            // 
+            // productionTimer
+            // 
+            productionTimer.Interval = 1000;
+            productionTimer.Tick += productionTimer_Tick;
             // 
             // RollingMillWindow
             // 
@@ -320,5 +328,6 @@
         private TableLayoutPanel storageTable;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private Label estimatedTime;
+        private System.Windows.Forms.Timer productionTimer;
     }
 }
