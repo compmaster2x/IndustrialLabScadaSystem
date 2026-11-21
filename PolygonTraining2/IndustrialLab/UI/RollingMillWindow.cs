@@ -26,6 +26,38 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             InitializeComponent();
 
+            storageTable.ColumnCount = 5; //количество столбиков
+            storageTable.RowCount = 2; //строк
+
+            storageTable.Controls.Clear(); //очистка табл изначально
+            storageTable.ColumnStyles.Clear(); //чистим стиль ячеек
+            storageTable.RowStyles.Clear();
+
+            for (int i = 0; i < 5; i++) //обходим все столбики
+            {
+                storageTable.ColumnStyles.Add(
+                    new ColumnStyle(SizeType.Percent, 20F)); //добавляем новый вид даных для заполнения
+            }
+
+            storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F)); //пол таблицы по высоте строки занимают
+            storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+
+            for (int i = 0; i < 5; i++) //снова обход столбцов табл
+            {
+                Label thicknessLabel = new Label(); //делаем название для толщин
+                thicknessLabel.Text = (i + 1).ToString(); //начинаем с 1 и на рост
+                thicknessLabel.Dock = DockStyle.Fill; //тип заполение
+                thicknessLabel.TextAlign = ContentAlignment.MiddleCenter;  //поцентру надпись делаем
+
+                Label quantityLabel = new Label(); // делаем название на количество
+                quantityLabel.Text = "0"; //изначально все по нулям
+                quantityLabel.Dock = DockStyle.Fill;
+                quantityLabel.TextAlign = ContentAlignment.MiddleCenter;
+
+                storageTable.Controls.Add(thicknessLabel, i, 0); //заполняем первую строку
+                storageTable.Controls.Add(quantityLabel, i, 1);
+            }
+
             this.machine = machine;
             pressureBar.Scroll += pressureBar_Scroll;
             thickTrack.Scroll += thickTrack_Scroll;
@@ -56,11 +88,13 @@ namespace PolygonTraining2.IndustrialLab.UI
             {
                 productionTimer.Stop();
 
-                double outputThickness = CalculateOutputThickness();
+                int outputThickness = (int)CalculateOutputThickness();
 
-                MessageBox.Show($"Plate produced successfully!\nOutput Thickness: {outputThickness:F2} mm");
+                AddProducedPlate(outputThickness);
+
+                
                 thickTrack.Enabled = true;
-                pressureBar.Enabled = true;
+                pressureBar.Enabled = true; 
             }
 
 
@@ -88,6 +122,19 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             return Math.Round(outputThickness, MidpointRounding.AwayFromZero);
         }
+
+        private void AddProducedPlate(int thickness)
+        {
+            Label quantityLabel = (Label)storageTable.GetControlFromPosition(thickness - 1, 1); //чтобы задать правильное место
+
+            int quantity = int.Parse(quantityLabel.Text); //парсим входные даные
+
+            quantity++; //увеличиваем соответствующий лейбл
+
+            quantityLabel.Text = quantity.ToString(); //переобразуем количество в строку
+        }
+
+
 
 
 
