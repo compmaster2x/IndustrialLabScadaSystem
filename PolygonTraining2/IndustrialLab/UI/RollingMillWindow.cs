@@ -21,6 +21,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private RollingMill machine;
         int remainingTime = 10;
+        bool isPaused = false;
 
         public RollingMillWindow(RollingMill machine)
         {
@@ -61,16 +62,27 @@ namespace PolygonTraining2.IndustrialLab.UI
             this.machine = machine;
             pressureBar.Scroll += pressureBar_Scroll;
             thickTrack.Scroll += thickTrack_Scroll;
+
+            inThicknessBar.Minimum = 1;
+            inThicknessBar.Maximum = 20;
+
+            hidroPressBar.Minimum = 0;
+            hidroPressBar.Maximum = 200;
+
+            outThicknessBar.Minimum = 1;
+            outThicknessBar.Maximum = 5;
         }
 
         private void pressureBar_Scroll(object sender, EventArgs e)
         {
             label6.Text = pressureBar.Value + " bar";
+            hidroPressBar.Value = pressureBar.Value;
         }
 
         private void thickTrack_Scroll(object sender, EventArgs e)
         {
             label7.Text = thickTrack.Value + " mm";
+            inThicknessBar.Value = thickTrack.Value;
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -87,14 +99,31 @@ namespace PolygonTraining2.IndustrialLab.UI
             if (remainingTime <= 0)
             {
                 productionTimer.Stop();
-
+                
                 int outputThickness = (int)CalculateOutputThickness();
 
                 AddProducedPlate(outputThickness);
 
-                
-                thickTrack.Enabled = true;
-                pressureBar.Enabled = true; 
+                int pipeCount = int.Parse(count.Text);
+
+                pipeCount--;
+
+                count.Text = pipeCount.ToString();
+
+                outThicknessBar.Value = outputThickness;
+
+                if (pipeCount > 0)
+                {
+                    remainingTime = 10;
+                    estimatedTime.Text = remainingTime.ToString();
+
+                    productionTimer.Start();
+                }
+                else
+                {
+                    thickTrack.Enabled = true;
+                    pressureBar.Enabled = true;
+                }
             }
 
 
@@ -103,11 +132,40 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void radStart_CheckedChanged(object sender, EventArgs e)
         {
-            remainingTime = 10;
-            estimatedTime.Text = remainingTime.ToString();
+            if (!radStart.Checked)
+                return;
+
+            if (int.Parse(count.Text) <= 0)
+            {
+                MessageBox.Show("Not enough raw material!");
+                radStop.Checked = true;
+                return;
+            }
+
+            if (!isPaused)
+            {
+                remainingTime = 10;
+                estimatedTime.Text = remainingTime.ToString();
+            }
+
+            isPaused = false;
+
             thickTrack.Enabled = false;
             pressureBar.Enabled = false;
+
             productionTimer.Start();
+        }
+
+
+        private void radStop_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!radStop.Checked)
+                return;
+
+            productionTimer.Stop();
+            isPaused = true;
+
+            radStart.Checked = false;
         }
 
 
@@ -135,7 +193,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
-
+        
 
 
     }

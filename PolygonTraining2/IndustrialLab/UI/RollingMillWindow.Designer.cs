@@ -54,6 +54,7 @@
             chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             estimatedTime = new Label();
             productionTimer = new System.Windows.Forms.Timer(components);
+            count = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)speedBar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pressureBar).BeginInit();
@@ -211,6 +212,7 @@
             radStop.TabStop = true;
             radStop.Text = "radioButton1";
             radStop.UseVisualStyleBackColor = true;
+            radStop.CheckedChanged += radStop_CheckedChanged;
             // 
             // radReset
             // 
@@ -233,7 +235,7 @@
             storageTable.RowCount = 2;
             storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             storageTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            storageTable.Size = new Size(189, 336);
+            storageTable.Size = new Size(189, 136);
             storageTable.TabIndex = 5;
             // 
             // chart1
@@ -266,12 +268,22 @@
             productionTimer.Interval = 1000;
             productionTimer.Tick += productionTimer_Tick;
             // 
+            // count
+            // 
+            count.AutoSize = true;
+            count.Location = new Point(699, 285);
+            count.Name = "count";
+            count.Size = new Size(17, 20);
+            count.TabIndex = 7;
+            count.Text = "3";
+            // 
             // RollingMillWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 128, 0);
             ClientSize = new Size(800, 464);
+            Controls.Add(count);
             Controls.Add(estimatedTime);
             Controls.Add(chart1);
             Controls.Add(storageTable);
@@ -329,5 +341,6 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private Label estimatedTime;
         private System.Windows.Forms.Timer productionTimer;
+        private Label count;
     }
 }
