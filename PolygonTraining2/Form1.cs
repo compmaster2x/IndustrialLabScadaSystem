@@ -2,7 +2,7 @@
 using IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.UI;
 using RollingMillMachine = IndustrialLab.Machines.RollingMill;
-
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace PolygonTraining2
 {
@@ -134,4 +134,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint36
+//checkpoint37

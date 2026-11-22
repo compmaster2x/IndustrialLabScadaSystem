@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace PolygonTraining2.IndustrialLab.UI
@@ -81,6 +82,42 @@ namespace PolygonTraining2.IndustrialLab.UI
             speedBar1.Maximum = 3;
             speedBar1.Value = 0;
 
+            chart1.Series.Clear();
+            chart1.ChartAreas.Clear();
+
+            ChartArea area = new ChartArea();
+
+            area.AxisX.Title = "Номер пластины";
+            area.AxisY.Title = "Давление (bar)";
+            area.AxisY.Minimum = 0;
+            area.AxisY.Maximum = 200;
+
+            area.AxisY2.Enabled = AxisEnabled.True;
+            area.AxisY2.Title = "Скорость / Толщина";
+            area.AxisY2.Minimum = 0;
+            area.AxisY2.Maximum = 5;
+
+            chart1.ChartAreas.Add(area);
+
+            Series speedSeries = new Series("Speed");
+            speedSeries.ChartType = SeriesChartType.Line;
+            speedSeries.BorderWidth = 2;
+            speedSeries.YAxisType = AxisType.Secondary;
+
+            Series thicknessSeries = new Series("Thickness");
+            thicknessSeries.ChartType = SeriesChartType.Line;
+            thicknessSeries.BorderWidth = 2;
+            thicknessSeries.YAxisType = AxisType.Secondary;
+
+            Series pressureSeries = new Series("Pressure");
+            pressureSeries.ChartType = SeriesChartType.Line;
+            pressureSeries.BorderWidth = 2;
+            pressureSeries.YAxisType = AxisType.Primary;
+
+            chart1.Series.Add(speedSeries);
+            chart1.Series.Add(thicknessSeries);
+            chart1.Series.Add(pressureSeries);
+
             speedBar.Scroll += speedBar_Scroll;
         }
 
@@ -119,6 +156,13 @@ namespace PolygonTraining2.IndustrialLab.UI
                 estimatedTime.Text = "0";
 
                 int outputThickness = (int)CalculateOutputThickness();
+                
+                int plateNumber = chart1.Series["Speed"].Points.Count + 1;
+
+                
+                chart1.Series["Speed"].Points.AddXY(plateNumber, speedBar.Value);
+                chart1.Series["Thickness"].Points.AddXY(plateNumber, outputThickness);
+                chart1.Series["Pressure"].Points.AddXY(plateNumber, pressureBar.Value);
 
                 AddProducedPlate(outputThickness);
 
