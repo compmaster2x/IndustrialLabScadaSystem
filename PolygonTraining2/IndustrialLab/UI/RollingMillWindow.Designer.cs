@@ -272,7 +272,7 @@
             // count
             // 
             count.AutoSize = true;
-            count.Location = new Point(699, 285);
+            count.Location = new Point(681, 281);
             count.Name = "count";
             count.Size = new Size(25, 20);
             count.TabIndex = 7;
