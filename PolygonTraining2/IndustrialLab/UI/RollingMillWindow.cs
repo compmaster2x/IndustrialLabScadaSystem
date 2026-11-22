@@ -77,12 +77,17 @@ namespace PolygonTraining2.IndustrialLab.UI
             speedBar.Value = 0;
             speedBar.TickFrequency = 1;
 
+            speedBar1.Minimum = 0;
+            speedBar1.Maximum = 3;
+            speedBar1.Value = 0;
+
             speedBar.Scroll += speedBar_Scroll;
         }
 
         private void speedBar_Scroll(object sender, EventArgs e)
         {
             estimatedTime.Text = GetProductionTime().ToString() + " sec";
+            speedBar1.Value = speedBar.Value;
         }
 
         private void pressureBar_Scroll(object sender, EventArgs e)
@@ -111,7 +116,8 @@ namespace PolygonTraining2.IndustrialLab.UI
             if (remainingTime <= 0)
             {
                 productionTimer.Stop();
-                
+                estimatedTime.Text = "0";
+
                 int outputThickness = (int)CalculateOutputThickness();
 
                 AddProducedPlate(outputThickness);
@@ -135,6 +141,7 @@ namespace PolygonTraining2.IndustrialLab.UI
                 {
                     thickTrack.Enabled = true;
                     pressureBar.Enabled = true;
+                    speedBar.Enabled = true;
                 }
             }
 
@@ -164,7 +171,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             thickTrack.Enabled = false;
             pressureBar.Enabled = false;
-
+            speedBar.Enabled = false;
             productionTimer.Start();
         }
 
