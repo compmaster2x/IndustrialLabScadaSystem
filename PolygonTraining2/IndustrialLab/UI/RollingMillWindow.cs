@@ -71,6 +71,18 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             outThicknessBar.Minimum = 1;
             outThicknessBar.Maximum = 5;
+
+            speedBar.Minimum = 0;
+            speedBar.Maximum = 3;
+            speedBar.Value = 0;
+            speedBar.TickFrequency = 1;
+
+            speedBar.Scroll += speedBar_Scroll;
+        }
+
+        private void speedBar_Scroll(object sender, EventArgs e)
+        {
+            estimatedTime.Text = GetProductionTime().ToString() + " sec";
         }
 
         private void pressureBar_Scroll(object sender, EventArgs e)
@@ -114,7 +126,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
                 if (pipeCount > 0)
                 {
-                    remainingTime = 10;
+                    remainingTime = GetProductionTime();
                     estimatedTime.Text = remainingTime.ToString();
 
                     productionTimer.Start();
@@ -144,7 +156,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             if (!isPaused)
             {
-                remainingTime = 10;
+                remainingTime = GetProductionTime();
                 estimatedTime.Text = remainingTime.ToString();
             }
 
@@ -192,8 +204,21 @@ namespace PolygonTraining2.IndustrialLab.UI
             quantityLabel.Text = quantity.ToString(); //переобразуем количество в строку
         }
 
+        private int GetProductionTime()
+        {
+            switch (speedBar.Value)
+            {
+                case 0: return 10;
+                case 1: return 6;
+                case 2: return 5;
+                case 3: return 2;
+                default: return 10;
+            }
+        }
 
-        
+
+
+
 
 
     }
