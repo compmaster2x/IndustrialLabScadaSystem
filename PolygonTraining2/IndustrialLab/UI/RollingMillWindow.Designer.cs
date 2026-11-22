@@ -224,6 +224,7 @@
             radReset.TabStop = true;
             radReset.Text = "radioButton1";
             radReset.UseVisualStyleBackColor = true;
+            radReset.CheckedChanged += radReset_CheckedChanged;
             // 
             // storageTable
             // 

@@ -26,7 +26,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         public RollingMillWindow(RollingMill machine)
         {
             InitializeComponent();
-
+            radReset.CheckedChanged += radReset_CheckedChanged;
             storageTable.ColumnCount = 5; //количество столбиков
             storageTable.RowCount = 2; //строк
 
@@ -224,7 +224,40 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+        private void radReset_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!radReset.Checked)
+                return;
 
+            productionTimer.Stop();
+            
+            remainingTime = 10;
+            isPaused = false;
+
+            pressureBar.Value = 0;
+            thickTrack.Value = 1;
+            speedBar.Value = 0;
+
+            
+            hidroPressBar.Value = 0;
+            inThicknessBar.Value = 1;
+            outThicknessBar.Value = 1;
+            speedBar1.Value = 0;
+
+            
+            label6.Text = "0 bar";
+            label7.Text = "1 mm";
+            estimatedTime.Text = GetProductionTime().ToString() + " sec";
+
+            
+            pressureBar.Enabled = true;
+            thickTrack.Enabled = true;
+            speedBar.Enabled = true;
+
+            
+            radStart.Checked = false;
+            radStop.Checked = false;
+        }
 
 
 
