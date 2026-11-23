@@ -67,6 +67,12 @@ namespace PolygonTraining2.IndustrialLab.UI
                 window.Show();
             }
 
+            else if (machine is OreMiner oreMiner)
+            {
+                OreMinerWindow window = new OreMinerWindow(oreMiner);
+                window.Show();
+            }
+
         }
 
 

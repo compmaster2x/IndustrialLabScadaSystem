@@ -107,6 +107,19 @@ namespace PolygonTraining2
                     rollingMillView.BringToFront(); //переместить rollingMillView на передний план в коллекции Controls mainWorkspace
                     
                 }
+                else if (equipment == "Ore Miner")
+                {
+                    OreMiner oreMiner = new OreMiner();
+
+                    MachineView oreMinerView = new MachineView(oreMiner);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    oreMinerView.Location = location;
+
+                    mainWorkspace.Controls.Add(oreMinerView);
+                    oreMinerView.BringToFront();
+                }
             }
 
         }
@@ -134,4 +147,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint37
+//checkpoint38
