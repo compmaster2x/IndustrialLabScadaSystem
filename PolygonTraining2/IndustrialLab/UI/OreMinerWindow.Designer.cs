@@ -46,7 +46,7 @@
             copperProgress = new ProgressBar();
             progressBar4 = new ProgressBar();
             progressBar5 = new ProgressBar();
-            coalTimer = new System.Windows.Forms.Timer(components);
+            CoalTimer = new System.Windows.Forms.Timer(components);
             ironTimer = new System.Windows.Forms.Timer(components);
             copperTimer = new System.Windows.Forms.Timer(components);
             timer4 = new System.Windows.Forms.Timer(components);
@@ -205,9 +205,20 @@
             progressBar5.Size = new Size(237, 23);
             progressBar5.TabIndex = 3;
             // 
-            // coalTimer
+            // CoalTimer
             // 
-            coalTimer.Interval = 1000;
+            CoalTimer.Interval = 1000;
+            CoalTimer.Tick += CoalTimer_Tick;
+            // 
+            // ironTimer
+            // 
+            ironTimer.Interval = 1000;
+            ironTimer.Tick += IronTimer_Tick;
+            // 
+            // copperTimer
+            // 
+            copperTimer.Interval = 1000;
+            copperTimer.Tick += CopperTimer_Tick;
             // 
             // lblFuelDisplay
             // 
@@ -280,7 +291,7 @@
         private ProgressBar copperProgress;
         private ProgressBar progressBar4;
         private ProgressBar progressBar5;
-        private System.Windows.Forms.Timer coalTimer;
+        private System.Windows.Forms.Timer CoalTimer;
         private System.Windows.Forms.Timer ironTimer;
         private System.Windows.Forms.Timer copperTimer;
         private System.Windows.Forms.Timer timer4;

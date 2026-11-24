@@ -14,17 +14,20 @@ namespace IndustrialLab.Machines
         public int IronStorage { get; private set; }
         public int CopperStorage { get; private set; }
 
+        
+        
+
         public int MaxStorage { get; } = 20;
         public OreMiner() : base("Ore Miner")
         {
         }
 
         // Вместимость хранилищ
-        public int MaxFuel { get; } = 10;
+        public int MaxFuel { get; } = 10000;
         
 
         // Текущие запасы
-        public int Fuel { get; private set; } = 10;
+        public int Fuel { get; private set; } = 8000;
 
 
 
@@ -45,6 +48,16 @@ namespace IndustrialLab.Machines
             if (CopperStorage < MaxStorage)
                 CopperStorage++;
         }
+
+        public bool ConsumeFuel(double amount)
+        {
+            if (Fuel < amount)
+                return false;
+
+            Fuel -= (int)amount;
+            return true;
+        }
+
 
 
 

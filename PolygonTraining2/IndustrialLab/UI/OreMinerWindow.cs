@@ -6,24 +6,52 @@ namespace PolygonTraining2.IndustrialLab.UI
 {
     public partial class OreMinerWindow : Form
     {
-        private OreMiner machine;
+        private OreMiner machine; 
+        private bool isStarted = false;
+
 
         public OreMinerWindow(OreMiner machine)
         {
             InitializeComponent();
-
+            coalProgress.Maximum = 10;
+            ironProgress.Maximum = 10;
+            copperProgress.Maximum = 10;
             this.machine = machine;
             chkCoal.CheckedChanged += (s, e) =>
-            machine.MineCoal = chkCoal.Checked;
+            {
+                machine.MineCoal = chkCoal.Checked;
+
+                if (isStarted)
+                {
+                    if (chkCoal.Checked) CoalTimer.Start();
+                    else CoalTimer.Stop();
+                }
+            };
 
             chkIron.CheckedChanged += (s, e) =>
+            {
                 machine.MineIron = chkIron.Checked;
 
+                if (isStarted)
+                {
+                    if (chkIron.Checked) ironTimer.Start();
+                    else ironTimer.Stop();
+                }
+            };
+
             chkCopper.CheckedChanged += (s, e) =>
+            {
                 machine.MineCopper = chkCopper.Checked;
 
+                if (isStarted)
+                {
+                    if (chkCopper.Checked) copperTimer.Start();
+                    else copperTimer.Stop();
+                }
+            };
 
-            coalTimer.Tick += CoalTimer_Tick;
+
+            CoalTimer.Tick += CoalTimer_Tick;
             ironTimer.Tick += IronTimer_Tick;
             copperTimer.Tick += CopperTimer_Tick;
         }
@@ -31,46 +59,89 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void CoalTimer_Tick(object sender, EventArgs e)
         {
-            if (!machine.MineCoal) return;
+            if (coalProgress.Value < coalProgress.Maximum)
+                coalProgress.Value++;
 
-            if (machine.CoalStorage < machine.MaxStorage)
+            if (coalProgress.Value >= coalProgress.Maximum)
             {
-                machine.AddCoal();
-                lblCoal.Text = $"Coal: {machine.CoalStorage}";
+                if (machine.ConsumeFuel(10))
+                {
+                    machine.AddCoal();
+                    lblCoal.Text = $"Coal: {machine.CoalStorage}";
+                    lblFuelDisplay.Text = $"{machine.Fuel}";
+                }
+                else
+                {
+                    StopMining();
+                }
+
+                coalProgress.Value = 0;
             }
         }
 
         private void IronTimer_Tick(object sender, EventArgs e)
         {
-            if (!machine.MineIron) return;
+            if (ironProgress.Value < ironProgress.Maximum)
+                ironProgress.Value++;
 
-            if (machine.IronStorage < machine.MaxStorage)
+            if (ironProgress.Value >= ironProgress.Maximum)
             {
-                machine.AddIron();
-                lblIron.Text = $"Iron: {machine.IronStorage}";
+                if (machine.ConsumeFuel(10))
+                {
+                    machine.AddIron();
+                    lblIron.Text = $"Iron: {machine.IronStorage}";
+                    lblFuelDisplay.Text = $"{machine.Fuel}";
+                }
+                else
+                {
+                    StopMining();
+                }
+
+                ironProgress.Value = 0;
             }
         }
 
         private void CopperTimer_Tick(object sender, EventArgs e)
         {
-            if (!machine.MineCopper) return;
+            if (copperProgress.Value < copperProgress.Maximum)
+                copperProgress.Value++;
 
-            if (machine.CopperStorage < machine.MaxStorage)
+            if (copperProgress.Value >= copperProgress.Maximum)
             {
-                machine.AddCopper();
-                lblCopper.Text = $"Copper: {machine.CopperStorage}";
+                if (machine.ConsumeFuel(10))
+                {
+                    machine.AddCopper();
+                    lblCopper.Text = $"Copper: {machine.CopperStorage}";
+                    lblFuelDisplay.Text = $"{machine.Fuel}";
+                }
+                else
+                {
+                    StopMining();
+                }
+
+                copperProgress.Value = 0;
             }
         }
 
 
         private void StartMining()
         {
+            isStarted = true;
             lblRunLed.ForeColor = Color.LimeGreen;
+
+            if (chkCoal.Checked) CoalTimer.Start();
+            if (chkIron.Checked) ironTimer.Start();
+            if (chkCopper.Checked) copperTimer.Start();
         }
 
         private void StopMining()
         {
+            isStarted = false;
             lblRunLed.ForeColor = Color.Black;
+
+            CoalTimer.Stop();
+            ironTimer.Stop();
+            copperTimer.Stop();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -82,5 +153,17 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             StopMining();
         }
+
+
+
+
+
+        
+
+
+
+
+
+
     }
 }
