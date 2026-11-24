@@ -51,6 +51,8 @@
             copperTimer = new System.Windows.Forms.Timer(components);
             timer4 = new System.Windows.Forms.Timer(components);
             timer5 = new System.Windows.Forms.Timer(components);
+            lblFuelDisplay = new Label();
+            lblRunLed = new Label();
             SuspendLayout();
             // 
             // chkCoal
@@ -109,8 +111,9 @@
             button1.Name = "button1";
             button1.Size = new Size(75, 36);
             button1.TabIndex = 1;
-            button1.Text = "button1";
+            button1.Text = "start";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
@@ -118,8 +121,9 @@
             button2.Name = "button2";
             button2.Size = new Size(75, 39);
             button2.TabIndex = 1;
-            button2.Text = "button1";
+            button2.Text = "stop";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // lblCoal
             // 
@@ -205,12 +209,35 @@
             // 
             coalTimer.Interval = 1000;
             // 
+            // lblFuelDisplay
+            // 
+            lblFuelDisplay.AutoSize = true;
+            lblFuelDisplay.BackColor = Color.Black;
+            lblFuelDisplay.Font = new Font("Microsoft YaHei UI", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            lblFuelDisplay.ForeColor = Color.Lime;
+            lblFuelDisplay.Location = new Point(648, 124);
+            lblFuelDisplay.Name = "lblFuelDisplay";
+            lblFuelDisplay.Size = new Size(148, 50);
+            lblFuelDisplay.TabIndex = 4;
+            lblFuelDisplay.Text = "1000.0";
+            // 
+            // lblRunLed
+            // 
+            lblRunLed.AutoSize = true;
+            lblRunLed.Location = new Point(626, 20);
+            lblRunLed.Name = "lblRunLed";
+            lblRunLed.Size = new Size(18, 20);
+            lblRunLed.TabIndex = 5;
+            lblRunLed.Text = "●";
+            // 
             // OreMinerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 0, 0);
             ClientSize = new Size(800, 450);
+            Controls.Add(lblRunLed);
+            Controls.Add(lblFuelDisplay);
             Controls.Add(progressBar5);
             Controls.Add(progressBar4);
             Controls.Add(copperProgress);
@@ -258,5 +285,7 @@
         private System.Windows.Forms.Timer copperTimer;
         private System.Windows.Forms.Timer timer4;
         private System.Windows.Forms.Timer timer5;
+        private Label lblFuelDisplay;
+        private Label lblRunLed;
     }
 }

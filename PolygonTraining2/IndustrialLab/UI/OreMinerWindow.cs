@@ -11,7 +11,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         public OreMinerWindow(OreMiner machine)
         {
             InitializeComponent();
-            
+
             this.machine = machine;
             chkCoal.CheckedChanged += (s, e) =>
             machine.MineCoal = chkCoal.Checked;
@@ -63,6 +63,24 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+        private void StartMining()
+        {
+            lblRunLed.ForeColor = Color.LimeGreen;
+        }
 
+        private void StopMining()
+        {
+            lblRunLed.ForeColor = Color.Black;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            StartMining();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            StopMining();
+        }
     }
 }
