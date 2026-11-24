@@ -54,6 +54,20 @@ namespace PolygonTraining2.IndustrialLab.UI
             CoalTimer.Tick += CoalTimer_Tick;
             ironTimer.Tick += IronTimer_Tick;
             copperTimer.Tick += CopperTimer_Tick;
+
+            coalSpeed.ValueChanged += (s, e) =>
+            CoalTimer.Interval = GetMiningTime(coalSpeed.Value) * 100;
+
+            ironSpeed.ValueChanged += (s, e) =>
+                ironTimer.Interval = GetMiningTime(ironSpeed.Value) * 100;
+
+            copperSpeed.ValueChanged += (s, e) =>
+                copperTimer.Interval = GetMiningTime(copperSpeed.Value) * 100;
+
+
+            CoalTimer.Interval = GetMiningTime(coalSpeed.Value) * 100;
+            ironTimer.Interval = GetMiningTime(ironSpeed.Value) * 100;
+            copperTimer.Interval = GetMiningTime(copperSpeed.Value) * 100;
         }
 
 
@@ -155,10 +169,23 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
+        private int GetMiningTime(int speed)
+        {
+            switch (speed)
+            {
+                case 1: return 10;
+                case 2: return 7;
+                case 3: return 4;
+                case 4: return 2;
+                default: return 10;
+            }
+        }
 
 
 
-        
+
+
+
 
 
 

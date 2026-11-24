@@ -53,6 +53,15 @@
             timer5 = new System.Windows.Forms.Timer(components);
             lblFuelDisplay = new Label();
             lblRunLed = new Label();
+            coalSpeed = new TrackBar();
+            ironSpeed = new TrackBar();
+            copperSpeed = new TrackBar();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            ((System.ComponentModel.ISupportInitialize)coalSpeed).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ironSpeed).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)copperSpeed).BeginInit();
             SuspendLayout();
             // 
             // chkCoal
@@ -68,7 +77,7 @@
             // chkIron
             // 
             chkIron.AutoSize = true;
-            chkIron.Location = new Point(15, 55);
+            chkIron.Location = new Point(15, 94);
             chkIron.Name = "chkIron";
             chkIron.Size = new Size(54, 24);
             chkIron.TabIndex = 0;
@@ -78,7 +87,7 @@
             // chkCopper
             // 
             chkCopper.AutoSize = true;
-            chkCopper.Location = new Point(12, 84);
+            chkCopper.Location = new Point(12, 153);
             chkCopper.Name = "chkCopper";
             chkCopper.Size = new Size(75, 24);
             chkCopper.TabIndex = 0;
@@ -88,7 +97,7 @@
             // checkBox4
             // 
             checkBox4.AutoSize = true;
-            checkBox4.Location = new Point(12, 114);
+            checkBox4.Location = new Point(12, 183);
             checkBox4.Name = "checkBox4";
             checkBox4.Size = new Size(57, 24);
             checkBox4.TabIndex = 0;
@@ -98,7 +107,7 @@
             // checkBox5
             // 
             checkBox5.AutoSize = true;
-            checkBox5.Location = new Point(12, 144);
+            checkBox5.Location = new Point(12, 213);
             checkBox5.Name = "checkBox5";
             checkBox5.Size = new Size(45, 24);
             checkBox5.TabIndex = 0;
@@ -137,7 +146,7 @@
             // lblIron
             // 
             lblIron.AutoSize = true;
-            lblIron.Location = new Point(364, 56);
+            lblIron.Location = new Point(364, 95);
             lblIron.Name = "lblIron";
             lblIron.Size = new Size(50, 20);
             lblIron.TabIndex = 2;
@@ -146,7 +155,7 @@
             // lblCopper
             // 
             lblCopper.AutoSize = true;
-            lblCopper.Location = new Point(364, 88);
+            lblCopper.Location = new Point(364, 157);
             lblCopper.Name = "lblCopper";
             lblCopper.Size = new Size(50, 20);
             lblCopper.TabIndex = 2;
@@ -155,7 +164,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(364, 114);
+            label4.Location = new Point(364, 183);
             label4.Name = "label4";
             label4.Size = new Size(50, 20);
             label4.TabIndex = 2;
@@ -164,7 +173,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(364, 148);
+            label5.Location = new Point(364, 217);
             label5.Name = "label5";
             label5.Size = new Size(50, 20);
             label5.TabIndex = 2;
@@ -179,28 +188,28 @@
             // 
             // ironProgress
             // 
-            ironProgress.Location = new Point(108, 53);
+            ironProgress.Location = new Point(108, 92);
             ironProgress.Name = "ironProgress";
             ironProgress.Size = new Size(237, 23);
             ironProgress.TabIndex = 3;
             // 
             // copperProgress
             // 
-            copperProgress.Location = new Point(108, 82);
+            copperProgress.Location = new Point(108, 151);
             copperProgress.Name = "copperProgress";
             copperProgress.Size = new Size(237, 23);
             copperProgress.TabIndex = 3;
             // 
             // progressBar4
             // 
-            progressBar4.Location = new Point(108, 115);
+            progressBar4.Location = new Point(108, 184);
             progressBar4.Name = "progressBar4";
             progressBar4.Size = new Size(237, 23);
             progressBar4.TabIndex = 3;
             // 
             // progressBar5
             // 
-            progressBar5.Location = new Point(108, 144);
+            progressBar5.Location = new Point(108, 213);
             progressBar5.Name = "progressBar5";
             progressBar5.Size = new Size(237, 23);
             progressBar5.TabIndex = 3;
@@ -241,12 +250,75 @@
             lblRunLed.TabIndex = 5;
             lblRunLed.Text = "●";
             // 
+            // coalSpeed
+            // 
+            coalSpeed.Location = new Point(451, 28);
+            coalSpeed.Maximum = 4;
+            coalSpeed.Minimum = 1;
+            coalSpeed.Name = "coalSpeed";
+            coalSpeed.Size = new Size(104, 45);
+            coalSpeed.TabIndex = 6;
+            coalSpeed.Value = 1;
+            // 
+            // ironSpeed
+            // 
+            ironSpeed.Location = new Point(451, 92);
+            ironSpeed.Maximum = 4;
+            ironSpeed.Minimum = 1;
+            ironSpeed.Name = "ironSpeed";
+            ironSpeed.Size = new Size(104, 45);
+            ironSpeed.TabIndex = 6;
+            ironSpeed.Value = 1;
+            // 
+            // copperSpeed
+            // 
+            copperSpeed.Location = new Point(451, 162);
+            copperSpeed.Maximum = 4;
+            copperSpeed.Minimum = 1;
+            copperSpeed.Name = "copperSpeed";
+            copperSpeed.Size = new Size(104, 45);
+            copperSpeed.TabIndex = 6;
+            copperSpeed.Value = 1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(561, 28);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 20);
+            label1.TabIndex = 7;
+            label1.Text = "label1";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(561, 92);
+            label2.Name = "label2";
+            label2.Size = new Size(50, 20);
+            label2.TabIndex = 7;
+            label2.Text = "label1";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(561, 162);
+            label3.Name = "label3";
+            label3.Size = new Size(50, 20);
+            label3.TabIndex = 7;
+            label3.Text = "label1";
+            // 
             // OreMinerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 0, 0);
             ClientSize = new Size(800, 450);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(copperSpeed);
+            Controls.Add(ironSpeed);
+            Controls.Add(coalSpeed);
             Controls.Add(lblRunLed);
             Controls.Add(lblFuelDisplay);
             Controls.Add(progressBar5);
@@ -268,6 +340,9 @@
             Controls.Add(chkCoal);
             Name = "OreMinerWindow";
             Text = "OreMinerWindow";
+            ((System.ComponentModel.ISupportInitialize)coalSpeed).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ironSpeed).EndInit();
+            ((System.ComponentModel.ISupportInitialize)copperSpeed).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -298,5 +373,11 @@
         private System.Windows.Forms.Timer timer5;
         private Label lblFuelDisplay;
         private Label lblRunLed;
+        private TrackBar coalSpeed;
+        private TrackBar ironSpeed;
+        private TrackBar copperSpeed;
+        private Label label1;
+        private Label label2;
+        private Label label3;
     }
 }
