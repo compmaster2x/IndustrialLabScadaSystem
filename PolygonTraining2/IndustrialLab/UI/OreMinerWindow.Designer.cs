@@ -216,17 +216,14 @@
             // 
             // CoalTimer
             // 
-            CoalTimer.Interval = 1000;
             CoalTimer.Tick += CoalTimer_Tick;
             // 
             // ironTimer
             // 
-            ironTimer.Interval = 1000;
             ironTimer.Tick += IronTimer_Tick;
             // 
             // copperTimer
             // 
-            copperTimer.Interval = 1000;
             copperTimer.Tick += CopperTimer_Tick;
             // 
             // lblFuelDisplay

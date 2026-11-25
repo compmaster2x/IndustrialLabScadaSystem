@@ -8,14 +8,16 @@ namespace PolygonTraining2.IndustrialLab.UI
     {
         private OreMiner machine; 
         private bool isStarted = false;
-
+        private int coalElapsed = 0;
+        private int ironElapsed = 0;
+        private int copperElapsed = 0;
 
         public OreMinerWindow(OreMiner machine)
         {
             InitializeComponent();
-            coalProgress.Maximum = 10;
-            ironProgress.Maximum = 10;
-            copperProgress.Maximum = 10;
+            coalProgress.Maximum = 100;
+            ironProgress.Maximum = 100;
+            copperProgress.Maximum = 100;
             this.machine = machine;
             chkCoal.CheckedChanged += (s, e) =>
             {
@@ -55,32 +57,28 @@ namespace PolygonTraining2.IndustrialLab.UI
             ironTimer.Tick += IronTimer_Tick;
             copperTimer.Tick += CopperTimer_Tick;
 
-            coalSpeed.ValueChanged += (s, e) =>
-            CoalTimer.Interval = GetMiningTime(coalSpeed.Value) * 100;
-
-            ironSpeed.ValueChanged += (s, e) =>
-                ironTimer.Interval = GetMiningTime(ironSpeed.Value) * 100;
-
-            copperSpeed.ValueChanged += (s, e) =>
-                copperTimer.Interval = GetMiningTime(copperSpeed.Value) * 100;
+            
 
 
-            CoalTimer.Interval = GetMiningTime(coalSpeed.Value) * 100;
-            ironTimer.Interval = GetMiningTime(ironSpeed.Value) * 100;
-            copperTimer.Interval = GetMiningTime(copperSpeed.Value) * 100;
+            
         }
 
 
         private void CoalTimer_Tick(object sender, EventArgs e)
         {
-            if (coalProgress.Value < coalProgress.Maximum)
-                coalProgress.Value++;
+            coalElapsed += 100;
 
-            if (coalProgress.Value >= coalProgress.Maximum)
+            int totalTime = GetMiningTime(coalSpeed.Value) * 1000;
+
+            coalProgress.Value = coalElapsed * 100 / totalTime;
+
+            if (coalElapsed >= totalTime) //если проход уголька больше за полное время нужное
             {
-                if (machine.ConsumeFuel(10))
+                int fuelCost = 10 + (coalSpeed.Value - 1);
+
+                if (machine.ConsumeFuel(fuelCost))
                 {
-                    machine.AddCoal();
+                    machine.AddCoal(); //добавляем уголь
                     lblCoal.Text = $"Coal: {machine.CoalStorage}";
                     lblFuelDisplay.Text = $"{machine.Fuel}";
                 }
@@ -89,18 +87,27 @@ namespace PolygonTraining2.IndustrialLab.UI
                     StopMining();
                 }
 
+                coalElapsed = 0;
                 coalProgress.Value = 0;
             }
         }
 
+
         private void IronTimer_Tick(object sender, EventArgs e)
         {
-            if (ironProgress.Value < ironProgress.Maximum)
-                ironProgress.Value++;
+            ironElapsed += 100;
 
-            if (ironProgress.Value >= ironProgress.Maximum)
+            int totalTime = GetMiningTime(ironSpeed.Value) * 1000;
+
+            ironProgress.Value = ironElapsed * 100 / totalTime;
+
+            if (ironElapsed >= totalTime)
             {
-                if (machine.ConsumeFuel(10))
+                
+
+                int fuelCost = 10 + (ironSpeed.Value - 1);
+
+                if (machine.ConsumeFuel(fuelCost))
                 {
                     machine.AddIron();
                     lblIron.Text = $"Iron: {machine.IronStorage}";
@@ -111,18 +118,24 @@ namespace PolygonTraining2.IndustrialLab.UI
                     StopMining();
                 }
 
+                ironElapsed = 0;
                 ironProgress.Value = 0;
             }
         }
 
         private void CopperTimer_Tick(object sender, EventArgs e)
         {
-            if (copperProgress.Value < copperProgress.Maximum)
-                copperProgress.Value++;
+            copperElapsed += 100;
 
-            if (copperProgress.Value >= copperProgress.Maximum)
+            int totalTime = GetMiningTime(copperSpeed.Value) * 1000;
+
+            copperProgress.Value = copperElapsed * 100 / totalTime;
+
+            if (copperElapsed >= totalTime)
             {
-                if (machine.ConsumeFuel(10))
+                int fuelCost = 10 + (copperSpeed.Value - 1);
+
+                if (machine.ConsumeFuel(fuelCost))
                 {
                     machine.AddCopper();
                     lblCopper.Text = $"Copper: {machine.CopperStorage}";
@@ -133,9 +146,11 @@ namespace PolygonTraining2.IndustrialLab.UI
                     StopMining();
                 }
 
+                copperElapsed = 0;
                 copperProgress.Value = 0;
             }
         }
+
 
 
         private void StartMining()
