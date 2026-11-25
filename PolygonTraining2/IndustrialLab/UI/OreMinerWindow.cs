@@ -57,12 +57,13 @@ namespace PolygonTraining2.IndustrialLab.UI
             ironTimer.Tick += IronTimer_Tick;
             copperTimer.Tick += CopperTimer_Tick;
 
-            
 
+            butRefuel.Click += Refuel_Click;
 
             
         }
 
+        
 
         private void CoalTimer_Tick(object sender, EventArgs e)
         {
@@ -196,7 +197,11 @@ namespace PolygonTraining2.IndustrialLab.UI
             }
         }
 
-
+        private void Refuel_Click(object sender, EventArgs e)
+        {
+            machine.AddFuel(200);
+            lblFuelDisplay.Text = $"{machine.Fuel}";
+        }
 
 
 

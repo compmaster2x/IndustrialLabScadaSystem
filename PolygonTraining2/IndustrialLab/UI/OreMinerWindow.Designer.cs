@@ -59,6 +59,7 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
+            butRefuel = new Button();
             ((System.ComponentModel.ISupportInitialize)coalSpeed).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ironSpeed).BeginInit();
             ((System.ComponentModel.ISupportInitialize)copperSpeed).BeginInit();
@@ -304,12 +305,22 @@
             label3.TabIndex = 7;
             label3.Text = "label1";
             // 
+            // butRefuel
+            // 
+            butRefuel.Location = new Point(686, 184);
+            butRefuel.Name = "butRefuel";
+            butRefuel.Size = new Size(102, 52);
+            butRefuel.TabIndex = 8;
+            butRefuel.Text = "refuel";
+            butRefuel.UseVisualStyleBackColor = true;
+            // 
             // OreMinerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 0, 0);
             ClientSize = new Size(800, 450);
+            Controls.Add(butRefuel);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -376,5 +387,6 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private Button butRefuel;
     }
 }

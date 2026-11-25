@@ -23,11 +23,11 @@ namespace IndustrialLab.Machines
         }
 
         // Вместимость хранилищ
-        public int MaxFuel { get; } = 10000;
+        public int MaxFuel { get; } = 100000;
         
 
         // Текущие запасы
-        public int Fuel { get; private set; } = 8000;
+        public int Fuel { get; private set; } = 90000;
 
 
 
@@ -56,6 +56,15 @@ namespace IndustrialLab.Machines
 
             Fuel -= (int)amount;
             return true;
+        }
+
+
+        public void AddFuel(double amount)
+        {
+            Fuel += (int)amount;
+
+            if (Fuel > MaxFuel)
+                Fuel = MaxFuel;
         }
 
 
