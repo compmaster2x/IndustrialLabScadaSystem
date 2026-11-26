@@ -60,6 +60,7 @@
             label2 = new Label();
             label3 = new Label();
             butRefuel = new Button();
+            Transport = new Button();
             ((System.ComponentModel.ISupportInitialize)coalSpeed).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ironSpeed).BeginInit();
             ((System.ComponentModel.ISupportInitialize)copperSpeed).BeginInit();
@@ -314,12 +315,23 @@
             butRefuel.Text = "refuel";
             butRefuel.UseVisualStyleBackColor = true;
             // 
+            // Transport
+            // 
+            Transport.Location = new Point(686, 242);
+            Transport.Name = "Transport";
+            Transport.Size = new Size(102, 41);
+            Transport.TabIndex = 9;
+            Transport.Text = "transfer";
+            Transport.UseVisualStyleBackColor = true;
+            Transport.Click += Transport_Click;
+            // 
             // OreMinerWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 0, 0);
             ClientSize = new Size(800, 450);
+            Controls.Add(Transport);
             Controls.Add(butRefuel);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -388,5 +400,6 @@
         private Label label2;
         private Label label3;
         private Button butRefuel;
+        private Button Transport;
     }
 }

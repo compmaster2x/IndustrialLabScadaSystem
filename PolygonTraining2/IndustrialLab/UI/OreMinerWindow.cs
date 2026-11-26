@@ -57,7 +57,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             ironTimer.Tick += IronTimer_Tick;
             copperTimer.Tick += CopperTimer_Tick;
 
-
+            Transport.Click += Transport_Click;
             butRefuel.Click += Refuel_Click;
 
             
@@ -224,7 +224,11 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblFuelDisplay.Text = $"{machine.Fuel}";
         }
 
-
+        private void Transport_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Посылка отправлена!", "Ore Miner",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
 
 
 
