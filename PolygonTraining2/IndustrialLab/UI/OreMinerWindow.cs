@@ -231,11 +231,5 @@ namespace PolygonTraining2.IndustrialLab.UI
         }
 
 
-
-
-
-
-
-
     }
 }
