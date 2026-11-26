@@ -91,6 +91,8 @@ namespace PolygonTraining2.IndustrialLab.UI
                 else
                 {
                     StopMining();
+                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
+        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
                 coalElapsed = 0;
@@ -127,6 +129,8 @@ namespace PolygonTraining2.IndustrialLab.UI
                 else
                 {
                     StopMining();
+                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
+        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
                 ironElapsed = 0;
@@ -160,6 +164,8 @@ namespace PolygonTraining2.IndustrialLab.UI
                 else
                 {
                     StopMining();
+                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
+        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
                 copperElapsed = 0;

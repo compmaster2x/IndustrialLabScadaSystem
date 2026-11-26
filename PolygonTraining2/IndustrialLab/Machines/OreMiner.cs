@@ -29,7 +29,7 @@ namespace IndustrialLab.Machines
         
 
         // Текущие запасы
-        public int Fuel { get; private set; } = 90000;
+        public int Fuel { get; private set; } = 90;
 
 
 
