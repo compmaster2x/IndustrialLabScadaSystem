@@ -67,6 +67,11 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void CoalTimer_Tick(object sender, EventArgs e)
         {
+            if (machine.CoalStorageFull)
+            {
+                CoalTimer.Stop();
+                return;
+            }
             coalElapsed += 100;
 
             int totalTime = GetMiningTime(coalSpeed.Value) * 1000;
@@ -96,6 +101,11 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void IronTimer_Tick(object sender, EventArgs e)
         {
+            if (machine.IronStorageFull)
+            {
+                ironTimer.Stop();
+                return;
+            }
             ironElapsed += 100;
 
             int totalTime = GetMiningTime(ironSpeed.Value) * 1000;
@@ -126,6 +136,11 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void CopperTimer_Tick(object sender, EventArgs e)
         {
+            if (machine.CopperStorageFull)
+            {
+                copperTimer.Stop();
+                return;
+            }
             copperElapsed += 100;
 
             int totalTime = GetMiningTime(copperSpeed.Value) * 1000;
