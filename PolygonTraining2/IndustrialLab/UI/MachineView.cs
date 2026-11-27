@@ -1,4 +1,6 @@
-﻿using System;
+﻿using IndustrialLab.Machines;
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using IndustrialLab.Machines;
 
 namespace PolygonTraining2.IndustrialLab.UI
 {
@@ -72,6 +73,13 @@ namespace PolygonTraining2.IndustrialLab.UI
                 OreMinerWindow window = new OreMinerWindow(oreMiner);
                 window.Show();
             }
+
+            else if (machine is OreSmelter smelter)
+            {
+                OreSmelterWindow window = new OreSmelterWindow(smelter);
+                window.Show();
+            }
+
 
         }
 

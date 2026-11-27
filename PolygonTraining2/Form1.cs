@@ -1,8 +1,9 @@
 
 using IndustrialLab.Machines;
+
 using PolygonTraining2.IndustrialLab.UI;
-using RollingMillMachine = IndustrialLab.Machines.RollingMill;
 using System.Windows.Forms.DataVisualization.Charting;
+using RollingMillMachine = IndustrialLab.Machines.RollingMill;
 
 namespace PolygonTraining2
 {
@@ -120,6 +121,24 @@ namespace PolygonTraining2
                     mainWorkspace.Controls.Add(oreMinerView);
                     oreMinerView.BringToFront();
                 }
+
+                else if (equipment == "Smelter")
+                {
+                    OreSmelter smelter = new OreSmelter("Ore Smelter");
+
+                    MachineView smelterView = new MachineView(smelter);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    smelterView.Location = location;
+
+                    mainWorkspace.Controls.Add(smelterView);
+                    smelterView.BringToFront();
+                }
+
+
+
+
             }
 
         }

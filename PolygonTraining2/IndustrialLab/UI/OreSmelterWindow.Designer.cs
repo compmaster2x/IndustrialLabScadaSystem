@@ -29,17 +29,15 @@
         private void InitializeComponent()
         {
             label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
+            lblOre = new Label();
+            lblIngot = new Label();
             progressBar1 = new ProgressBar();
             label6 = new Label();
             label7 = new Label();
             label8 = new Label();
-            label9 = new Label();
-            label10 = new Label();
-            label11 = new Label();
+            lblSmeltStatus = new Label();
+            lblTemperature = new Label();
+            lblConnection = new Label();
             button1 = new Button();
             button2 = new Button();
             SuspendLayout();
@@ -53,41 +51,23 @@
             label1.TabIndex = 0;
             label1.Text = "label1";
             // 
-            // label2
+            // lblOre
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(48, 61);
-            label2.Name = "label2";
-            label2.Size = new Size(50, 20);
-            label2.TabIndex = 1;
-            label2.Text = "label2";
+            lblOre.AutoSize = true;
+            lblOre.Location = new Point(48, 78);
+            lblOre.Name = "lblOre";
+            lblOre.Size = new Size(50, 20);
+            lblOre.TabIndex = 1;
+            lblOre.Text = "label2";
             // 
-            // label3
+            // lblIngot
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(48, 94);
-            label3.Name = "label3";
-            label3.Size = new Size(50, 20);
-            label3.TabIndex = 1;
-            label3.Text = "label2";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(341, 49);
-            label4.Name = "label4";
-            label4.Size = new Size(50, 20);
-            label4.TabIndex = 1;
-            label4.Text = "label2";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(341, 82);
-            label5.Name = "label5";
-            label5.Size = new Size(50, 20);
-            label5.TabIndex = 1;
-            label5.Text = "label2";
+            lblIngot.AutoSize = true;
+            lblIngot.Location = new Point(339, 78);
+            lblIngot.Name = "lblIngot";
+            lblIngot.Size = new Size(50, 20);
+            lblIngot.TabIndex = 1;
+            lblIngot.Text = "label2";
             // 
             // progressBar1
             // 
@@ -123,32 +103,32 @@
             label8.TabIndex = 1;
             label8.Text = "label2";
             // 
-            // label9
+            // lblSmeltStatus
             // 
-            label9.AutoSize = true;
-            label9.Location = new Point(219, 236);
-            label9.Name = "label9";
-            label9.Size = new Size(50, 20);
-            label9.TabIndex = 1;
-            label9.Text = "label2";
+            lblSmeltStatus.AutoSize = true;
+            lblSmeltStatus.Location = new Point(219, 236);
+            lblSmeltStatus.Name = "lblSmeltStatus";
+            lblSmeltStatus.Size = new Size(50, 20);
+            lblSmeltStatus.TabIndex = 1;
+            lblSmeltStatus.Text = "label2";
             // 
-            // label10
+            // lblTemperature
             // 
-            label10.AutoSize = true;
-            label10.Location = new Point(219, 201);
-            label10.Name = "label10";
-            label10.Size = new Size(50, 20);
-            label10.TabIndex = 1;
-            label10.Text = "label2";
+            lblTemperature.AutoSize = true;
+            lblTemperature.Location = new Point(219, 201);
+            lblTemperature.Name = "lblTemperature";
+            lblTemperature.Size = new Size(50, 20);
+            lblTemperature.TabIndex = 1;
+            lblTemperature.Text = "label2";
             // 
-            // label11
+            // lblConnection
             // 
-            label11.AutoSize = true;
-            label11.Location = new Point(219, 163);
-            label11.Name = "label11";
-            label11.Size = new Size(50, 20);
-            label11.TabIndex = 1;
-            label11.Text = "label2";
+            lblConnection.AutoSize = true;
+            lblConnection.Location = new Point(219, 163);
+            lblConnection.Name = "lblConnection";
+            lblConnection.Size = new Size(50, 20);
+            lblConnection.TabIndex = 1;
+            lblConnection.Text = "label2";
             // 
             // button1
             // 
@@ -177,16 +157,14 @@
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(progressBar1);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label11);
-            Controls.Add(label10);
-            Controls.Add(label9);
+            Controls.Add(lblIngot);
+            Controls.Add(lblConnection);
+            Controls.Add(lblTemperature);
+            Controls.Add(lblSmeltStatus);
             Controls.Add(label8);
             Controls.Add(label7);
             Controls.Add(label6);
-            Controls.Add(label3);
-            Controls.Add(label2);
+            Controls.Add(lblOre);
             Controls.Add(label1);
             Name = "OreSmelterWindow";
             Text = "OreSmelterWindow";
@@ -197,17 +175,15 @@
         #endregion
 
         private Label label1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private Label label5;
+        private Label lblOre;
+        private Label lblIngot;
         private ProgressBar progressBar1;
         private Label label6;
         private Label label7;
         private Label label8;
-        private Label label9;
-        private Label label10;
-        private Label label11;
+        private Label lblSmeltStatus;
+        private Label lblTemperature;
+        private Label lblConnection;
         private Button button1;
         private Button button2;
     }
