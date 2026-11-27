@@ -1,4 +1,8 @@
-﻿
+﻿using System;
+using System.Windows.Forms;
+
+
+
 namespace IndustrialLab.Machines
 {
     public class OreSmelter : Machine
@@ -8,14 +12,55 @@ namespace IndustrialLab.Machines
         public int IngotAmount { get; set; } = 0;
 
         public string IngotType { get; set; } = "Iron Ingot";
-        public bool IsConnected { get; set; } = false;
-        public int CurrentTemperature { get; set; } = 0;
+        public bool IsConnected { get; set; } = true;
+        public int CurrentTemperature { get; set; } = 790;
 
         public int RequiredTemperature { get; set; } = 700;
         public bool CanSmelt => IsConnected && CurrentTemperature >= RequiredTemperature;
 
+        private System.Windows.Forms.Timer smeltTimer;
+        private int smeltSeconds = 0;
+
+        public bool IsSmelting => smeltTimer.Enabled;
+
+        public event Action ResourcesChanged;
+
         public OreSmelter(string name) : base(name)
         {
+            smeltTimer = new System.Windows.Forms.Timer();
+            smeltTimer.Interval = 1000;
+            smeltTimer.Tick += SmeltTimer_Tick;
         }
+
+
+        public bool StartSmelting()
+        {
+            if (!CanSmelt || OreAmount < 1 || IsSmelting)
+                return false;
+            
+
+            smeltSeconds = 0;
+            smeltTimer.Start();
+
+            return true;
+        }
+
+        private void SmeltTimer_Tick(object sender, EventArgs e)
+        {
+            smeltSeconds++;
+
+            if (smeltSeconds >= 10)
+            {
+                smeltTimer.Stop();
+
+                OreAmount --;
+                IngotAmount ++;
+
+                ResourcesChanged?.Invoke(); 
+            }
+        }
+
+
+
     }
 }

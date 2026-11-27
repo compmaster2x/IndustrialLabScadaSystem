@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             label1 = new Label();
             lblOre = new Label();
             lblIngot = new Label();
@@ -38,8 +39,9 @@
             lblSmeltStatus = new Label();
             lblTemperature = new Label();
             lblConnection = new Label();
-            button1 = new Button();
+            btnStartSmelting = new Button();
             button2 = new Button();
+            timer1 = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // label1
@@ -56,18 +58,18 @@
             lblOre.AutoSize = true;
             lblOre.Location = new Point(48, 78);
             lblOre.Name = "lblOre";
-            lblOre.Size = new Size(50, 20);
+            lblOre.Size = new Size(76, 20);
             lblOre.TabIndex = 1;
-            lblOre.Text = "label2";
+            lblOre.Text = "Iron ore: 0";
             // 
             // lblIngot
             // 
             lblIngot.AutoSize = true;
             lblIngot.Location = new Point(339, 78);
             lblIngot.Name = "lblIngot";
-            lblIngot.Size = new Size(50, 20);
+            lblIngot.Size = new Size(89, 20);
             lblIngot.TabIndex = 1;
-            lblIngot.Text = "label2";
+            lblIngot.Text = "Iron ingot: 0";
             // 
             // progressBar1
             // 
@@ -81,27 +83,27 @@
             label6.AutoSize = true;
             label6.Location = new Point(48, 163);
             label6.Name = "label6";
-            label6.Size = new Size(50, 20);
+            label6.Size = new Size(82, 20);
             label6.TabIndex = 1;
-            label6.Text = "label2";
+            label6.Text = "connection";
             // 
             // label7
             // 
             label7.AutoSize = true;
             label7.Location = new Point(48, 201);
             label7.Name = "label7";
-            label7.Size = new Size(50, 20);
+            label7.Size = new Size(91, 20);
             label7.TabIndex = 1;
-            label7.Text = "label2";
+            label7.Text = "temperature";
             // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Location = new Point(48, 236);
             label8.Name = "label8";
-            label8.Size = new Size(50, 20);
+            label8.Size = new Size(71, 20);
             label8.TabIndex = 1;
-            label8.Text = "label2";
+            label8.Text = "readiness";
             // 
             // lblSmeltStatus
             // 
@@ -130,14 +132,14 @@
             lblConnection.TabIndex = 1;
             lblConnection.Text = "label2";
             // 
-            // button1
+            // btnStartSmelting
             // 
-            button1.Location = new Point(320, 145);
-            button1.Name = "button1";
-            button1.Size = new Size(86, 38);
-            button1.TabIndex = 3;
-            button1.Text = "start";
-            button1.UseVisualStyleBackColor = true;
+            btnStartSmelting.Location = new Point(320, 145);
+            btnStartSmelting.Name = "btnStartSmelting";
+            btnStartSmelting.Size = new Size(86, 38);
+            btnStartSmelting.TabIndex = 3;
+            btnStartSmelting.Text = "start";
+            btnStartSmelting.UseVisualStyleBackColor = true;
             // 
             // button2
             // 
@@ -155,7 +157,7 @@
             BackColor = Color.FromArgb(192, 192, 0);
             ClientSize = new Size(453, 304);
             Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnStartSmelting);
             Controls.Add(progressBar1);
             Controls.Add(lblIngot);
             Controls.Add(lblConnection);
@@ -184,7 +186,8 @@
         private Label lblSmeltStatus;
         private Label lblTemperature;
         private Label lblConnection;
-        private Button button1;
+        private Button btnStartSmelting;
         private Button button2;
+        private System.Windows.Forms.Timer timer1;
     }
 }
