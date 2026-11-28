@@ -30,6 +30,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             progressBarSmelting.Value = 0;
 
             smelter.SmeltingProgressChanged += UpdateSmeltingProgress;
+            btnStopSmelting.Click += btnStopSmelting_Click;
         }
 
 
@@ -57,6 +58,15 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             progressBarSmelting.Value = seconds;
         }
+
+
+        private void btnStopSmelting_Click(object sender, EventArgs e)
+        {
+            smelter.StopSmelting();
+            lblSmeltStatus.Text = "Stopped";
+        }
+
+
 
 
 

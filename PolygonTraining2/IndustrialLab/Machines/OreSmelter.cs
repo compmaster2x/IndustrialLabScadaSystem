@@ -31,6 +31,7 @@ namespace IndustrialLab.Machines
             smeltTimer = new System.Windows.Forms.Timer();
             smeltTimer.Interval = 1000;
             smeltTimer.Tick += SmeltTimer_Tick;
+
         }
 
 
@@ -42,6 +43,7 @@ namespace IndustrialLab.Machines
 
             smeltSeconds = 0;
             smeltTimer.Start();
+            Start();
 
             return true;
         }
@@ -52,14 +54,31 @@ namespace IndustrialLab.Machines
             SmeltingProgressChanged?.Invoke(smeltSeconds);
             if (smeltSeconds >= 10)
             {
-                smeltTimer.Stop();
+                OreAmount--;
+                IngotAmount++;
 
-                OreAmount --;
-                IngotAmount ++;
+                ResourcesChanged?.Invoke();
 
-                ResourcesChanged?.Invoke(); 
+                smeltSeconds = 0;
+
+                if (!CanSmelt || OreAmount < 1)
+                {
+                    smeltTimer.Stop();
+                    Stop();
+                }
             }
         }
+
+        public void StopSmelting()
+        {
+            smeltTimer.Stop();
+            smeltSeconds = 0;
+            SmeltingProgressChanged?.Invoke(0);
+            Stop();
+        }
+
+
+
 
 
 

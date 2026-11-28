@@ -40,7 +40,7 @@
             lblTemperature = new Label();
             lblConnection = new Label();
             btnStartSmelting = new Button();
-            button2 = new Button();
+            btnStopSmelting = new Button();
             timer1 = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
@@ -141,14 +141,14 @@
             btnStartSmelting.Text = "start";
             btnStartSmelting.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // btnStopSmelting
             // 
-            button2.Location = new Point(320, 201);
-            button2.Name = "button2";
-            button2.Size = new Size(86, 40);
-            button2.TabIndex = 3;
-            button2.Text = "stop";
-            button2.UseVisualStyleBackColor = true;
+            btnStopSmelting.Location = new Point(320, 201);
+            btnStopSmelting.Name = "btnStopSmelting";
+            btnStopSmelting.Size = new Size(86, 40);
+            btnStopSmelting.TabIndex = 3;
+            btnStopSmelting.Text = "stop";
+            btnStopSmelting.UseVisualStyleBackColor = true;
             // 
             // OreSmelterWindow
             // 
@@ -156,7 +156,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 192, 0);
             ClientSize = new Size(453, 304);
-            Controls.Add(button2);
+            Controls.Add(btnStopSmelting);
             Controls.Add(btnStartSmelting);
             Controls.Add(progressBarSmelting);
             Controls.Add(lblIngot);
@@ -187,7 +187,7 @@
         private Label lblTemperature;
         private Label lblConnection;
         private Button btnStartSmelting;
-        private Button button2;
+        private Button btnStopSmelting;
         private System.Windows.Forms.Timer timer1;
     }
 }
