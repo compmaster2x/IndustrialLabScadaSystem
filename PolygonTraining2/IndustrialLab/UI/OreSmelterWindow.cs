@@ -24,6 +24,12 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblSmeltStatus.Text = smelter.CanSmelt ? "Ready to smelt" : "Not ready";
             btnStartSmelting.Click += btnStartSmelting_Click;
             smelter.ResourcesChanged += UpdateResources;
+
+            progressBarSmelting.Minimum = 0;
+            progressBarSmelting.Maximum = 10;
+            progressBarSmelting.Value = 0;
+
+            smelter.SmeltingProgressChanged += UpdateSmeltingProgress;
         }
 
 
@@ -44,9 +50,13 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblIngot.Text = $"{smelter.IngotType}: {smelter.IngotAmount}";
 
             lblSmeltStatus.Text = "Smelting completed";
+            progressBarSmelting.Value = 0;
         }
 
-
+        private void UpdateSmeltingProgress(int seconds)
+        {
+            progressBarSmelting.Value = seconds;
+        }
 
 
 

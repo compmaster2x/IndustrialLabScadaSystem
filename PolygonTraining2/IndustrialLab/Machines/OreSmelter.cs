@@ -24,6 +24,7 @@ namespace IndustrialLab.Machines
         public bool IsSmelting => smeltTimer.Enabled;
 
         public event Action ResourcesChanged;
+        public event Action<int> SmeltingProgressChanged;
 
         public OreSmelter(string name) : base(name)
         {
@@ -48,7 +49,7 @@ namespace IndustrialLab.Machines
         private void SmeltTimer_Tick(object sender, EventArgs e)
         {
             smeltSeconds++;
-
+            SmeltingProgressChanged?.Invoke(smeltSeconds);
             if (smeltSeconds >= 10)
             {
                 smeltTimer.Stop();

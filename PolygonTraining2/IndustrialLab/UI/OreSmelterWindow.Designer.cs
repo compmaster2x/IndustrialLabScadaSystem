@@ -32,7 +32,7 @@
             label1 = new Label();
             lblOre = new Label();
             lblIngot = new Label();
-            progressBar1 = new ProgressBar();
+            progressBarSmelting = new ProgressBar();
             label6 = new Label();
             label7 = new Label();
             label8 = new Label();
@@ -71,12 +71,12 @@
             lblIngot.TabIndex = 1;
             lblIngot.Text = "Iron ingot: 0";
             // 
-            // progressBar1
+            // progressBarSmelting
             // 
-            progressBar1.Location = new Point(131, 75);
-            progressBar1.Name = "progressBar1";
-            progressBar1.Size = new Size(159, 23);
-            progressBar1.TabIndex = 2;
+            progressBarSmelting.Location = new Point(131, 75);
+            progressBarSmelting.Name = "progressBarSmelting";
+            progressBarSmelting.Size = new Size(159, 23);
+            progressBarSmelting.TabIndex = 2;
             // 
             // label6
             // 
@@ -158,7 +158,7 @@
             ClientSize = new Size(453, 304);
             Controls.Add(button2);
             Controls.Add(btnStartSmelting);
-            Controls.Add(progressBar1);
+            Controls.Add(progressBarSmelting);
             Controls.Add(lblIngot);
             Controls.Add(lblConnection);
             Controls.Add(lblTemperature);
@@ -179,7 +179,7 @@
         private Label label1;
         private Label lblOre;
         private Label lblIngot;
-        private ProgressBar progressBar1;
+        private ProgressBar progressBarSmelting;
         private Label label6;
         private Label label7;
         private Label label8;
