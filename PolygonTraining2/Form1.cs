@@ -136,7 +136,19 @@ namespace PolygonTraining2
                     smelterView.BringToFront();
                 }
 
+                else if (equipment == "Ore Washer")
+                {
+                    OreWasher oreWasher = new OreWasher();
 
+                    MachineView oreWasherView = new MachineView(oreWasher);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    oreWasherView.Location = location;
+
+                    mainWorkspace.Controls.Add(oreWasherView);
+                    oreWasherView.BringToFront();
+                }
 
 
             }

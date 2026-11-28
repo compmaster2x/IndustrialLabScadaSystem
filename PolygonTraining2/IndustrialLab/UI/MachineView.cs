@@ -23,7 +23,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         public MachineView(Machine machine) // Constructor that takes a Machine object as a parameter
         {
             InitializeComponent();
-            
+
             this.machine = machine; // Store the reference to the associated machine
             machine.StatusChanged += Machine_StatusChanged;
             lblName.Text = machine.Name;
@@ -31,7 +31,7 @@ namespace PolygonTraining2.IndustrialLab.UI
             if (machine is RollingMill)
             {
                 this.BackColor = Color.DarkGoldenrod;
-            }   
+            }
             this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
             lblName.DoubleClick += MachineView_DoubleClick;
             lblStatus.DoubleClick += MachineView_DoubleClick;
@@ -40,7 +40,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void MachineView_DoubleClick(object sender, EventArgs e)
         {
-            
+
             if (machine is Furnace furnace)
             {
                 FurnaceWindow window = new FurnaceWindow(furnace); // Create a new FurnaceWindow and pass the associated furnace to it
@@ -53,11 +53,11 @@ namespace PolygonTraining2.IndustrialLab.UI
             }
             else if (machine is Reformer reformer)
             {
-                
+
 
                 ReformerWindow window = new ReformerWindow(reformer);
 
-                
+
 
                 window.Show();
             }
@@ -79,7 +79,11 @@ namespace PolygonTraining2.IndustrialLab.UI
                 OreSmelterWindow window = new OreSmelterWindow(smelter);
                 window.Show();
             }
-
+            else if (machine is OreWasher oreWasher)
+            {
+                OreWasherWindow window = new OreWasherWindow(oreWasher);
+                window.Show();
+            }
 
         }
 
@@ -89,7 +93,9 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblStatus.Text = machine.Status;
         }
 
+        private void MachineView_Load(object sender, EventArgs e)
+        {
 
-
+        }
     }
 }

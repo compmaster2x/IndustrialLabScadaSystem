@@ -11,7 +11,7 @@ using IndustrialLab.Machines;
 
 namespace PolygonTraining2.IndustrialLab.UI
 {
-    
+
     public partial class FurnaceWindow : Form
     {
         private Furnace furnace;
@@ -19,7 +19,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         private int fuelConsumption;
         private int mode = 1;
         public FurnaceWindow()
-        {   
+        {
             InitializeComponent();
         }
 
@@ -38,8 +38,8 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             furnace.Start();
             lblStatus.Text = furnace.Status;
-            
-            
+
+
             timerTemperature.Start();
         }
 
@@ -47,8 +47,8 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             furnace.Stop();
             lblStatus.Text = furnace.Status;
-            
-            
+
+
         }
 
 
@@ -96,25 +96,25 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             if (currentTemperature < trkTargetTemperature.Value)
             {
-                
+
                 if (currentTemperature < 300)
                 {
                     fuelConsumption = 1;
                     mode = 1;
                 }
-                    
+
                 else if (currentTemperature < 500)
                 {
                     fuelConsumption = 2;
                     mode = 2;
                 }
-                    
+
                 else
                 {
                     fuelConsumption = 3;
                     mode = 3;
                 }
-                    
+
             }
             else if (currentTemperature == trkTargetTemperature.Value)
             {
@@ -129,11 +129,9 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblFuel.Text = $"{furnace.Fuel} %";
         }
 
+        private void FurnaceWindow_Load(object sender, EventArgs e)
+        {
 
-
-
-
-
-
+        }
     }
 }

@@ -6,7 +6,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 {
     public partial class OreMinerWindow : Form
     {
-        private OreMiner machine; 
+        private OreMiner machine;
         private bool isStarted = false;
         private int coalElapsed = 0;
         private int ironElapsed = 0;
@@ -60,10 +60,10 @@ namespace PolygonTraining2.IndustrialLab.UI
             Transport.Click += Transport_Click;
             butRefuel.Click += Refuel_Click;
 
-            
+
         }
 
-        
+
 
         private void CoalTimer_Tick(object sender, EventArgs e)
         {
@@ -116,7 +116,7 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             if (ironElapsed >= totalTime)
             {
-                
+
 
                 int fuelCost = 10 + (ironSpeed.Value - 1);
 
@@ -230,6 +230,9 @@ namespace PolygonTraining2.IndustrialLab.UI
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        private void OreMinerWindow_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }

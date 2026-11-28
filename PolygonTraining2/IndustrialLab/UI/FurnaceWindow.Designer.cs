@@ -140,6 +140,7 @@
             Controls.Add(lblName);
             Name = "FurnaceWindow";
             Text = "FurnaceWindow";
+            Load += FurnaceWindow_Load;
             ((System.ComponentModel.ISupportInitialize)trkTargetTemperature).EndInit();
             ResumeLayout(false);
             PerformLayout();

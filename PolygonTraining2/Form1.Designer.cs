@@ -165,7 +165,7 @@
             // equipmentList
             // 
             equipmentList.FormattingEnabled = true;
-            equipmentList.Items.AddRange(new object[] { "Furnace", "Crusher", "Conveyor", "Pump", "Reformer", "RollingMill", "Ore Miner", "Smelter" });
+            equipmentList.Items.AddRange(new object[] { "Furnace", "Crusher", "Conveyor", "Pump", "Reformer", "RollingMill", "Ore Miner", "Smelter", "Ore Washer" });
             equipmentList.Location = new Point(12, 56);
             equipmentList.Name = "equipmentList";
             equipmentList.Size = new Size(169, 1024);

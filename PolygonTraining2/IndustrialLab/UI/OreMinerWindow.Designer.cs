@@ -360,6 +360,7 @@
             Controls.Add(chkCoal);
             Name = "OreMinerWindow";
             Text = "OreMinerWindow";
+            Load += OreMinerWindow_Load;
             ((System.ComponentModel.ISupportInitialize)coalSpeed).EndInit();
             ((System.ComponentModel.ISupportInitialize)ironSpeed).EndInit();
             ((System.ComponentModel.ISupportInitialize)copperSpeed).EndInit();
