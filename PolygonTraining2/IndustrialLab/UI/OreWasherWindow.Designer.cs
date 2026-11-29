@@ -30,85 +30,129 @@
         {
             components = new System.ComponentModel.Container();
             label1 = new Label();
-            label2 = new Label();
+            lblRawOre = new Label();
             label3 = new Label();
             label4 = new Label();
-            label6 = new Label();
+            lblCleanOre = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
-            progressBar1 = new ProgressBar();
-            progressBar2 = new ProgressBar();
+            progressBarWash = new ProgressBar();
+            waterLvl = new ProgressBar();
+            lblWater = new Label();
+            btnStart = new Button();
+            btnStop = new Button();
+            lblWashStatus = new Label();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(207, 28);
+            label1.Location = new Point(203, 9);
             label1.Name = "label1";
-            label1.Size = new Size(50, 20);
+            label1.Size = new Size(55, 20);
             label1.TabIndex = 0;
-            label1.Text = "label1";
+            label1.Text = "washer";
             // 
-            // label2
+            // lblRawOre
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(12, 135);
-            label2.Name = "label2";
-            label2.Size = new Size(50, 20);
-            label2.TabIndex = 0;
-            label2.Text = "label1";
+            lblRawOre.AutoSize = true;
+            lblRawOre.Location = new Point(12, 84);
+            lblRawOre.Name = "lblRawOre";
+            lblRawOre.Size = new Size(60, 20);
+            lblRawOre.TabIndex = 0;
+            lblRawOre.Text = "amount";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(12, 81);
+            label3.Location = new Point(12, 38);
             label3.Name = "label3";
-            label3.Size = new Size(50, 20);
+            label3.Size = new Size(57, 20);
             label3.TabIndex = 0;
-            label3.Text = "label1";
+            label3.Text = "rawOre";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(383, 81);
+            label4.Location = new Point(383, 38);
             label4.Name = "label4";
-            label4.Size = new Size(50, 20);
+            label4.Size = new Size(68, 20);
             label4.TabIndex = 0;
-            label4.Text = "label1";
+            label4.Text = "cleanOre";
             // 
-            // label6
+            // lblCleanOre
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(383, 135);
-            label6.Name = "label6";
-            label6.Size = new Size(50, 20);
-            label6.TabIndex = 0;
-            label6.Text = "label1";
+            lblCleanOre.AutoSize = true;
+            lblCleanOre.Location = new Point(383, 84);
+            lblCleanOre.Name = "lblCleanOre";
+            lblCleanOre.Size = new Size(60, 20);
+            lblCleanOre.TabIndex = 0;
+            lblCleanOre.Text = "amount";
             // 
-            // progressBar1
+            // progressBarWash
             // 
-            progressBar1.Location = new Point(84, 81);
-            progressBar1.Name = "progressBar1";
-            progressBar1.Size = new Size(272, 23);
-            progressBar1.TabIndex = 1;
+            progressBarWash.Location = new Point(84, 81);
+            progressBarWash.Name = "progressBarWash";
+            progressBarWash.Size = new Size(272, 23);
+            progressBarWash.TabIndex = 1;
             // 
-            // progressBar2
+            // waterLvl
             // 
-            progressBar2.Location = new Point(84, 132);
-            progressBar2.Name = "progressBar2";
-            progressBar2.Size = new Size(272, 23);
-            progressBar2.TabIndex = 1;
+            waterLvl.Location = new Point(12, 160);
+            waterLvl.Name = "waterLvl";
+            waterLvl.Size = new Size(452, 23);
+            waterLvl.TabIndex = 1;
+            // 
+            // lblWater
+            // 
+            lblWater.AutoSize = true;
+            lblWater.Location = new Point(12, 137);
+            lblWater.Name = "lblWater";
+            lblWater.Size = new Size(61, 20);
+            lblWater.TabIndex = 0;
+            lblWater.Text = "waterlvl";
+            // 
+            // btnStart
+            // 
+            btnStart.Location = new Point(12, 213);
+            btnStart.Name = "btnStart";
+            btnStart.Size = new Size(75, 41);
+            btnStart.TabIndex = 2;
+            btnStart.Text = "start";
+            btnStart.UseVisualStyleBackColor = true;
+            // 
+            // btnStop
+            // 
+            btnStop.Location = new Point(389, 213);
+            btnStop.Name = "btnStop";
+            btnStop.Size = new Size(75, 41);
+            btnStop.TabIndex = 2;
+            btnStop.Text = "stop";
+            btnStop.UseVisualStyleBackColor = true;
+            // 
+            // lblWashStatus
+            // 
+            lblWashStatus.AutoSize = true;
+            lblWashStatus.Location = new Point(203, 38);
+            lblWashStatus.Name = "lblWashStatus";
+            lblWashStatus.Size = new Size(55, 20);
+            lblWashStatus.TabIndex = 0;
+            lblWashStatus.Text = "washer";
             // 
             // OreWasherWindow
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(476, 447);
-            Controls.Add(progressBar2);
-            Controls.Add(progressBar1);
-            Controls.Add(label6);
-            Controls.Add(label2);
+            ClientSize = new Size(476, 266);
+            Controls.Add(btnStop);
+            Controls.Add(btnStart);
+            Controls.Add(waterLvl);
+            Controls.Add(progressBarWash);
+            Controls.Add(lblCleanOre);
+            Controls.Add(lblWater);
+            Controls.Add(lblRawOre);
             Controls.Add(label4);
             Controls.Add(label3);
+            Controls.Add(lblWashStatus);
             Controls.Add(label1);
             Name = "OreWasherWindow";
             Text = "OreWasherWindow";
@@ -119,12 +163,16 @@
         #endregion
 
         private Label label1;
-        private Label label2;
+        private Label lblRawOre;
         private Label label3;
         private Label label4;
-        private Label label6;
+        private Label lblCleanOre;
         private System.Windows.Forms.Timer timer1;
-        private ProgressBar progressBar1;
-        private ProgressBar progressBar2;
+        private ProgressBar progressBarWash;
+        private ProgressBar waterLvl;
+        private Label lblWater;
+        private Button btnStart;
+        private Button btnStop;
+        private Label lblWashStatus;
     }
 }
