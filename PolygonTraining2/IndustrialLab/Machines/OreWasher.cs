@@ -1,4 +1,6 @@
-﻿namespace IndustrialLab.Machines
+﻿using System.Windows.Forms;
+
+namespace IndustrialLab.Machines
 {
     public class OreWasher : Machine
     {
@@ -68,6 +70,16 @@
                 if (RawOreAmount < 1 || WaterAmount < WaterConsumption)
                 {
                     StopWashing();
+
+                    if (WaterAmount < WaterConsumption)
+                    {
+                        MessageBox.Show(
+                            "Water supply depleted! The washer has stopped.",
+                            "Water shortage",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        );
+                    }
                 }
             }
         }

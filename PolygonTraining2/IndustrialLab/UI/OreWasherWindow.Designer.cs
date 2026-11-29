@@ -36,7 +36,7 @@
             lblCleanOre = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
             progressBarWash = new ProgressBar();
-            waterLvl = new ProgressBar();
+            progressBarWater = new ProgressBar();
             lblWater = new Label();
             btnStart = new Button();
             btnStop = new Button();
@@ -95,12 +95,12 @@
             progressBarWash.Size = new Size(272, 23);
             progressBarWash.TabIndex = 1;
             // 
-            // waterLvl
+            // progressBarWater
             // 
-            waterLvl.Location = new Point(12, 160);
-            waterLvl.Name = "waterLvl";
-            waterLvl.Size = new Size(452, 23);
-            waterLvl.TabIndex = 1;
+            progressBarWater.Location = new Point(12, 160);
+            progressBarWater.Name = "progressBarWater";
+            progressBarWater.Size = new Size(452, 23);
+            progressBarWater.TabIndex = 1;
             // 
             // lblWater
             // 
@@ -145,7 +145,7 @@
             ClientSize = new Size(476, 266);
             Controls.Add(btnStop);
             Controls.Add(btnStart);
-            Controls.Add(waterLvl);
+            Controls.Add(progressBarWater);
             Controls.Add(progressBarWash);
             Controls.Add(lblCleanOre);
             Controls.Add(lblWater);
@@ -169,7 +169,7 @@
         private Label lblCleanOre;
         private System.Windows.Forms.Timer timer1;
         private ProgressBar progressBarWash;
-        private ProgressBar waterLvl;
+        private ProgressBar progressBarWater;
         private Label lblWater;
         private Button btnStart;
         private Button btnStop;

@@ -52,6 +52,8 @@ namespace PolygonTraining2.IndustrialLab.UI
             lblRawOre.Text = $"Iron Ore (Raw): {machine.RawOreAmount}";
             lblCleanOre.Text = $"Iron Ore (Clean): {machine.CleanOreAmount}";
             lblWater.Text = $"Water: {machine.WaterAmount} L";
+
+            progressBarWater.Value = machine.WaterAmount;
         }
 
 
