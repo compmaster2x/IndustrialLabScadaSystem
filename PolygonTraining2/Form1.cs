@@ -1,6 +1,6 @@
 
 using IndustrialLab.Machines;
-
+using PolygonTraining2.IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.UI;
 using System.Windows.Forms.DataVisualization.Charting;
 using RollingMillMachine = IndustrialLab.Machines.RollingMill;
@@ -150,6 +150,20 @@ namespace PolygonTraining2
                     oreWasherView.BringToFront();
                 }
 
+                else if (equipment == "Storage")
+                {
+                    Storage storage = new Storage();
+
+                    MachineView storageView = new MachineView(storage);
+
+                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+
+                    storageView.Location = location;
+
+                    mainWorkspace.Controls.Add(storageView);
+                    storageView.BringToFront();
+                }
+
 
             }
 
@@ -178,4 +192,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint52
+//checkpoint55

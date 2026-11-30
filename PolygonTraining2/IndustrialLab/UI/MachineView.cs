@@ -1,5 +1,5 @@
 ﻿using IndustrialLab.Machines;
-
+using PolygonTraining2.IndustrialLab.Machines;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -82,6 +82,12 @@ namespace PolygonTraining2.IndustrialLab.UI
             else if (machine is OreWasher oreWasher)
             {
                 OreWasherWindow window = new OreWasherWindow(oreWasher);
+                window.Show();
+            }
+
+            else if (machine is Storage storage)
+            {
+                StorageWindow window = new StorageWindow(storage);
                 window.Show();
             }
 
