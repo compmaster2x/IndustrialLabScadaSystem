@@ -9,6 +9,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="IndustrialLab\Resources\IronIngot.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="IndustrialLab\Resources\IronIngot.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="C1.Win.Gauge" Version="10.0.20262.832" />
     <PackageReference Include="CodeArtEng.Controls" Version="3.3.8" />
     <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />

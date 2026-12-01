@@ -48,11 +48,11 @@ namespace PolygonTraining2.IndustrialLab.UI
             }
 
             string imagePath = Path.Combine(
-     Application.StartupPath,
-     "IndustrialLab",
-     "Resources",
-     "coal.png"
- );
+                Application.StartupPath,
+                "IndustrialLab",
+                "Resources",
+                "coal.png"
+            );
 
             
 
@@ -64,7 +64,70 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             storageGrid.Controls.Add(coalPicture, 0, 0);
 
+            int coalAmount = 64;
+
+            Label coalCount = new Label();
+            coalCount.Text = coalAmount.ToString();
+
+            coalCount.Text = "64";
+            coalCount.ForeColor = Color.White;
+            coalCount.BackColor = Color.Transparent;
+            coalCount.Font = new Font("Arial", 10, FontStyle.Bold);
+
+            coalCount.AutoSize = true;
+            coalCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            coalPicture.Controls.Add(coalCount);
+
+            coalCount.Location = new Point(
+                coalPicture.Width - coalCount.Width - 5,
+                coalPicture.Height - coalCount.Height - 5
+            );
+
+
+
+
+
+            // Загружаем изображение железного слитка
+            string ironPath = Path.Combine(
+                Application.StartupPath,
+                "IndustrialLab",
+                "Resources",
+                "IronIngot.jpg"
+            );
+
+            // Создаём PictureBox для железа
+            PictureBox ironPicture = new PictureBox();
+
+            ironPicture.Image = Image.FromFile(ironPath);
+            ironPicture.SizeMode = PictureBoxSizeMode.Zoom;
+            ironPicture.Dock = DockStyle.Fill;
+
+            // Добавляем железо во вторую ячейку
+            storageGrid.Controls.Add(ironPicture, 1, 0);
+
+            // Количество железных слитков
+            int ironAmount = 21;
+
+            Label ironCount = new Label();
+            ironCount.Text = ironAmount.ToString();
+            ironCount.ForeColor = Color.White;
+            ironCount.BackColor = Color.Transparent;
+            ironCount.Font = new Font("Arial", 10, FontStyle.Bold);
+            ironCount.AutoSize = true;
+            ironCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            // Добавляем количество поверх изображения
+            ironPicture.Controls.Add(ironCount);
+
+            ironCount.Location = new Point(
+                ironPicture.Width - ironCount.Width - 5,
+                ironPicture.Height - ironCount.Height - 5
+            );
         }
+
+
+        
 
 
     }
