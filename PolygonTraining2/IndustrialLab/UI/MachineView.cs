@@ -15,6 +15,9 @@ namespace PolygonTraining2.IndustrialLab.UI
     public partial class MachineView : UserControl
     {
         private Machine machine; // Reference to the associated machine
+        private bool isDragging = false;
+        private Point dragStartPoint;
+        private Point controlStartPoint;
         public MachineView()
         {
             InitializeComponent();
@@ -35,6 +38,18 @@ namespace PolygonTraining2.IndustrialLab.UI
             this.DoubleClick += MachineView_DoubleClick; // Subscribe to the DoubleClick event of the MachineView control
             lblName.DoubleClick += MachineView_DoubleClick;
             lblStatus.DoubleClick += MachineView_DoubleClick;
+
+            this.MouseDown += MachineView_MouseDown;
+            this.MouseMove += MachineView_MouseMove;
+            this.MouseUp += MachineView_MouseUp;
+
+            lblName.MouseDown += MachineView_MouseDown;
+            lblName.MouseMove += MachineView_MouseMove;
+            lblName.MouseUp += MachineView_MouseUp;
+
+            lblStatus.MouseDown += MachineView_MouseDown;
+            lblStatus.MouseMove += MachineView_MouseMove;
+            lblStatus.MouseUp += MachineView_MouseUp;
         }
 
 
@@ -97,6 +112,38 @@ namespace PolygonTraining2.IndustrialLab.UI
         private void Machine_StatusChanged(object sender, EventArgs e)
         {
             lblStatus.Text = machine.Status;
+        }
+
+        private void MachineView_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = true;
+                dragStartPoint = Cursor.Position;
+                controlStartPoint = this.Location;
+            }
+        }
+
+        private void MachineView_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragging)
+            {
+                int deltaX = Cursor.Position.X - dragStartPoint.X;
+                int deltaY = Cursor.Position.Y - dragStartPoint.Y;
+
+                this.Location = new Point(
+                    controlStartPoint.X + deltaX,
+                    controlStartPoint.Y + deltaY
+                );
+            }
+        }
+
+        private void MachineView_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isDragging = false;
+            }
         }
 
         private void MachineView_Load(object sender, EventArgs e)

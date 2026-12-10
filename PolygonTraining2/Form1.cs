@@ -16,6 +16,7 @@ namespace PolygonTraining2
         private List<Reformer> reformers = new List<Reformer>(); //список для хранения всех экземпляров Reformer
         private List<OreMiner> oreMiners = new List<OreMiner>();
         private List<Crusher> crushers = new List<Crusher>();
+        private List<Furnace> furnaces = new List<Furnace>();
 
         private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
 
@@ -53,9 +54,9 @@ namespace PolygonTraining2
 
                 if (equipment == "Furnace") // Check if the dragged equipment is a furnace
                 {
-                    furnaceCount++; // Increment the furnace count
-
                     Furnace furnace = new Furnace($"Furnace {furnaceCount:00}"); // Create a new furnace instance with a unique name based on the count
+                    furnaces.Add(furnace);
+                    furnaceCount++; // Increment the furnace count
 
                     MachineView furnaceView = new MachineView(furnace); // Create a new MachineView for the furnace
 
@@ -200,6 +201,11 @@ namespace PolygonTraining2
                 crusher.Update();
             }
 
+            foreach (Furnace furnace in furnaces)
+            {
+                furnace.Update();
+            }
+
         }
 
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
@@ -213,4 +219,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint56
+//checkpoint58
