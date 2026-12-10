@@ -11,6 +11,17 @@
         public double Fuel { get; set; } = 100;
         public bool IsProcessing { get; set; } = false;
 
+        private int processingElapsed = 0;
+
+        public int ProcessingProgress
+        {
+            get
+            {
+                int cycleTime = GetCycleTime();
+                return (int)((double)processingElapsed / cycleTime * 100);
+            }
+        }
+
         public Crusher(string name) : base(name)
         {
             RawOre = 50;
@@ -36,6 +47,65 @@
                 Fuel -= fuelCost;
             }
         }
+
+
+        private int GetCycleTime()
+        {
+            switch (SpeedMode)
+            {
+                case 0: return 10000; // ECO
+                case 1: return 5000;  // NORMAL
+                case 2: return 2000;  // TURBO
+                default: return 5000;
+            }
+        }
+
+
+        private double GetFuelCost()
+        {
+            switch (SpeedMode)
+            {
+                case 0: return 0.5;
+                case 1: return 1;
+                case 2: return 2;
+                default: return 1;
+            }
+        }
+
+
+        public void Update()
+        {
+            if (!IsProcessing)
+                return;
+
+            if (RawOre <= 0 || Fuel < GetFuelCost())
+            {
+                StopProcessing();
+                return;
+            }
+
+            processingElapsed += 1000;
+
+            if (processingElapsed >= GetCycleTime())
+            {
+                ProcessOre(GetFuelCost());
+                processingElapsed = 0;
+            }
+        }
+
+
+        public void StartProcessing()
+        {
+            IsProcessing = true;
+            Status = "Running";
+        }
+
+        public void StopProcessing()
+        {
+            IsProcessing = false;   
+            Status = "Stopped";
+        }
+
 
 
 

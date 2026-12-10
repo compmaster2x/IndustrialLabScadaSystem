@@ -21,7 +21,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         private Crusher crusher;
         private Panel[] fuelLeds = new Panel[10];
         
-        private int processingProgress = 0;
+        
 
 
         public CrusherWindow(Crusher crusher)
@@ -45,12 +45,15 @@ namespace PolygonTraining2.IndustrialLab.UI
                             trackSpeed.Value == 1 ? "NORMAL" : "TURBO"; // Set the label to show the current speed mode based on the trackSpeed value
 
 
-            processingTimer2.Interval = 100;
+            processingTimer2.Interval = 500;
             processingTimer2.Tick += ProcessingTimer2_Tick;
 
+            processingTimer2.Start();
+
             progressBar1.Minimum = 0;
-            
-            progressBar1.Value = 0;
+
+            progressBar1.Maximum = 100;
+            progressBar1.Value = crusher.ProcessingProgress;
 
             btnStart.Click += btnStart_Click;
             btnStop.Click += btnStop_Click;
@@ -85,69 +88,30 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void btnStart_Click(object sender, EventArgs e)
         {
-            if (crusher.RawOre > 0 && crusher.Fuel > 0)
-            {
-                processingProgress = 0;
-                progressBar1.Value = 0;
-                processingTimer2.Start();
-                lblStatus.Text = "Running";
-            }
+            crusher.StartProcessing();
+            processingTimer2.Start();
+
+            lblStatus.Text = "Running";
         }
 
         private void btnStop_Click(object sender, EventArgs e)
         {
-            processingTimer2.Stop();
-            processingProgress = 0;
-            progressBar1.Value = 0;
+            crusher.StopProcessing();
             lblStatus.Text = "Stopped";
         }
 
 
         private void ProcessingTimer2_Tick(object sender, EventArgs e)
         {
-            processingProgress++;
-            progressBar1.Value = processingProgress;
+            progressBar1.Maximum = 100; //макс знач прог бара
+            progressBar1.Value = crusher.ProcessingProgress; // обновляем пб на основе процпрога
 
-            int cycleTime = 50;
-            double fuelCost = 1;
+            lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})"; // обновить лбл с типом и сырой рудой
+            lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})";
 
-            switch (trackSpeed.Value)
-            {
-                case 0:
-                    cycleTime = 100;
-                    fuelCost = 0.5;
-                    break;
+            UpdateFuelLeds(); //обнова топлива
 
-                case 1:
-                    cycleTime = 50;
-                    fuelCost = 1;
-                    break;
-
-                case 2:
-                    cycleTime = 20;
-                    fuelCost = 2;
-                    break;
-            }
-
-            progressBar1.Maximum = cycleTime;
-
-            if (processingProgress >= cycleTime)
-            {
-                crusher.ProcessOre(fuelCost);
-                UpdateFuelLeds();
-
-                lblRawOre.Text = $"Raw Ore: {crusher.OreType} ({crusher.RawOre})";
-                lblProcessedOre.Text = $"Processed Ore: {crusher.ProcessedOre} ({crusher.ProcessedOreType})";
-
-                processingProgress = 0;
-                progressBar1.Value = 0;
-
-                if (crusher.RawOre <= 0 || crusher.Fuel < fuelCost)
-                {
-                    processingTimer2.Stop();
-                    lblStatus.Text = "Stopped";
-                }
-            }
+            lblStatus.Text = crusher.IsProcessing ? "Running" : "Stopped"; // обнова статуса
         }
 
         private void UpdateFuelLeds()

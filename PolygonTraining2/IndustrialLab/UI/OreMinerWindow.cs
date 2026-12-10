@@ -7,55 +7,104 @@ namespace PolygonTraining2.IndustrialLab.UI
     public partial class OreMinerWindow : Form
     {
         private OreMiner machine;
-        private bool isStarted = false;
-        private int coalElapsed = 0;
-        private int ironElapsed = 0;
-        private int copperElapsed = 0;
+
 
         public OreMinerWindow(OreMiner machine)
         {
             InitializeComponent();
+            this.machine = machine;
+            lblCoal.Text = machine.CoalStorage.ToString();
             coalProgress.Maximum = 100;
+
+            chkCoal.Checked = machine.MineCoal;
+            chkIron.Checked = machine.MineIron;
+            chkCopper.Checked = machine.MineCopper;
+
+            chkIron.CheckedChanged += (s, e) =>
+                machine.MineIron = chkIron.Checked;
+
+            chkCopper.CheckedChanged += (s, e) =>
+                machine.MineCopper = chkCopper.Checked;
+
+            ironSpeed.Value = machine.IronSpeed;
+            copperSpeed.Value = machine.CopperSpeed;
+
+            label2.Text = machine.IronSpeed.ToString();
+            label3.Text = machine.CopperSpeed.ToString();
+
+            ironSpeed.ValueChanged += (s, e) =>
+            {
+                machine.IronSpeed = (int)ironSpeed.Value;
+                label2.Text = ironSpeed.Value.ToString();
+            };
+
+            copperSpeed.ValueChanged += (s, e) =>
+            {
+                machine.CopperSpeed = (int)copperSpeed.Value;
+                label3.Text = copperSpeed.Value.ToString();
+            };
+
             ironProgress.Maximum = 100;
             copperProgress.Maximum = 100;
-            this.machine = machine;
+
+            coalTimer.Interval = 500;
+            coalTimer.Tick += (s, e) =>
+            {
+                lblCoal.Text = machine.CoalStorage.ToString();
+                lblIron.Text = machine.IronStorage.ToString();
+                lblCopper.Text = machine.CopperStorage.ToString();
+                if (machine.OutOfFuel)
+                {
+                    coalTimer.Stop();
+                    lblRunLed.ForeColor = Color.Black;
+
+                    MessageBox.Show(
+                        "У шахтёра закончилось топливо!",
+                        "Ore Miner",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+
+                if (machine.StorageFull)
+                {
+                    coalTimer.Stop();
+                    lblRunLed.ForeColor = Color.Black;
+
+                    MessageBox.Show(
+                        "Хранилища заполнены!",
+                        "Ore Miner",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            };
+
+            coalTimer.Start();
+            lblRunLed.ForeColor = machine.IsRunning ? Color.LimeGreen : Color.Black;
+
             chkCoal.CheckedChanged += (s, e) =>
             {
                 machine.MineCoal = chkCoal.Checked;
-
-                if (isStarted)
-                {
-                    if (chkCoal.Checked) CoalTimer.Start();
-                    else CoalTimer.Stop();
-                }
             };
+                
 
-            chkIron.CheckedChanged += (s, e) =>
+            coalTimer.Tick += (s, e) =>
             {
-                machine.MineIron = chkIron.Checked;
-
-                if (isStarted)
-                {
-                    if (chkIron.Checked) ironTimer.Start();
-                    else ironTimer.Stop();
-                }
+                coalProgress.Value = Math.Min(100, machine.CoalProgress);
+                ironProgress.Value = Math.Min(100, machine.IronProgress);
+                copperProgress.Value = Math.Min(100, machine.CopperProgress);
+                lblFuelDisplay.Text = machine.Fuel.ToString();
             };
 
-            chkCopper.CheckedChanged += (s, e) =>
+            coalSpeed.Value = machine.CoalSpeed;
+            label1.Text = machine.CoalSpeed.ToString();
+
+            coalSpeed.ValueChanged += (s, e) =>
             {
-                machine.MineCopper = chkCopper.Checked;
-
-                if (isStarted)
-                {
-                    if (chkCopper.Checked) copperTimer.Start();
-                    else copperTimer.Stop();
-                }
+                machine.CoalSpeed = (int)coalSpeed.Value;
+                label1.Text = coalSpeed.Value.ToString();
             };
 
-
-            CoalTimer.Tick += CoalTimer_Tick;
-            ironTimer.Tick += IronTimer_Tick;
-            copperTimer.Tick += CopperTimer_Tick;
+            lblFuelDisplay.Text = machine.Fuel.ToString();
 
             Transport.Click += Transport_Click;
             butRefuel.Click += Refuel_Click;
@@ -63,165 +112,35 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         }
 
-
-
-        private void CoalTimer_Tick(object sender, EventArgs e)
-        {
-            if (machine.CoalStorageFull)
-            {
-                CoalTimer.Stop();
-                return;
-            }
-            coalElapsed += 100;
-
-            int totalTime = GetMiningTime(coalSpeed.Value) * 1000;
-
-            coalProgress.Value = coalElapsed * 100 / totalTime;
-
-            if (coalElapsed >= totalTime) //если проход уголька больше за полное время нужное
-            {
-                int fuelCost = 10 + (coalSpeed.Value - 1);
-
-                if (machine.ConsumeFuel(fuelCost))
-                {
-                    machine.AddCoal(); //добавляем уголь
-                    lblCoal.Text = $"Coal: {machine.CoalStorage}";
-                    lblFuelDisplay.Text = $"{machine.Fuel}";
-                }
-                else
-                {
-                    StopMining();
-                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
-        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-
-                coalElapsed = 0;
-                coalProgress.Value = 0;
-            }
-        }
-
-
-        private void IronTimer_Tick(object sender, EventArgs e)
-        {
-            if (machine.IronStorageFull)
-            {
-                ironTimer.Stop();
-                return;
-            }
-            ironElapsed += 100;
-
-            int totalTime = GetMiningTime(ironSpeed.Value) * 1000;
-
-            ironProgress.Value = ironElapsed * 100 / totalTime;
-
-            if (ironElapsed >= totalTime)
-            {
-
-
-                int fuelCost = 10 + (ironSpeed.Value - 1);
-
-                if (machine.ConsumeFuel(fuelCost))
-                {
-                    machine.AddIron();
-                    lblIron.Text = $"Iron: {machine.IronStorage}";
-                    lblFuelDisplay.Text = $"{machine.Fuel}";
-                }
-                else
-                {
-                    StopMining();
-                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
-        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-
-                ironElapsed = 0;
-                ironProgress.Value = 0;
-            }
-        }
-
-        private void CopperTimer_Tick(object sender, EventArgs e)
-        {
-            if (machine.CopperStorageFull)
-            {
-                copperTimer.Stop();
-                return;
-            }
-            copperElapsed += 100;
-
-            int totalTime = GetMiningTime(copperSpeed.Value) * 1000;
-
-            copperProgress.Value = copperElapsed * 100 / totalTime;
-
-            if (copperElapsed >= totalTime)
-            {
-                int fuelCost = 10 + (copperSpeed.Value - 1);
-
-                if (machine.ConsumeFuel(fuelCost))
-                {
-                    machine.AddCopper();
-                    lblCopper.Text = $"Copper: {machine.CopperStorage}";
-                    lblFuelDisplay.Text = $"{machine.Fuel}";
-                }
-                else
-                {
-                    StopMining();
-                    MessageBox.Show("Недостаточно топлива!", "Ore Miner",
-        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-
-                copperElapsed = 0;
-                copperProgress.Value = 0;
-            }
-        }
-
-
-
-        private void StartMining()
-        {
-            isStarted = true;
-            lblRunLed.ForeColor = Color.LimeGreen;
-
-            if (chkCoal.Checked) CoalTimer.Start();
-            if (chkIron.Checked) ironTimer.Start();
-            if (chkCopper.Checked) copperTimer.Start();
-        }
-
-        private void StopMining()
-        {
-            isStarted = false;
-            lblRunLed.ForeColor = Color.Black;
-
-            CoalTimer.Stop();
-            ironTimer.Stop();
-            copperTimer.Stop();
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
-            StartMining();
+            
+            StartMiner();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            StopMining();
+            StopMiner();
         }
 
 
-        private int GetMiningTime(int speed)
+
+        private void StartMiner()
         {
-            switch (speed)
-            {
-                case 1: return 10;
-                case 2: return 7;
-                case 3: return 4;
-                case 4: return 2;
-                default: return 10;
-            }
+            machine.StartMining(); //начинаем майнить
+            lblRunLed.ForeColor = Color.LimeGreen; // цвет настроения зеленый
+        }
+
+        private void StopMiner()
+        {
+            machine.StopMining();
+            lblRunLed.ForeColor = Color.Black;
         }
 
         private void Refuel_Click(object sender, EventArgs e)
         {
-            machine.AddFuel(200);
-            lblFuelDisplay.Text = $"{machine.Fuel}";
+            machine.Refuel();
+            lblFuelDisplay.Text = machine.Fuel.ToString();
         }
 
         private void Transport_Click(object sender, EventArgs e)
@@ -230,9 +149,9 @@ namespace PolygonTraining2.IndustrialLab.UI
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void OreMinerWindow_Load(object sender, EventArgs e)
-        {
+       
 
-        }
+
+
     }
 }

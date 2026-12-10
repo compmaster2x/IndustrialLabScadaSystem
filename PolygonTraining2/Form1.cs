@@ -2,6 +2,7 @@
 using IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.UI;
+using System.Drawing;
 using System.Windows.Forms.DataVisualization.Charting;
 using RollingMillMachine = IndustrialLab.Machines.RollingMill;
 
@@ -13,6 +14,9 @@ namespace PolygonTraining2
         private int crusherCount = 0;
         private int reformerCount = 0;
         private List<Reformer> reformers = new List<Reformer>(); //список для хранения всех экземпляров Reformer
+        private List<OreMiner> oreMiners = new List<OreMiner>();
+        private List<Crusher> crushers = new List<Crusher>();
+
         private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
 
         public mainForm()
@@ -67,6 +71,7 @@ namespace PolygonTraining2
                     crusherCount++;
 
                     Crusher crusher = new Crusher($"Crusher {crusherCount:00}");
+                    crushers.Add(crusher);
 
                     MachineView crusherView = new MachineView(crusher);
 
@@ -111,6 +116,8 @@ namespace PolygonTraining2
                 else if (equipment == "Ore Miner")
                 {
                     OreMiner oreMiner = new OreMiner();
+
+                    oreMiners.Add(oreMiner);
 
                     MachineView oreMinerView = new MachineView(oreMiner);
 
@@ -179,6 +186,20 @@ namespace PolygonTraining2
                     reformer.NextStep();
                 }
             }
+
+            foreach (OreMiner oreminer in oreMiners)
+            {
+                if (oreminer.IsRunning )
+                {
+                    oreminer.Update();
+                }
+            }
+
+            foreach (Crusher crusher in crushers)
+            {
+                crusher.Update();
+            }
+
         }
 
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)

@@ -46,7 +46,7 @@
             copperProgress = new ProgressBar();
             progressBar4 = new ProgressBar();
             progressBar5 = new ProgressBar();
-            CoalTimer = new System.Windows.Forms.Timer(components);
+            coalTimer = new System.Windows.Forms.Timer(components);
             ironTimer = new System.Windows.Forms.Timer(components);
             copperTimer = new System.Windows.Forms.Timer(components);
             timer4 = new System.Windows.Forms.Timer(components);
@@ -216,18 +216,6 @@
             progressBar5.Size = new Size(237, 23);
             progressBar5.TabIndex = 3;
             // 
-            // CoalTimer
-            // 
-            CoalTimer.Tick += CoalTimer_Tick;
-            // 
-            // ironTimer
-            // 
-            ironTimer.Tick += IronTimer_Tick;
-            // 
-            // copperTimer
-            // 
-            copperTimer.Tick += CopperTimer_Tick;
-            // 
             // lblFuelDisplay
             // 
             lblFuelDisplay.AutoSize = true;
@@ -323,7 +311,6 @@
             Transport.TabIndex = 9;
             Transport.Text = "transfer";
             Transport.UseVisualStyleBackColor = true;
-            Transport.Click += Transport_Click;
             // 
             // OreMinerWindow
             // 
@@ -360,7 +347,6 @@
             Controls.Add(chkCoal);
             Name = "OreMinerWindow";
             Text = "OreMinerWindow";
-            Load += OreMinerWindow_Load;
             ((System.ComponentModel.ISupportInitialize)coalSpeed).EndInit();
             ((System.ComponentModel.ISupportInitialize)ironSpeed).EndInit();
             ((System.ComponentModel.ISupportInitialize)copperSpeed).EndInit();
@@ -387,7 +373,7 @@
         private ProgressBar copperProgress;
         private ProgressBar progressBar4;
         private ProgressBar progressBar5;
-        private System.Windows.Forms.Timer CoalTimer;
+        private System.Windows.Forms.Timer coalTimer;
         private System.Windows.Forms.Timer ironTimer;
         private System.Windows.Forms.Timer copperTimer;
         private System.Windows.Forms.Timer timer4;
