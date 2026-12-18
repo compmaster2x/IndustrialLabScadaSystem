@@ -23,7 +23,7 @@ namespace PolygonTraining2
         private bool horizontalFirst; // Направление первого участка
         private bool directionSelected = false; // Направление уже выбрано
         private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
-
+        private List<Point> fixedPipePoints = new List<Point>(); // Зафиксированные точки маршрута
         public mainForm()
         {
             InitializeComponent();
@@ -33,7 +33,8 @@ namespace PolygonTraining2
             machineTimer.Start();
             mainWorkspace.Paint += MainWorkspace_Paint;
             mainWorkspace.MouseMove += MainWorkspace_MouseMove;
-            mainWorkspace.MouseUp += MainWorkspace_MouseUp;
+            
+            mainWorkspace.MouseDown += MainWorkspace_MouseDown;
         }
 
         private void equipmentList_MouseDown(object sender, MouseEventArgs e) // Event handler for mouse down on the equipment list
@@ -227,6 +228,8 @@ namespace PolygonTraining2
             );
 
             pipeCurrentPoint = pipeStartPoint; //текущая точка = стартовая
+            fixedPipePoints.Clear(); // Очищаем предыдущий маршрут
+            fixedPipePoints.Add(pipeStartPoint); // Добавляем стартовую точку
             isDrawingPipe = true; //отрисовка после клика
             directionSelected = false; // Сбрасываем выбор для новой трубы
 
@@ -260,32 +263,64 @@ namespace PolygonTraining2
             mainWorkspace.Invalidate();
         }
 
-        private void MainWorkspace_MouseUp(object sender, MouseEventArgs e)
-        {
-            if (!isDrawingPipe) return; //если отпустили мышь, и не рисуем, н с п
-
-            isDrawingPipe = false; //переменная отрисовки Ф
-            mainWorkspace.Capture = false; //расхват
-            mainWorkspace.Invalidate(); //обновить вс
-        }
+        
 
         private void MainWorkspace_Paint(object sender, PaintEventArgs e)
         {
-            if (!isDrawingPipe) return;
+            using (Pen pipePen = new Pen(Color.Black, 3))
+            {
+                // Рисуем зафиксированные участки
+                for (int i = 1; i < fixedPipePoints.Count; i++)
+                {
+                    e.Graphics.DrawLine(
+                        pipePen,
+                        fixedPipePoints[i - 1],
+                        fixedPipePoints[i]
+                    );
+                }
 
-            // Используем ранее выбранное направление
+                if (!isDrawingPipe) return;
+
+                // Вычисляем подвижный угол
+                Point bendPoint = horizontalFirst
+                    ? new Point(pipeCurrentPoint.X, pipeStartPoint.Y)
+                    : new Point(pipeStartPoint.X, pipeCurrentPoint.Y);
+
+                // Рисуем подвижный участок
+                e.Graphics.DrawLine(pipePen, pipeStartPoint, bendPoint);
+                e.Graphics.DrawLine(pipePen, bendPoint, pipeCurrentPoint);
+            }
+        }
+
+
+        private void MainWorkspace_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (!isDrawingPipe || e.Button != MouseButtons.Left) return;
+
+            pipeCurrentPoint = e.Location; // Точка клика
+
+            if (!directionSelected || pipeCurrentPoint == pipeStartPoint)
+                return;
+
+            // Вычисляем угол текущего участка
             Point bendPoint = horizontalFirst
                 ? new Point(pipeCurrentPoint.X, pipeStartPoint.Y)
                 : new Point(pipeStartPoint.X, pipeCurrentPoint.Y);
 
-            using (Pen pipePen = new Pen(Color.Black, 3))
-            {
-                // Рисуем первый участок
-                e.Graphics.DrawLine(pipePen, pipeStartPoint, bendPoint);
+            // Сохраняем угол и конец участка
+            if (bendPoint != fixedPipePoints[fixedPipePoints.Count - 1])
+                fixedPipePoints.Add(bendPoint);
 
-                // Рисуем второй участок
-                e.Graphics.DrawLine(pipePen, bendPoint, pipeCurrentPoint);
-            }
+            fixedPipePoints.Add(pipeCurrentPoint);
+
+            // Начинаем следующий участок
+            pipeStartPoint = pipeCurrentPoint;
+            pipeCurrentPoint = pipeStartPoint;
+
+            directionSelected = false;
+            horizontalFirst = false;
+
+            mainWorkspace.Invalidate();
         }
 
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
@@ -299,4 +334,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint63
+//checkpoint64
