@@ -20,6 +20,8 @@ namespace PolygonTraining2
         private bool isDrawingPipe = false;
         private Point pipeStartPoint;
         private Point pipeCurrentPoint;
+        private bool horizontalFirst; // Ќаправление первого участка
+        private bool directionSelected = false; // Ќаправление уже выбрано
         private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
 
         public mainForm()
@@ -217,6 +219,7 @@ namespace PolygonTraining2
 
         private void OreMinerView_OutputPortClicked(object sender, EventArgs e)
         {
+            horizontalFirst = false; // Ќаправление пока не выбрано
             MachineView view = (MachineView)sender; //будет отправл€ть через машин вью команды
 
             pipeStartPoint = mainWorkspace.PointToClient( // стартова€ точка
@@ -225,6 +228,7 @@ namespace PolygonTraining2
 
             pipeCurrentPoint = pipeStartPoint; //текуща€ точка = стартова€
             isDrawingPipe = true; //отрисовка после клика
+            directionSelected = false; // —брасываем выбор дл€ новой трубы
 
             mainWorkspace.Capture = true; //захват активен
             mainWorkspace.Invalidate(); //обновл€ем вореспейс
@@ -232,10 +236,28 @@ namespace PolygonTraining2
 
         private void MainWorkspace_MouseMove(object sender, MouseEventArgs e)
         {
-            if (!isDrawingPipe) return; //если не рисуем, нафиг с пл€жа
+            if (!isDrawingPipe) return;
 
-            pipeCurrentPoint = e.Location; // текуща€ позици€ отслеживаетьс€ по координатам мыши (е в даном случае из аргумента)
-            mainWorkspace.Invalidate(); //обновить воркспейс
+            // ќпредел€ем рассто€ние от стартового порта
+            int dx = Math.Abs(e.X - pipeStartPoint.X);
+            int dy = Math.Abs(e.Y - pipeStartPoint.Y);
+
+            // ѕровер€ем, находитс€ ли курсор возле порта
+            if (dx <= 14 && dy <= 14)
+            {
+                directionSelected = false;
+            }
+            else if (!directionSelected)
+            {
+                // ¬ыбираем новое направление при выходе из зоны
+                horizontalFirst = dx >= dy;
+                directionSelected = true;
+            }
+
+            // ќбновл€ем положение курсора
+            pipeCurrentPoint = e.Location;
+
+            mainWorkspace.Invalidate();
         }
 
         private void MainWorkspace_MouseUp(object sender, MouseEventArgs e)
@@ -251,18 +273,17 @@ namespace PolygonTraining2
         {
             if (!isDrawingPipe) return;
 
-            // ќпредел€ем направление первого участка
-            Point bendPoint = new Point(
-                pipeCurrentPoint.X,
-                pipeStartPoint.Y
-            );
+            // »спользуем ранее выбранное направление
+            Point bendPoint = horizontalFirst
+                ? new Point(pipeCurrentPoint.X, pipeStartPoint.Y)
+                : new Point(pipeStartPoint.X, pipeCurrentPoint.Y);
 
             using (Pen pipePen = new Pen(Color.Black, 3))
             {
-                // –исуем горизонтальный участок
+                // –исуем первый участок
                 e.Graphics.DrawLine(pipePen, pipeStartPoint, bendPoint);
 
-                // –исуем вертикальный участок
+                // –исуем второй участок
                 e.Graphics.DrawLine(pipePen, bendPoint, pipeCurrentPoint);
             }
         }
@@ -278,4 +299,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint62
+//checkpoint63
