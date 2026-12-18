@@ -17,7 +17,9 @@ namespace PolygonTraining2
         private List<OreMiner> oreMiners = new List<OreMiner>();
         private List<Crusher> crushers = new List<Crusher>();
         private List<Furnace> furnaces = new List<Furnace>();
-
+        private bool isDrawingPipe = false;
+        private Point pipeStartPoint;
+        private Point pipeCurrentPoint;
         private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
 
         public mainForm()
@@ -27,7 +29,9 @@ namespace PolygonTraining2
             machineTimer.Interval = 1000;
             machineTimer.Tick += MachineTimer_Tick;
             machineTimer.Start();
-
+            mainWorkspace.Paint += MainWorkspace_Paint;
+            mainWorkspace.MouseMove += MainWorkspace_MouseMove;
+            mainWorkspace.MouseUp += MainWorkspace_MouseUp;
         }
 
         private void equipmentList_MouseDown(object sender, MouseEventArgs e) // Event handler for mouse down on the equipment list
@@ -120,6 +124,7 @@ namespace PolygonTraining2
 
                     oreMiners.Add(oreMiner);
 
+
                     MachineView oreMinerView = new MachineView(oreMiner);
 
                     Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
@@ -127,6 +132,7 @@ namespace PolygonTraining2
                     oreMinerView.Location = location;
 
                     mainWorkspace.Controls.Add(oreMinerView);
+                    oreMinerView.OutputPortClicked += OreMinerView_OutputPortClicked;
                     oreMinerView.BringToFront();
                 }
 
@@ -208,6 +214,59 @@ namespace PolygonTraining2
 
         }
 
+
+        private void OreMinerView_OutputPortClicked(object sender, EventArgs e)
+        {
+            MachineView view = (MachineView)sender; //будет отправлять через машин вью команды
+
+            pipeStartPoint = mainWorkspace.PointToClient( // стартовая точка
+                view.PointToScreen(view.OutputPortCenter) // добавляем точку на екран
+            );
+
+            pipeCurrentPoint = pipeStartPoint; //текущая точка = стартовая
+            isDrawingPipe = true; //отрисовка после клика
+
+            mainWorkspace.Capture = true; //захват активен
+            mainWorkspace.Invalidate(); //обновляем вореспейс
+        }
+
+        private void MainWorkspace_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (!isDrawingPipe) return; //если не рисуем, нафиг с пляжа
+
+            pipeCurrentPoint = e.Location; // текущая позиция отслеживаеться по координатам мыши (е в даном случае из аргумента)
+            mainWorkspace.Invalidate(); //обновить воркспейс
+        }
+
+        private void MainWorkspace_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (!isDrawingPipe) return; //если отпустили мышь, и не рисуем, н с п
+
+            isDrawingPipe = false; //переменная отрисовки Ф
+            mainWorkspace.Capture = false; //расхват
+            mainWorkspace.Invalidate(); //обновить вс
+        }
+
+        private void MainWorkspace_Paint(object sender, PaintEventArgs e)
+        {
+            if (!isDrawingPipe) return;
+
+            // Определяем направление первого участка
+            Point bendPoint = new Point(
+                pipeCurrentPoint.X,
+                pipeStartPoint.Y
+            );
+
+            using (Pen pipePen = new Pen(Color.Black, 3))
+            {
+                // Рисуем горизонтальный участок
+                e.Graphics.DrawLine(pipePen, pipeStartPoint, bendPoint);
+
+                // Рисуем вертикальный участок
+                e.Graphics.DrawLine(pipePen, bendPoint, pipeCurrentPoint);
+            }
+        }
+
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -219,4 +278,4 @@ namespace PolygonTraining2
 }
 
 
-//checkpoint60
+//checkpoint62

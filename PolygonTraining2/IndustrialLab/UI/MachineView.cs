@@ -18,6 +18,9 @@ namespace PolygonTraining2.IndustrialLab.UI
         private bool isDragging = false;
         private Point dragStartPoint;
         private Point controlStartPoint;
+        private Panel outputPort;
+
+        public event EventHandler OutputPortClicked;
         public MachineView()
         {
             InitializeComponent();
@@ -26,7 +29,7 @@ namespace PolygonTraining2.IndustrialLab.UI
         public MachineView(Machine machine) // Constructor that takes a Machine object as a parameter
         {
             InitializeComponent();
-
+            CreateOutputPort();
             this.machine = machine; // Store the reference to the associated machine
             machine.StatusChanged += Machine_StatusChanged;
             lblName.Text = machine.Name;
@@ -144,6 +147,41 @@ namespace PolygonTraining2.IndustrialLab.UI
             {
                 isDragging = false;
             }
+        }
+
+        private void CreateOutputPort()
+        {
+            outputPort = new Panel();
+
+            outputPort.Size = new Size(14, 14);
+            outputPort.BackColor = Color.Orange;
+            outputPort.Cursor = Cursors.Hand;
+
+            outputPort.Location = new Point(
+                this.ClientSize.Width - outputPort.Width,
+                (this.ClientSize.Height - outputPort.Height) / 2
+            );
+
+            outputPort.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            outputPort.Region = new Region(
+                new Rectangle(0, 0, outputPort.Width, outputPort.Height)
+            );
+
+            outputPort.Click += OutputPort_Click;
+
+            this.Controls.Add(outputPort);
+            outputPort.BringToFront();
+        }
+
+        public Point OutputPortCenter => new Point( //создаем точку выхода трубы
+    outputPort.Left + outputPort.Width / 2,
+    outputPort.Top + outputPort.Height / 2
+        );
+
+        private void OutputPort_Click(object sender, EventArgs e)
+        {
+            OutputPortClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void MachineView_Load(object sender, EventArgs e)
