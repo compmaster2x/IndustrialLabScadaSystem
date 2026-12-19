@@ -379,14 +379,10 @@ namespace PolygonTraining2
                 targetView.PointToScreen(targetView.InputPortCenter)
             );
 
-            int dx = Math.Abs(targetPoint.X - pipeStartPoint.X);
-            int dy = Math.Abs(targetPoint.Y - pipeStartPoint.Y);
-
-            horizontalFirst = dx >= dy;
-
-            Point bendPoint = horizontalFirst
-                ? new Point(targetPoint.X, pipeStartPoint.Y)
-                : new Point(pipeStartPoint.X, targetPoint.Y);
+            Point bendPoint = new Point(
+    targetPoint.X,
+    pipeStartPoint.Y
+            );
 
             if (bendPoint != fixedPipePoints[fixedPipePoints.Count - 1])
                 fixedPipePoints.Add(bendPoint);
@@ -409,3 +405,5 @@ namespace PolygonTraining2
         }
     }
 }
+
+//checkpoint c66
