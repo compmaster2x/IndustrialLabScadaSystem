@@ -19,8 +19,10 @@ namespace PolygonTraining2.IndustrialLab.UI
         private Point dragStartPoint;
         private Point controlStartPoint;
         private Panel outputPort;
+        private Panel inputPort;
 
         public event EventHandler OutputPortClicked;
+        public event EventHandler InputPortClicked;
         public MachineView()
         {
             InitializeComponent();
@@ -30,6 +32,8 @@ namespace PolygonTraining2.IndustrialLab.UI
         {
             InitializeComponent();
             CreateOutputPort();
+            CreateInputPort();
+            inputPort.Click += InputPort_Click;
             this.machine = machine; // Store the reference to the associated machine
             machine.StatusChanged += Machine_StatusChanged;
             lblName.Text = machine.Name;
@@ -174,14 +178,47 @@ namespace PolygonTraining2.IndustrialLab.UI
             outputPort.BringToFront();
         }
 
+        private void CreateInputPort()
+        {
+            inputPort = new Panel(); //добавляем на панель
+
+            inputPort.Size = new Size(14, 14); //размер порта
+            inputPort.BackColor = Color.LimeGreen; //цвет порта
+            inputPort.Cursor = Cursors.Hand; 
+
+            inputPort.Location = new Point(
+                0,
+                (this.ClientSize.Height - inputPort.Height) / 2
+            );
+
+            inputPort.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            inputPort.Region = new Region(
+                new Rectangle(0, 0, inputPort.Width, inputPort.Height)
+            );
+
+            this.Controls.Add(inputPort);
+            inputPort.BringToFront();
+        }
+
         public Point OutputPortCenter => new Point( //создаем точку выхода трубы
     outputPort.Left + outputPort.Width / 2,
     outputPort.Top + outputPort.Height / 2
         );
 
+        public Point InputPortCenter => new Point(
+    inputPort.Left + inputPort.Width / 2,
+    inputPort.Top + inputPort.Height / 2
+);
+
         private void OutputPort_Click(object sender, EventArgs e)
         {
             OutputPortClicked?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void InputPort_Click(object sender, EventArgs e)
+        {
+            InputPortClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void MachineView_Load(object sender, EventArgs e)

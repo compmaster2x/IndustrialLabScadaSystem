@@ -2,7 +2,10 @@
 using IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.Machines;
 using PolygonTraining2.IndustrialLab.UI;
+using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using RollingMillMachine = IndustrialLab.Machines.RollingMill;
 
@@ -13,17 +16,26 @@ namespace PolygonTraining2
         private int furnaceCount = 0;
         private int crusherCount = 0;
         private int reformerCount = 0;
-        private List<Reformer> reformers = new List<Reformer>(); //список для хранения всех экземпляров Reformer
+
+        private List<Reformer> reformers = new List<Reformer>();
         private List<OreMiner> oreMiners = new List<OreMiner>();
         private List<Crusher> crushers = new List<Crusher>();
         private List<Furnace> furnaces = new List<Furnace>();
+
         private bool isDrawingPipe = false;
         private Point pipeStartPoint;
         private Point pipeCurrentPoint;
-        private bool horizontalFirst; // Направление первого участка
-        private bool directionSelected = false; // Направление уже выбрано
-        private System.Windows.Forms.Timer machineTimer = new System.Windows.Forms.Timer();
-        private List<Point> fixedPipePoints = new List<Point>(); // Зафиксированные точки маршрута
+        private bool horizontalFirst;
+        private bool directionSelected = false;
+
+        private System.Windows.Forms.Timer machineTimer =
+            new System.Windows.Forms.Timer();
+
+        private List<Point> fixedPipePoints = new List<Point>();
+        private List<List<Point>> completedPipes = new List<List<Point>>();
+        private MachineView pipeSourceView;
+
+
         public mainForm()
         {
             InitializeComponent();
@@ -31,63 +43,74 @@ namespace PolygonTraining2
             machineTimer.Interval = 1000;
             machineTimer.Tick += MachineTimer_Tick;
             machineTimer.Start();
+
             mainWorkspace.Paint += MainWorkspace_Paint;
             mainWorkspace.MouseMove += MainWorkspace_MouseMove;
-            
             mainWorkspace.MouseDown += MainWorkspace_MouseDown;
         }
 
-        private void equipmentList_MouseDown(object sender, MouseEventArgs e) // Event handler for mouse down on the equipment list
+        private void equipmentList_MouseDown(object sender, MouseEventArgs e)
         {
-            if (equipmentList.SelectedItem != null) // Check if an item is selected in the equipment list
+            if (equipmentList.SelectedItem != null)
             {
-                equipmentList.DoDragDrop( // Start a drag-and-drop operation with the selected item
-                    equipmentList.SelectedItem, // The data to be dragged (the selected item)
-                    DragDropEffects.Copy // The allowed effect for the drag-and-drop operation (copy in this case)
+                equipmentList.DoDragDrop(
+                    equipmentList.SelectedItem,
+                    DragDropEffects.Copy
                 );
             }
         }
 
-        private void mainWorkspace_DragEnter(object sender, DragEventArgs e) // Event handler for drag enter on the main workspace
+        private void mainWorkspace_DragEnter(object sender, DragEventArgs e)
         {
-            e.Effect = DragDropEffects.Copy; // Set the effect to copy when an item is dragged into the main workspace
+            e.Effect = DragDropEffects.Copy;
         }
 
-        private void mainWorkspace_DragDrop(object sender, DragEventArgs e) // Event handler for drag drop on the main workspace
+        private void mainWorkspace_DragDrop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(string))) // Check if the dragged data is of type string
+            if (e.Data.GetDataPresent(typeof(string)))
             {
-                string equipment = (string)e.Data.GetData(typeof(string)); // Get the dragged equipment name
+                string equipment =
+                    (string)e.Data.GetData(typeof(string));
 
-                if (equipment == "Furnace") // Check if the dragged equipment is a furnace
+                if (equipment == "Furnace")
                 {
-                    Furnace furnace = new Furnace($"Furnace {furnaceCount:00}"); // Create a new furnace instance with a unique name based on the count
+                    Furnace furnace =
+                        new Furnace($"Furnace {furnaceCount:00}");
+
                     furnaces.Add(furnace);
-                    furnaceCount++; // Increment the furnace count
+                    furnaceCount++;
 
-                    MachineView furnaceView = new MachineView(furnace); // Create a new MachineView for the furnace
+                    MachineView furnaceView = new MachineView(furnace);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y)); // Convert the drop point from screen coordinates to client coordinates of the main workspace
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
-                    furnaceView.Location = location; // Set the location of the furnace view to the drop point
+                    furnaceView.Location = location;
 
-                    mainWorkspace.Controls.Add(furnaceView); // Add the furnace view to the main workspace controls
-                    furnaceView.BringToFront(); // Bring the furnace view to the front of the main workspace controls
+                    mainWorkspace.Controls.Add(furnaceView);
+                    ConfigureMachineView(furnaceView);
+                    furnaceView.BringToFront();
                 }
                 else if (equipment == "Crusher")
                 {
                     crusherCount++;
 
-                    Crusher crusher = new Crusher($"Crusher {crusherCount:00}");
+                    Crusher crusher =
+                        new Crusher($"Crusher {crusherCount:00}");
+
                     crushers.Add(crusher);
 
                     MachineView crusherView = new MachineView(crusher);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     crusherView.Location = location;
 
                     mainWorkspace.Controls.Add(crusherView);
+                    ConfigureMachineView(crusherView);
                     crusherView.BringToFront();
                 }
                 else if (equipment == "Reformer")
@@ -95,31 +118,37 @@ namespace PolygonTraining2
                     reformerCount++;
 
                     Reformer reformer = new Reformer();
-                    reformers.Add(reformer); //добавляем новый экземпляр Reformer в список reformers    
+                    reformers.Add(reformer);
 
                     MachineView reformerView = new MachineView(reformer);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     reformerView.Location = location;
 
                     mainWorkspace.Controls.Add(reformerView);
+                    ConfigureMachineView(reformerView);
                     reformerView.BringToFront();
                 }
-
                 else if (equipment == "RollingMill")
                 {
-                    RollingMillMachine rollingMill = new RollingMillMachine();
+                    RollingMillMachine rollingMill =
+                        new RollingMillMachine();
 
-                    MachineView rollingMillView = new MachineView(rollingMill); //создать новый MachineView для RollingMill
+                    MachineView rollingMillView =
+                        new MachineView(rollingMill);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y)); //получить координаты точки, где был сброшен объект, в координатах клиента mainWorkspace
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
-                    rollingMillView.Location = location; //установить местоположение rollingMillView в точку сброса
+                    rollingMillView.Location = location;
 
-                    mainWorkspace.Controls.Add(rollingMillView); //добавить rollingMillView в коллекцию Controls mainWorkspace
-                    rollingMillView.BringToFront(); //переместить rollingMillView на передний план в коллекции Controls mainWorkspace
-                    
+                    mainWorkspace.Controls.Add(rollingMillView);
+                    ConfigureMachineView(rollingMillView);
+                    rollingMillView.BringToFront();
                 }
                 else if (equipment == "Ore Miner")
                 {
@@ -127,65 +156,69 @@ namespace PolygonTraining2
 
                     oreMiners.Add(oreMiner);
 
-
                     MachineView oreMinerView = new MachineView(oreMiner);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     oreMinerView.Location = location;
 
                     mainWorkspace.Controls.Add(oreMinerView);
-                    oreMinerView.OutputPortClicked += OreMinerView_OutputPortClicked;
+                    ConfigureMachineView(oreMinerView);
                     oreMinerView.BringToFront();
                 }
-
                 else if (equipment == "Smelter")
                 {
-                    OreSmelter smelter = new OreSmelter("Ore Smelter");
+                    OreSmelter smelter =
+                        new OreSmelter("Ore Smelter");
 
                     MachineView smelterView = new MachineView(smelter);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     smelterView.Location = location;
 
                     mainWorkspace.Controls.Add(smelterView);
+                    ConfigureMachineView(smelterView);
                     smelterView.BringToFront();
                 }
-
                 else if (equipment == "Ore Washer")
                 {
                     OreWasher oreWasher = new OreWasher();
 
                     MachineView oreWasherView = new MachineView(oreWasher);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     oreWasherView.Location = location;
 
                     mainWorkspace.Controls.Add(oreWasherView);
+                    ConfigureMachineView(oreWasherView);
                     oreWasherView.BringToFront();
                 }
-
                 else if (equipment == "Storage")
                 {
                     Storage storage = new Storage();
 
                     MachineView storageView = new MachineView(storage);
 
-                    Point location = mainWorkspace.PointToClient(new Point(e.X, e.Y));
+                    Point location = mainWorkspace.PointToClient(
+                        new Point(e.X, e.Y)
+                    );
 
                     storageView.Location = location;
 
                     mainWorkspace.Controls.Add(storageView);
+                    ConfigureMachineView(storageView);
                     storageView.BringToFront();
                 }
-
-
             }
-
         }
-
 
         private void MachineTimer_Tick(object sender, EventArgs e)
         {
@@ -199,7 +232,7 @@ namespace PolygonTraining2
 
             foreach (OreMiner oreminer in oreMiners)
             {
-                if (oreminer.IsRunning )
+                if (oreminer.IsRunning)
                 {
                     oreminer.Update();
                 }
@@ -214,62 +247,68 @@ namespace PolygonTraining2
             {
                 furnace.Update();
             }
-
         }
 
-
-        private void OreMinerView_OutputPortClicked(object sender, EventArgs e)
+        private void MachineView_OutputPortClicked(object sender, EventArgs e)
         {
-            horizontalFirst = false; // Направление пока не выбрано
-            MachineView view = (MachineView)sender; //будет отправлять через машин вью команды
+            horizontalFirst = false;
 
-            pipeStartPoint = mainWorkspace.PointToClient( // стартовая точка
-                view.PointToScreen(view.OutputPortCenter) // добавляем точку на екран
+            MachineView view = (MachineView)sender;
+            pipeSourceView = view;
+            pipeStartPoint = mainWorkspace.PointToClient(
+                view.PointToScreen(view.OutputPortCenter)
             );
 
-            pipeCurrentPoint = pipeStartPoint; //текущая точка = стартовая
-            fixedPipePoints.Clear(); // Очищаем предыдущий маршрут
-            fixedPipePoints.Add(pipeStartPoint); // Добавляем стартовую точку
-            isDrawingPipe = true; //отрисовка после клика
-            directionSelected = false; // Сбрасываем выбор для новой трубы
+            pipeCurrentPoint = pipeStartPoint;
 
-            mainWorkspace.Capture = true; //захват активен
-            mainWorkspace.Invalidate(); //обновляем вореспейс
+            fixedPipePoints.Clear();
+            fixedPipePoints.Add(pipeStartPoint);
+
+            isDrawingPipe = true;
+            directionSelected = false;
+
+            
+            mainWorkspace.Invalidate();
         }
 
         private void MainWorkspace_MouseMove(object sender, MouseEventArgs e)
         {
             if (!isDrawingPipe) return;
 
-            // Определяем расстояние от стартового порта
             int dx = Math.Abs(e.X - pipeStartPoint.X);
             int dy = Math.Abs(e.Y - pipeStartPoint.Y);
 
-            // Проверяем, находится ли курсор возле порта
             if (dx <= 14 && dy <= 14)
             {
                 directionSelected = false;
             }
             else if (!directionSelected)
             {
-                // Выбираем новое направление при выходе из зоны
                 horizontalFirst = dx >= dy;
                 directionSelected = true;
             }
 
-            // Обновляем положение курсора
             pipeCurrentPoint = e.Location;
 
             mainWorkspace.Invalidate();
         }
 
-        
-
         private void MainWorkspace_Paint(object sender, PaintEventArgs e)
         {
             using (Pen pipePen = new Pen(Color.Black, 3))
             {
-                // Рисуем зафиксированные участки
+
+                foreach (List<Point> pipe in completedPipes)
+                {
+                    for (int i = 1; i < pipe.Count; i++)
+                    {
+                        e.Graphics.DrawLine(
+                            pipePen,
+                            pipe[i - 1],
+                            pipe[i]
+                        );
+                    }
+                }
                 for (int i = 1; i < fixedPipePoints.Count; i++)
                 {
                     e.Graphics.DrawLine(
@@ -281,39 +320,33 @@ namespace PolygonTraining2
 
                 if (!isDrawingPipe) return;
 
-                // Вычисляем подвижный угол
                 Point bendPoint = horizontalFirst
                     ? new Point(pipeCurrentPoint.X, pipeStartPoint.Y)
                     : new Point(pipeStartPoint.X, pipeCurrentPoint.Y);
 
-                // Рисуем подвижный участок
                 e.Graphics.DrawLine(pipePen, pipeStartPoint, bendPoint);
                 e.Graphics.DrawLine(pipePen, bendPoint, pipeCurrentPoint);
             }
         }
 
-
         private void MainWorkspace_MouseDown(object sender, MouseEventArgs e)
         {
             if (!isDrawingPipe || e.Button != MouseButtons.Left) return;
 
-            pipeCurrentPoint = e.Location; // Точка клика
+            pipeCurrentPoint = e.Location;
 
             if (!directionSelected || pipeCurrentPoint == pipeStartPoint)
                 return;
 
-            // Вычисляем угол текущего участка
             Point bendPoint = horizontalFirst
                 ? new Point(pipeCurrentPoint.X, pipeStartPoint.Y)
                 : new Point(pipeStartPoint.X, pipeCurrentPoint.Y);
 
-            // Сохраняем угол и конец участка
             if (bendPoint != fixedPipePoints[fixedPipePoints.Count - 1])
                 fixedPipePoints.Add(bendPoint);
 
             fixedPipePoints.Add(pipeCurrentPoint);
 
-            // Начинаем следующий участок
             pipeStartPoint = pipeCurrentPoint;
             pipeCurrentPoint = pipeStartPoint;
 
@@ -323,15 +356,56 @@ namespace PolygonTraining2
             mainWorkspace.Invalidate();
         }
 
-        private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
+        private void ConfigureMachineView(MachineView view)
         {
-
+            view.OutputPortClicked += MachineView_OutputPortClicked;
+            view.InputPortClicked += MachineView_InputPortClicked;
+            
         }
 
 
+        private void MachineView_InputPortClicked(object sender, EventArgs e)
+        {
+            if (!isDrawingPipe)
+                return;
 
+            MachineView targetView = (MachineView)sender;
+
+            // Запрещаем соединение машины с самой собой
+            if (targetView == pipeSourceView)
+                return;
+
+            Point targetPoint = mainWorkspace.PointToClient(
+                targetView.PointToScreen(targetView.InputPortCenter)
+            );
+
+            int dx = Math.Abs(targetPoint.X - pipeStartPoint.X);
+            int dy = Math.Abs(targetPoint.Y - pipeStartPoint.Y);
+
+            horizontalFirst = dx >= dy;
+
+            Point bendPoint = horizontalFirst
+                ? new Point(targetPoint.X, pipeStartPoint.Y)
+                : new Point(pipeStartPoint.X, targetPoint.Y);
+
+            if (bendPoint != fixedPipePoints[fixedPipePoints.Count - 1])
+                fixedPipePoints.Add(bendPoint);
+
+            fixedPipePoints.Add(targetPoint);
+
+            completedPipes.Add(new List<Point>(fixedPipePoints));
+
+            fixedPipePoints.Clear();
+
+            isDrawingPipe = false;
+            directionSelected = false;
+            pipeSourceView = null;
+
+            mainWorkspace.Invalidate();
+        }
+
+        private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+        }
     }
 }
-
-
-//checkpoint65
