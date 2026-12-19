@@ -379,14 +379,29 @@ namespace PolygonTraining2
                 targetView.PointToScreen(targetView.InputPortCenter)
             );
 
-            Point bendPoint = new Point(
-    targetPoint.X,
-    pipeStartPoint.Y
+            Point lastPoint = fixedPipePoints[fixedPipePoints.Count - 1];
+
+            // Точка перед входным портом
+            int entryOffset = 24;
+
+            Point entryPoint = new Point(
+                targetPoint.X - entryOffset,
+                targetPoint.Y
             );
 
-            if (bendPoint != fixedPipePoints[fixedPipePoints.Count - 1])
+            // Вертикальный участок до уровня входного порта
+            Point bendPoint = new Point(
+                entryPoint.X,
+                lastPoint.Y
+            );
+
+            if (bendPoint != lastPoint)
                 fixedPipePoints.Add(bendPoint);
 
+            if (entryPoint != bendPoint)
+                fixedPipePoints.Add(entryPoint);
+
+            // Горизонтальный вход в порт
             fixedPipePoints.Add(targetPoint);
 
             completedPipes.Add(new List<Point>(fixedPipePoints));
@@ -406,4 +421,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c67
+//checkpoint c68
