@@ -32,8 +32,33 @@ namespace PolygonTraining2
             new System.Windows.Forms.Timer();
 
         private List<Point> fixedPipePoints = new List<Point>();
-        private List<List<Point>> completedPipes = new List<List<Point>>();
+        private List<PipeConnection> completedPipes =
+    new List<PipeConnection>();
         private MachineView pipeSourceView;
+
+        private class PipeConnection
+        {
+            public MachineView SourceView { get; }
+            public MachineView TargetView { get; }
+            public List<Point> Points { get; }
+
+            public Point SourcePortPosition { get; set; }
+            public Point TargetPortPosition { get; set; }
+
+            public PipeConnection(
+                MachineView sourceView,
+                MachineView targetView,
+                List<Point> points,
+                Point sourcePortPosition,
+                Point targetPortPosition)
+            {
+                SourceView = sourceView;
+                TargetView = targetView;
+                Points = points;
+                SourcePortPosition = sourcePortPosition;
+                TargetPortPosition = targetPortPosition;
+            }
+        }
 
 
         public mainForm()
@@ -298,14 +323,14 @@ namespace PolygonTraining2
             using (Pen pipePen = new Pen(Color.Black, 3))
             {
 
-                foreach (List<Point> pipe in completedPipes)
+                foreach (PipeConnection pipe in completedPipes)
                 {
-                    for (int i = 1; i < pipe.Count; i++)
+                    for (int i = 1; i < pipe.Points.Count; i++)
                     {
                         e.Graphics.DrawLine(
                             pipePen,
-                            pipe[i - 1],
-                            pipe[i]
+                            pipe.Points[i - 1],
+                            pipe.Points[i]
                         );
                     }
                 }
@@ -360,9 +385,89 @@ namespace PolygonTraining2
         {
             view.OutputPortClicked += MachineView_OutputPortClicked;
             view.InputPortClicked += MachineView_InputPortClicked;
-            
+            view.LocationChanged += MachineView_LocationChanged;
         }
 
+        private Point GetPortPosition(MachineView view, bool isOutput)
+        {
+            Point portCenter = isOutput
+                ? view.OutputPortCenter
+                : view.InputPortCenter;
+
+            return mainWorkspace.PointToClient(
+                view.PointToScreen(portCenter)
+            );
+        }
+
+        private void MachineView_LocationChanged(object sender, EventArgs e)
+        {
+            MachineView movedView = (MachineView)sender;
+
+            foreach (PipeConnection pipe in completedPipes)
+            {
+                if (pipe.SourceView == movedView)
+                    UpdatePipeSource(pipe);
+
+                if (pipe.TargetView == movedView)
+                    UpdatePipeTarget(pipe);
+            }
+
+            mainWorkspace.Invalidate();
+        }
+
+        private void UpdatePipeSource(PipeConnection pipe)
+        {
+            List<Point> points = pipe.Points;
+
+            if (points.Count < 2)
+                return;
+
+            Point oldPosition = pipe.SourcePortPosition;
+            Point newPosition = GetPortPosition(pipe.SourceView, true);
+
+            Point nextPoint = points[1];
+
+            if (oldPosition.Y == nextPoint.Y)
+            {
+                points[1] = new Point(nextPoint.X, newPosition.Y);
+            }
+            else if (oldPosition.X == nextPoint.X)
+            {
+                points[1] = new Point(newPosition.X, nextPoint.Y);
+            }
+
+            points[0] = newPosition;
+            pipe.SourcePortPosition = newPosition;
+        }
+
+        private void UpdatePipeTarget(PipeConnection pipe)
+        {
+            List<Point> points = pipe.Points;
+
+            if (points.Count < 2)
+                return;
+
+            int lastIndex = points.Count - 1;
+
+            Point oldPosition = pipe.TargetPortPosition;
+            Point newPosition = GetPortPosition(pipe.TargetView, false);
+
+            Point previousPoint = points[lastIndex - 1];
+
+            if (previousPoint.Y == oldPosition.Y)
+            {
+                points[lastIndex - 1] =
+                    new Point(previousPoint.X, newPosition.Y);
+            }
+            else if (previousPoint.X == oldPosition.X)
+            {
+                points[lastIndex - 1] =
+                    new Point(newPosition.X, previousPoint.Y);
+            }
+
+            points[lastIndex] = newPosition;
+            pipe.TargetPortPosition = newPosition;
+        }
 
         private void MachineView_InputPortClicked(object sender, EventArgs e)
         {
@@ -415,7 +520,13 @@ namespace PolygonTraining2
             if (targetPoint != entryPoint)
                 fixedPipePoints.Add(targetPoint);
 
-            completedPipes.Add(new List<Point>(fixedPipePoints));
+            completedPipes.Add(new PipeConnection(
+    pipeSourceView,
+    targetView,
+    new List<Point>(fixedPipePoints),
+    fixedPipePoints[0],
+    targetPoint
+            ));
 
             fixedPipePoints.Clear();
 
@@ -432,4 +543,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c69
+//checkpoint c70
