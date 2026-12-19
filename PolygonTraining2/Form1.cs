@@ -40,10 +40,15 @@ namespace PolygonTraining2
         {
             public MachineView SourceView { get; }
             public MachineView TargetView { get; }
+
+            // Текущие координаты трубы
             public List<Point> Points { get; }
 
-            public Point SourcePortPosition { get; set; }
-            public Point TargetPortPosition { get; set; }
+            // Исходная форма трубы, не изменяется при перемещении
+            public List<Point> OriginalPoints { get; }
+
+            public Point SourcePortPosition { get; }
+            public Point TargetPortPosition { get; }
 
             public PipeConnection(
                 MachineView sourceView,
@@ -54,7 +59,10 @@ namespace PolygonTraining2
             {
                 SourceView = sourceView;
                 TargetView = targetView;
-                Points = points;
+
+                Points = new List<Point>(points);
+                OriginalPoints = new List<Point>(points);
+
                 SourcePortPosition = sourcePortPosition;
                 TargetPortPosition = targetPortPosition;
             }
@@ -405,68 +413,127 @@ namespace PolygonTraining2
 
             foreach (PipeConnection pipe in completedPipes)
             {
-                if (pipe.SourceView == movedView)
-                    UpdatePipeSource(pipe);
-
-                if (pipe.TargetView == movedView)
-                    UpdatePipeTarget(pipe);
+                if (pipe.SourceView == movedView ||
+                    pipe.TargetView == movedView)
+                {
+                    UpdatePipeConnection(pipe);
+                }
             }
 
             mainWorkspace.Invalidate();
         }
 
-        private void UpdatePipeSource(PipeConnection pipe)
+        private void UpdatePipeConnection(PipeConnection pipe)
         {
+            List<Point> original = pipe.OriginalPoints;
             List<Point> points = pipe.Points;
 
-            if (points.Count < 2)
+            if (original.Count < 2)
                 return;
 
-            Point oldPosition = pipe.SourcePortPosition;
-            Point newPosition = GetPortPosition(pipe.SourceView, true);
+            Point newSource = GetPortPosition(pipe.SourceView, true);
+            Point newTarget = GetPortPosition(pipe.TargetView, false);
 
-            Point nextPoint = points[1];
+            int sourceDeltaX =
+                newSource.X - pipe.SourcePortPosition.X;
 
-            if (oldPosition.Y == nextPoint.Y)
+            int sourceDeltaY =
+                newSource.Y - pipe.SourcePortPosition.Y;
+
+            int targetDeltaX =
+                newTarget.X - pipe.TargetPortPosition.X;
+
+            int targetDeltaY =
+                newTarget.Y - pipe.TargetPortPosition.Y;
+
+            int totalHorizontal = 0;
+            int totalVertical = 0;
+
+            for (int i = 1; i < original.Count; i++)
             {
-                points[1] = new Point(nextPoint.X, newPosition.Y);
+                totalHorizontal += Math.Abs(
+                    original[i].X - original[i - 1].X
+                );
+
+                totalVertical += Math.Abs(
+                    original[i].Y - original[i - 1].Y
+                );
             }
-            else if (oldPosition.X == nextPoint.X)
+
+            // Если исходная труба была горизонтальной,
+            // но машины оказались на разной высоте
+            if (totalVertical == 0 &&
+                newSource.Y != newTarget.Y)
             {
-                points[1] = new Point(newPosition.X, nextPoint.Y);
-            }
+                int middleX =
+                    newSource.X + (newTarget.X - newSource.X) / 2;
 
-            points[0] = newPosition;
-            pipe.SourcePortPosition = newPosition;
-        }
+                points.Clear();
+                points.Add(newSource);
+                points.Add(new Point(middleX, newSource.Y));
+                points.Add(new Point(middleX, newTarget.Y));
+                points.Add(newTarget);
 
-        private void UpdatePipeTarget(PipeConnection pipe)
-        {
-            List<Point> points = pipe.Points;
-
-            if (points.Count < 2)
                 return;
-
-            int lastIndex = points.Count - 1;
-
-            Point oldPosition = pipe.TargetPortPosition;
-            Point newPosition = GetPortPosition(pipe.TargetView, false);
-
-            Point previousPoint = points[lastIndex - 1];
-
-            if (previousPoint.Y == oldPosition.Y)
-            {
-                points[lastIndex - 1] =
-                    new Point(previousPoint.X, newPosition.Y);
-            }
-            else if (previousPoint.X == oldPosition.X)
-            {
-                points[lastIndex - 1] =
-                    new Point(newPosition.X, previousPoint.Y);
             }
 
-            points[lastIndex] = newPosition;
-            pipe.TargetPortPosition = newPosition;
+            // Если исходная труба была вертикальной,
+            // но машины оказались на разной координате X
+            if (totalHorizontal == 0 &&
+                newSource.X != newTarget.X)
+            {
+                int middleY =
+                    newSource.Y + (newTarget.Y - newSource.Y) / 2;
+
+                points.Clear();
+                points.Add(newSource);
+                points.Add(new Point(newSource.X, middleY));
+                points.Add(new Point(newTarget.X, middleY));
+                points.Add(newTarget);
+
+                return;
+            }
+
+            int horizontalProgress = 0;
+            int verticalProgress = 0;
+
+            points[0] = newSource;
+
+            for (int i = 1; i < original.Count - 1; i++)
+            {
+                horizontalProgress += Math.Abs(
+                    original[i].X - original[i - 1].X
+                );
+
+                verticalProgress += Math.Abs(
+                    original[i].Y - original[i - 1].Y
+                );
+
+                double horizontalRatio = totalHorizontal == 0
+                    ? 0
+                    : (double)horizontalProgress / totalHorizontal;
+
+                double verticalRatio = totalVertical == 0
+                    ? 0
+                    : (double)verticalProgress / totalVertical;
+
+                int offsetX = (int)Math.Round(
+                    sourceDeltaX +
+                    (targetDeltaX - sourceDeltaX) * horizontalRatio
+                );
+
+                int offsetY = (int)Math.Round(
+                    sourceDeltaY +
+                    (targetDeltaY - sourceDeltaY) * verticalRatio
+                );
+
+                points[i] = new Point(
+                    original[i].X + offsetX,
+                    original[i].Y + offsetY
+                );
+            }
+
+            points[points.Count - 1] = newTarget;
         }
 
         private void MachineView_InputPortClicked(object sender, EventArgs e)
@@ -543,4 +610,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c70
+//checkpoint c71
