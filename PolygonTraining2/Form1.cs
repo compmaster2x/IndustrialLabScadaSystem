@@ -381,28 +381,39 @@ namespace PolygonTraining2
 
             Point lastPoint = fixedPipePoints[fixedPipePoints.Count - 1];
 
-            // Точка перед входным портом
-            int entryOffset = 24;
+            // Стандартная точка входа — за 24 пикселя до порта
+            int entryX = targetPoint.X - 24;
 
-            Point entryPoint = new Point(
-                targetPoint.X - entryOffset,
-                targetPoint.Y
-            );
+            // Проверяем направление последнего сегмента
+            if (fixedPipePoints.Count >= 2)
+            {
+                Point previousPoint = fixedPipePoints[fixedPipePoints.Count - 2];
 
-            // Вертикальный участок до уровня входного порта
-            Point bendPoint = new Point(
-                entryPoint.X,
-                lastPoint.Y
-            );
+                bool lastSegmentVertical = previousPoint.X == lastPoint.X;
 
-            if (bendPoint != lastPoint)
-                fixedPipePoints.Add(bendPoint);
+                // Если вертикальный участок уже левее точки входа,
+                // продолжаем его без дополнительного поворота
+                if (lastSegmentVertical && lastPoint.X <= entryX)
+                {
+                    entryX = lastPoint.X;
+                }
+            }
 
-            if (entryPoint != bendPoint)
+            // Подводим трубу к точке входа
+            Point approachPoint = new Point(entryX, lastPoint.Y);
+
+            if (approachPoint != lastPoint)
+                fixedPipePoints.Add(approachPoint);
+
+            // Выравниваемся по высоте входного порта
+            Point entryPoint = new Point(entryX, targetPoint.Y);
+
+            if (entryPoint != approachPoint)
                 fixedPipePoints.Add(entryPoint);
 
-            // Горизонтальный вход в порт
-            fixedPipePoints.Add(targetPoint);
+            // Последний участок всегда горизонтальный
+            if (targetPoint != entryPoint)
+                fixedPipePoints.Add(targetPoint);
 
             completedPipes.Add(new List<Point>(fixedPipePoints));
 
@@ -421,4 +432,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c68
+//checkpoint c69
