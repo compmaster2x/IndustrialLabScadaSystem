@@ -35,6 +35,10 @@ namespace PolygonTraining2
         private List<PipeConnection> completedPipes =
     new List<PipeConnection>();
         private MachineView pipeSourceView;
+        private PipeConnection draggedPipe;
+        private int draggedPipeStartIndex = -1;
+        private int draggedPipeEndIndex = -1;
+        private Point lastPipeDragPoint;
 
         private class PipeConnection
         {
@@ -47,8 +51,8 @@ namespace PolygonTraining2
             // Исходная форма трубы, не изменяется при перемещении
             public List<Point> OriginalPoints { get; }
 
-            public Point SourcePortPosition { get; }
-            public Point TargetPortPosition { get; }
+            public Point SourcePortPosition { get; set; }
+            public Point TargetPortPosition { get; set; }
 
             public PipeConnection(
                 MachineView sourceView,
@@ -80,6 +84,7 @@ namespace PolygonTraining2
             mainWorkspace.Paint += MainWorkspace_Paint;
             mainWorkspace.MouseMove += MainWorkspace_MouseMove;
             mainWorkspace.MouseDown += MainWorkspace_MouseDown;
+            mainWorkspace.MouseUp += MainWorkspace_MouseUp;
         }
 
         private void equipmentList_MouseDown(object sender, MouseEventArgs e)
@@ -306,6 +311,12 @@ namespace PolygonTraining2
 
         private void MainWorkspace_MouseMove(object sender, MouseEventArgs e)
         {
+            if (draggedPipe != null)
+            {
+                MovePipeSegment(e.Location);
+                return;
+            }
+
             if (!isDrawingPipe) return;
 
             int dx = Math.Abs(e.X - pipeStartPoint.X);
@@ -328,7 +339,7 @@ namespace PolygonTraining2
 
         private void MainWorkspace_Paint(object sender, PaintEventArgs e)
         {
-            using (Pen pipePen = new Pen(Color.Black, 3))
+            using (Pen pipePen = new Pen(Color.Black, 10))
             {
 
                 foreach (PipeConnection pipe in completedPipes)
@@ -364,7 +375,13 @@ namespace PolygonTraining2
 
         private void MainWorkspace_MouseDown(object sender, MouseEventArgs e)
         {
-            if (!isDrawingPipe || e.Button != MouseButtons.Left) return;
+            if (e.Button != MouseButtons.Left) return;
+
+            if (!isDrawingPipe)
+            {
+                TryStartPipeSegmentDrag(e.Location);
+                return;
+            }
 
             pipeCurrentPoint = e.Location;
 
@@ -389,12 +406,235 @@ namespace PolygonTraining2
             mainWorkspace.Invalidate();
         }
 
+        private bool TryStartPipeSegmentDrag(Point location)
+        {
+            PipeConnection selectedPipe = null;
+            int selectedIndex = -1;
+
+            int bestDistanceSquared = 12 * 12;
+
+            foreach (PipeConnection pipe in completedPipes)
+            {
+                List<Point> points = pipe.Points;
+
+                for (int i = 2; i < points.Count - 1; i++)
+                {
+                    Point a = points[i - 1];
+                    Point b = points[i];
+
+                    long distanceSquared;
+
+                    if (a.Y == b.Y)
+                    {
+                        int nearestX = Math.Max(
+                            Math.Min(a.X, b.X),
+                            Math.Min(location.X, Math.Max(a.X, b.X))
+                        );
+
+                        long dx = location.X - nearestX;
+                        long dy = location.Y - a.Y;
+
+                        distanceSquared = dx * dx + dy * dy;
+                    }
+                    else if (a.X == b.X)
+                    {
+                        int nearestY = Math.Max(
+                            Math.Min(a.Y, b.Y),
+                            Math.Min(location.Y, Math.Max(a.Y, b.Y))
+                        );
+
+                        long dx = location.X - a.X;
+                        long dy = location.Y - nearestY;
+
+                        distanceSquared = dx * dx + dy * dy;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+
+                    if (distanceSquared <= bestDistanceSquared)
+                    {
+                        bestDistanceSquared = (int)distanceSquared;
+                        selectedPipe = pipe;
+                        selectedIndex = i;
+                    }
+                }
+            }
+
+            if (selectedPipe == null)
+                return false;
+
+            List<Point> selectedPoints = selectedPipe.Points;
+
+            bool horizontal =
+                selectedPoints[selectedIndex - 1].Y ==
+                selectedPoints[selectedIndex].Y;
+
+            int startIndex = selectedIndex;
+            int endIndex = selectedIndex;
+
+            // Ищем начало всей прямой линии
+            while (startIndex > 1)
+            {
+                Point a = selectedPoints[startIndex - 2];
+                Point b = selectedPoints[startIndex - 1];
+
+                bool sameDirection = horizontal
+                    ? a.Y == b.Y
+                    : a.X == b.X;
+
+                if (!sameDirection)
+                    break;
+
+                startIndex--;
+            }
+
+            // Ищем конец всей прямой линии
+            while (endIndex < selectedPoints.Count - 1)
+            {
+                Point a = selectedPoints[endIndex];
+                Point b = selectedPoints[endIndex + 1];
+
+                bool sameDirection = horizontal
+                    ? a.Y == b.Y
+                    : a.X == b.X;
+
+                if (!sameDirection)
+                    break;
+
+                endIndex++;
+            }
+
+            // Не разрешаем двигать участок, доходящий до порта машины
+            if (startIndex <= 1 || endIndex >= selectedPoints.Count - 1)
+                return false;
+
+            selectedPipe.OriginalPoints.Clear();
+            selectedPipe.OriginalPoints.AddRange(selectedPipe.Points);
+
+            selectedPipe.SourcePortPosition =
+                GetPortPosition(selectedPipe.SourceView, true);
+
+            selectedPipe.TargetPortPosition =
+                GetPortPosition(selectedPipe.TargetView, false);
+
+            draggedPipe = selectedPipe;
+            draggedPipeStartIndex = startIndex;
+            draggedPipeEndIndex = endIndex;
+            lastPipeDragPoint = location;
+
+            return true;
+        }
+
+        private void MovePipeSegment(Point location)
+        {
+            List<Point> points = draggedPipe.Points;
+            List<Point> original = draggedPipe.OriginalPoints;
+
+            int firstPoint = draggedPipeStartIndex - 1;
+            int lastPoint = draggedPipeEndIndex;
+
+            Point a = points[firstPoint];
+            Point b = points[firstPoint + 1];
+
+            if (a.Y == b.Y)
+            {
+                // Двигаем всю горизонтальную линию
+                int requestedY = a.Y + location.Y - lastPipeDragPoint.Y;
+
+                int newY = ClampPipeSegmentPosition(
+                    a.Y,
+                    points[firstPoint - 1].Y,
+                    points[lastPoint + 1].Y,
+                    requestedY
+                );
+
+                int delta = newY - a.Y;
+
+                for (int i = firstPoint; i <= lastPoint; i++)
+                {
+                    points[i] = new Point(points[i].X, newY);
+
+                    original[i] = new Point(
+                        original[i].X,
+                        original[i].Y + delta
+                    );
+                }
+            }
+            else
+            {
+                // Двигаем всю вертикальную линию
+                int requestedX = a.X + location.X - lastPipeDragPoint.X;
+
+                int newX = ClampPipeSegmentPosition(
+                    a.X,
+                    points[firstPoint - 1].X,
+                    points[lastPoint + 1].X,
+                    requestedX
+                );
+
+                int delta = newX - a.X;
+
+                for (int i = firstPoint; i <= lastPoint; i++)
+                {
+                    points[i] = new Point(newX, points[i].Y);
+
+                    original[i] = new Point(
+                        original[i].X + delta,
+                        original[i].Y
+                    );
+                }
+            }
+
+            lastPipeDragPoint = location;
+
+            mainWorkspace.Invalidate();
+        }
+
+        private int ClampPipeSegmentPosition(
+    int current,
+    int firstAnchor,
+    int secondAnchor,
+    int requested)
+        {
+            int min = int.MinValue;
+            int max = int.MaxValue;
+
+            if (current > firstAnchor)
+                min = Math.Max(min, firstAnchor + 1);
+            else if (current < firstAnchor)
+                max = Math.Min(max, firstAnchor - 1);
+
+            if (current > secondAnchor)
+                min = Math.Max(min, secondAnchor + 1);
+            else if (current < secondAnchor)
+                max = Math.Min(max, secondAnchor - 1);
+
+            if (min > max)
+                return current;
+
+            return Math.Max(min, Math.Min(max, requested));
+        }
+
+        private void MainWorkspace_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            draggedPipe = null;
+            draggedPipeStartIndex = -1;
+            draggedPipeEndIndex = -1;
+        }
+
         private void ConfigureMachineView(MachineView view)
         {
             view.OutputPortClicked += MachineView_OutputPortClicked;
             view.InputPortClicked += MachineView_InputPortClicked;
             view.LocationChanged += MachineView_LocationChanged;
         }
+
+        
 
         private Point GetPortPosition(MachineView view, bool isOutput)
         {
@@ -610,4 +850,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c71
+//checkpoint c72
