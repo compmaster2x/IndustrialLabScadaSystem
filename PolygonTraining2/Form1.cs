@@ -77,7 +77,8 @@ namespace PolygonTraining2
         public mainForm()
         {
             InitializeComponent();
-
+            KeyPreview = true;
+            KeyDown += MainForm_KeyDown;
             machineTimer.Interval = 1000;
             machineTimer.Tick += MachineTimer_Tick;
             machineTimer.Start();
@@ -86,6 +87,29 @@ namespace PolygonTraining2
             mainWorkspace.MouseMove += MainWorkspace_MouseMove;
             mainWorkspace.MouseDown += MainWorkspace_MouseDown;
             mainWorkspace.MouseUp += MainWorkspace_MouseUp;
+        }
+
+        // Отмена текущей прокладки трубы по Q
+        private void MainForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Q || !isDrawingPipe)
+                return;
+
+            // Прерываем прокладку и очищаем временные точки
+            isDrawingPipe = false;
+            directionSelected = false;
+            horizontalFirst = false;
+
+            fixedPipePoints.Clear();
+
+            // Сбрасываем выбранную исходную машину
+            pipeSourceView = null;
+
+            // Обновляем рабочую область
+            mainWorkspace.Invalidate();
+
+            e.Handled = true;
+            e.SuppressKeyPress = true;
         }
 
         private void equipmentList_MouseDown(object sender, MouseEventArgs e)
@@ -916,4 +940,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c73
+//checkpoint c75
