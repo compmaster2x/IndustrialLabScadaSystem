@@ -39,6 +39,7 @@ namespace PolygonTraining2
         private int draggedPipeStartIndex = -1;
         private int draggedPipeEndIndex = -1;
         private Point lastPipeDragPoint;
+        private int draggedPipeStartCoordinate;
 
         private class PipeConnection
         {
@@ -311,6 +312,9 @@ namespace PolygonTraining2
 
         private void MainWorkspace_MouseMove(object sender, MouseEventArgs e)
         {
+
+            
+
             if (draggedPipe != null)
             {
                 MovePipeSegment(e.Location);
@@ -510,6 +514,10 @@ namespace PolygonTraining2
             if (startIndex <= 1 || endIndex >= selectedPoints.Count - 1)
                 return false;
 
+            // Запоминаем исходную координату линии для ограничения перемещения
+            draggedPipeStartCoordinate = horizontal
+                ? selectedPoints[startIndex - 1].Y
+                : selectedPoints[startIndex - 1].X;
             selectedPipe.OriginalPoints.Clear();
             selectedPipe.OriginalPoints.AddRange(selectedPipe.Points);
 
@@ -544,7 +552,7 @@ namespace PolygonTraining2
                 int requestedY = a.Y + location.Y - lastPipeDragPoint.Y;
 
                 int newY = ClampPipeSegmentPosition(
-                    a.Y,
+                    draggedPipeStartCoordinate,
                     points[firstPoint - 1].Y,
                     points[lastPoint + 1].Y,
                     requestedY
@@ -568,7 +576,7 @@ namespace PolygonTraining2
                 int requestedX = a.X + location.X - lastPipeDragPoint.X;
 
                 int newX = ClampPipeSegmentPosition(
-                    a.X,
+                    draggedPipeStartCoordinate,
                     points[firstPoint - 1].X,
                     points[lastPoint + 1].X,
                     requestedX
@@ -593,7 +601,7 @@ namespace PolygonTraining2
         }
 
         private int ClampPipeSegmentPosition(
-    int current,
+    int startPosition,
     int firstAnchor,
     int secondAnchor,
     int requested)
@@ -601,19 +609,22 @@ namespace PolygonTraining2
             int min = int.MinValue;
             int max = int.MaxValue;
 
-            if (current > firstAnchor)
-                min = Math.Max(min, firstAnchor + 1);
-            else if (current < firstAnchor)
-                max = Math.Min(max, firstAnchor - 1);
+            // Сохраняем исходное направление относительно первой точки
+            if (startPosition > firstAnchor)
+                min = Math.Max(min, firstAnchor);
+            else if (startPosition < firstAnchor)
+                max = Math.Min(max, firstAnchor);
 
-            if (current > secondAnchor)
-                min = Math.Max(min, secondAnchor + 1);
-            else if (current < secondAnchor)
-                max = Math.Min(max, secondAnchor - 1);
+            // Сохраняем исходное направление относительно второй точки
+            if (startPosition > secondAnchor)
+                min = Math.Max(min, secondAnchor);
+            else if (startPosition < secondAnchor)
+                max = Math.Min(max, secondAnchor);
 
             if (min > max)
-                return current;
+                return startPosition;
 
+            // Теперь разрешено точно совпасть с координатой соседней точки
             return Math.Max(min, Math.Min(max, requested));
         }
 
@@ -622,6 +633,14 @@ namespace PolygonTraining2
             if (e.Button != MouseButtons.Left)
                 return;
 
+            // Объединяем прямые участки после завершения перемещения
+            if (draggedPipe != null)
+            {
+                NormalizePipePoints(draggedPipe);
+                mainWorkspace.Invalidate();
+            }
+
+            // Сбрасываем состояние перетаскивания
             draggedPipe = null;
             draggedPipeStartIndex = -1;
             draggedPipeEndIndex = -1;
@@ -844,10 +863,57 @@ namespace PolygonTraining2
             mainWorkspace.Invalidate();
         }
 
+
+        // Удаляет нулевые сегменты и объединяет прямые участки трубы
+        private void NormalizePipePoints(PipeConnection pipe)
+        {
+            List<Point> points = pipe.Points;
+
+            for (int i = 1; i < points.Count - 1;)
+            {
+                Point previous = points[i - 1];
+                Point current = points[i];
+                Point next = points[i + 1];
+
+                // Проверяем наличие нулевого сегмента
+                bool duplicate =
+                    current == previous ||
+                    current == next;
+
+                // Проверяем, продолжают ли три точки одну горизонтальную линию
+                bool horizontal =
+                    previous.Y == current.Y &&
+                    current.Y == next.Y &&
+                    current.X >= Math.Min(previous.X, next.X) &&
+                    current.X <= Math.Max(previous.X, next.X);
+
+                // Проверяем, продолжают ли три точки одну вертикальную линию
+                bool vertical =
+                    previous.X == current.X &&
+                    current.X == next.X &&
+                    current.Y >= Math.Min(previous.Y, next.Y) &&
+                    current.Y <= Math.Max(previous.Y, next.Y);
+
+                // Удаляем лишнюю точку, сохраняя крайние точки линии
+                if (duplicate || horizontal || vertical)
+                {
+                    points.RemoveAt(i);
+                }
+                else
+                {
+                    i++;
+                }
+            }
+
+            // Обновляем исходную геометрию после объединения
+            pipe.OriginalPoints.Clear();
+            pipe.OriginalPoints.AddRange(points);
+        }
+
         private void equipmentList_SelectedIndexChanged(object sender, EventArgs e)
         {
         }
     }
 }
 
-//checkpoint c72
+//checkpoint c73
