@@ -41,6 +41,44 @@ namespace IndustrialLab.Machines
         // Состояние машины
         public bool IsRunning { get; private set; }
 
+        private OreWasher transferTarget;
+        private int transferElapsed;
+
+        public bool IsTransferring { get; private set; }
+
+        public void StartTransfer(OreWasher washer)
+        {
+            if (!IsRunning || washer == null)
+                return;
+
+            transferTarget = washer;
+            transferElapsed = 0;
+            IsTransferring = true;
+        }
+
+        public void StopTransfer()
+        {
+            IsTransferring = false;
+            transferTarget = null;
+            transferElapsed = 0;
+        }
+
+        public void UpdateTransfer()
+        {
+            if (!IsTransferring || transferTarget == null)
+                return;
+
+            transferElapsed++;
+
+            if (transferElapsed >= 2)
+            {
+                transferElapsed = 0;
+
+                if (TryRemoveIron())
+                    transferTarget.AddRawOre(1);
+            }
+        }
+
         public OreMiner() : base("Ore Miner") { }
 
         public void StartMining()
@@ -53,6 +91,7 @@ namespace IndustrialLab.Machines
         public void StopMining()
         {
             IsRunning = false;
+            StopTransfer();
         }
 
         public void Update()
@@ -122,6 +161,15 @@ namespace IndustrialLab.Machines
         {
             if (!IronStorageFull)
                 IronStorage++;
+        }
+
+        public bool TryRemoveIron()
+        {
+            if (IronStorage <= 0)
+                return false;
+
+            IronStorage--;
+            return true;
         }
 
         private void AddCopper()

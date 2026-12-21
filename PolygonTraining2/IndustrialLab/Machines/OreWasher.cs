@@ -18,7 +18,7 @@ namespace IndustrialLab.Machines
 
         public event Action<int> ProgressChanged;
         public event Action ResourcesChanged;
-
+        
 
 
         public OreWasher() : base("Ore Washer")
@@ -26,6 +26,15 @@ namespace IndustrialLab.Machines
             washTimer = new System.Windows.Forms.Timer();
             washTimer.Interval = 1000;
             washTimer.Tick += WashTimer_Tick;
+        }
+
+        public void AddRawOre(int amount)
+        {
+            if (amount <= 0)
+                return;
+
+            RawOreAmount += amount;
+            ResourcesChanged?.Invoke();
         }
 
         public bool StartWashing()

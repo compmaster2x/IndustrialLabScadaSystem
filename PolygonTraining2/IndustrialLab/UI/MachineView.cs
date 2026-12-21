@@ -20,7 +20,8 @@ namespace PolygonTraining2.IndustrialLab.UI
         private Point controlStartPoint;
         private Panel outputPort;
         private Panel inputPort;
-
+        public Machine AssociatedMachine => machine;
+        public Func<OreWasher> GetConnectedWasher { get; set; }
         public event EventHandler OutputPortClicked;
         public event EventHandler InputPortClicked;
         public MachineView()
@@ -92,7 +93,8 @@ namespace PolygonTraining2.IndustrialLab.UI
 
             else if (machine is OreMiner oreMiner)
             {
-                OreMinerWindow window = new OreMinerWindow(oreMiner);
+                OreMinerWindow window =
+    new OreMinerWindow(oreMiner, GetConnectedWasher);
                 window.Show();
             }
 

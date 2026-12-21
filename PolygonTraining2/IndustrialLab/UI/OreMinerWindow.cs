@@ -7,12 +7,21 @@ namespace PolygonTraining2.IndustrialLab.UI
     public partial class OreMinerWindow : Form
     {
         private OreMiner machine;
+        private Func<OreWasher> getConnectedWasher;
 
-
-        public OreMinerWindow(OreMiner machine)
+        public OreMinerWindow(OreMiner machine, Func<OreWasher> getConnectedWasher)
         {
             InitializeComponent();
+
             this.machine = machine;
+            this.getConnectedWasher = getConnectedWasher;
+
+            Transport.Text = machine.IsTransferring
+                ? "Stop Transfer"
+                : "Transfer";
+
+            Transport.Enabled = machine.IsRunning;
+
             lblCoal.Text = machine.CoalStorage.ToString();
             coalProgress.Maximum = 100;
 
@@ -53,6 +62,13 @@ namespace PolygonTraining2.IndustrialLab.UI
                 lblCoal.Text = machine.CoalStorage.ToString();
                 lblIron.Text = machine.IronStorage.ToString();
                 lblCopper.Text = machine.CopperStorage.ToString();
+
+                Transport.Enabled = machine.IsRunning;
+
+                Transport.Text = machine.IsTransferring
+                    ? "Stop Transfer"
+                    : "Transfer";
+
                 if (machine.OutOfFuel)
                 {
                     coalTimer.Stop();
@@ -145,11 +161,39 @@ namespace PolygonTraining2.IndustrialLab.UI
 
         private void Transport_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Посылка отправлена!", "Ore Miner",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (!machine.IsRunning)
+                return;
+
+            if (machine.IsTransferring)
+            {
+                machine.StopTransfer();
+                Transport.Text = "Transfer";
+
+                MessageBox.Show("Iron transfer stopped!");
+                return;
+            }
+
+            OreWasher washer = getConnectedWasher?.Invoke();
+
+            if (washer == null)
+            {
+                MessageBox.Show(
+                    "Connection to Ore Washer is missing!",
+                    "Ore Miner",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            machine.StartTransfer(washer);
+            Transport.Text = "Stop Transfer";
+
+            MessageBox.Show("Iron transfer started!");
         }
 
-       
+
 
 
 

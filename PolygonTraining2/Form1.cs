@@ -296,9 +296,9 @@ namespace PolygonTraining2
             foreach (OreMiner oreminer in oreMiners)
             {
                 if (oreminer.IsRunning)
-                {
                     oreminer.Update();
-                }
+
+                oreminer.UpdateTransfer();
             }
 
             foreach (Crusher crusher in crushers)
@@ -675,9 +675,23 @@ namespace PolygonTraining2
             view.OutputPortClicked += MachineView_OutputPortClicked;
             view.InputPortClicked += MachineView_InputPortClicked;
             view.LocationChanged += MachineView_LocationChanged;
+
+            view.GetConnectedWasher = () => GetConnectedWasher(view);
         }
 
-        
+        private OreWasher GetConnectedWasher(MachineView sourceView)
+        {
+            foreach (PipeConnection pipe in completedPipes)
+            {
+                if (pipe.SourceView == sourceView &&
+                    pipe.TargetView.AssociatedMachine is OreWasher washer)
+                {
+                    return washer;
+                }
+            }
+
+            return null;
+        }
 
         private Point GetPortPosition(MachineView view, bool isOutput)
         {
@@ -940,4 +954,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c75
+//checkpoint c76

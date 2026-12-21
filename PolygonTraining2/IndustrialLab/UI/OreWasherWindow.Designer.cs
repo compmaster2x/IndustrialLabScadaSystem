@@ -90,7 +90,7 @@
             // 
             // progressBarWash
             // 
-            progressBarWash.Location = new Point(84, 81);
+            progressBarWash.Location = new Point(80, 111);
             progressBarWash.Name = "progressBarWash";
             progressBarWash.Size = new Size(272, 23);
             progressBarWash.TabIndex = 1;
