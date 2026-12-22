@@ -317,6 +317,18 @@ namespace PolygonTraining2
             horizontalFirst = false;
 
             MachineView view = (MachineView)sender;
+
+            if (HasOutgoingConnection(view))
+            {
+                MessageBox.Show(
+                    "This machine's output is already connected!",
+                    "Pipe Connection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
             pipeSourceView = view;
             pipeStartPoint = mainWorkspace.PointToClient(
                 view.PointToScreen(view.OutputPortCenter)
@@ -693,6 +705,28 @@ namespace PolygonTraining2
             return null;
         }
 
+        private bool HasOutgoingConnection(MachineView view)
+        {
+            foreach (PipeConnection pipe in completedPipes)
+            {
+                if (pipe.SourceView == view)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private bool HasIncomingConnection(MachineView view)
+        {
+            foreach (PipeConnection pipe in completedPipes)
+            {
+                if (pipe.TargetView == view)
+                    return true;
+            }
+
+            return false;
+        }
+
         private Point GetPortPosition(MachineView view, bool isOutput)
         {
             Point portCenter = isOutput
@@ -840,6 +874,18 @@ namespace PolygonTraining2
 
             MachineView targetView = (MachineView)sender;
 
+            if (HasIncomingConnection(targetView))
+            {
+                MessageBox.Show(
+                    "This machine's input is already connected!",
+                    "Pipe Connection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
             // «апрещаем соединение машины с самой собой
             if (targetView == pipeSourceView)
                 return;
@@ -954,4 +1000,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c76
+//checkpoint c77
