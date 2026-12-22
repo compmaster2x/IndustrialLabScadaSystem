@@ -1,7 +1,21 @@
-﻿namespace IndustrialLab.Machines
+﻿using System.Collections.Generic;
+
+
+namespace IndustrialLab.Machines
 {
     public class Crusher : Machine
     {
+        public override IReadOnlyCollection<ResourceType> InputResources
+    => new[]
+    {
+        ResourceType.CleanIronOre
+    };
+
+        public override IReadOnlyCollection<ResourceType> OutputResources
+            => new[]
+            {
+        ResourceType.CrushedIronOre
+            };
         public int RawOre { get; set; } = 0;
         public int ProcessedOre { get; set; } = 0;
         public int ProcessingSpeed { get; set; } = 5;

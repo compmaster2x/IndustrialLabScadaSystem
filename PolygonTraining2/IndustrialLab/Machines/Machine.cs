@@ -1,4 +1,7 @@
-﻿namespace IndustrialLab.Machines
+﻿using System;
+using System.Collections.Generic;
+
+namespace IndustrialLab.Machines
 {
     public class Machine
     {
@@ -6,7 +9,11 @@
         public int ID { get; set; }
         public string Name { get; set; }
         public event EventHandler StatusChanged;
+        public virtual IReadOnlyCollection<ResourceType> InputResources
+    => Array.Empty<ResourceType>();
 
+        public virtual IReadOnlyCollection<ResourceType> OutputResources
+            => Array.Empty<ResourceType>();
         private string status;
 
         public string Status

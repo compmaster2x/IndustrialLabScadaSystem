@@ -1,12 +1,23 @@
 ﻿using System;
 using System.Windows.Forms;
-
+using System.Collections.Generic;
 
 
 namespace IndustrialLab.Machines
 {
     public class OreSmelter : Machine
     {
+        public override IReadOnlyCollection<ResourceType> InputResources
+    => new[]
+    {
+        ResourceType.CrushedIronOre
+    };
+
+        public override IReadOnlyCollection<ResourceType> OutputResources
+            => new[]
+            {
+        ResourceType.IronIngot
+            };
         public string OreType { get; set; } = "Iron Ore";
         public int OreAmount { get; set; } = 10;
         public int IngotAmount { get; set; } = 0;

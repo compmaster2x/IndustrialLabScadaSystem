@@ -1,9 +1,18 @@
 ﻿using System;
+using System.Collections.Generic;
+
 
 namespace IndustrialLab.Machines
 {
     public class OreMiner : Machine
     {
+        public override IReadOnlyCollection<ResourceType> OutputResources
+    => new[]
+    {
+        ResourceType.RawIronOre,
+        ResourceType.RawCopperOre,
+        ResourceType.Coal
+    };
         // Выбор ресурсов
         public bool MineCoal { get; set; }
         public bool MineIron { get; set; }

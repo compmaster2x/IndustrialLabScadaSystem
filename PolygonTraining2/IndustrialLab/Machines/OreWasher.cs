@@ -1,9 +1,22 @@
 ﻿using System.Windows.Forms;
+using System.Collections.Generic;
+
 
 namespace IndustrialLab.Machines
 {
     public class OreWasher : Machine
     {
+        public override IReadOnlyCollection<ResourceType> InputResources
+    => new[]
+    {
+        ResourceType.RawIronOre
+    };
+
+        public override IReadOnlyCollection<ResourceType> OutputResources
+            => new[]
+            {
+        ResourceType.CleanIronOre
+            };
         public int RawOreAmount { get; set; } = 20;
         public int CleanOreAmount { get; set; } = 0;
 
