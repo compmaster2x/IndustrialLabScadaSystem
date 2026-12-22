@@ -899,43 +899,74 @@ namespace PolygonTraining2
             // Стандартная точка входа — за 24 пикселя до порта
             int entryX = targetPoint.X - 24;
 
-            // Проверяем направление последнего сегмента
+            bool connectedOnExistingVertical = false;
+
+            // Проверяем, можно ли использовать существующий вертикальный участок
             if (fixedPipePoints.Count >= 2)
             {
-                Point previousPoint = fixedPipePoints[fixedPipePoints.Count - 2];
+                int lastIndex = fixedPipePoints.Count - 1;
+
+                Point previousPoint = fixedPipePoints[lastIndex - 1];
 
                 bool lastSegmentVertical = previousPoint.X == lastPoint.X;
 
-                // Если вертикальный участок уже левее точки входа,
-                // продолжаем его без дополнительного поворота
                 if (lastSegmentVertical && lastPoint.X <= entryX)
                 {
                     entryX = lastPoint.X;
+
+                    bool targetIntersectsLastSegment =
+                        targetPoint.Y >= Math.Min(previousPoint.Y, lastPoint.Y) &&
+                        targetPoint.Y <= Math.Max(previousPoint.Y, lastPoint.Y);
+
+                    if (targetIntersectsLastSegment)
+                    {
+                        Point shortenedPoint = new Point(
+                            lastPoint.X,
+                            targetPoint.Y
+                        );
+
+                        // Убираем лишнюю конечную точку вертикального участка
+                        if (shortenedPoint == previousPoint)
+                        {
+                            fixedPipePoints.RemoveAt(lastIndex);
+                            lastPoint = previousPoint;
+                        }
+                        else
+                        {
+                            fixedPipePoints[lastIndex] = shortenedPoint;
+                            lastPoint = shortenedPoint;
+                        }
+
+                        connectedOnExistingVertical = true;
+                    }
                 }
             }
 
-            // Подводим трубу к точке входа
-            Point approachPoint = new Point(entryX, lastPoint.Y);
+            // Если существующий вертикальный участок не подходит,
+            // прокладываем трубу обычным способом
+            if (!connectedOnExistingVertical)
+            {
+                Point approachPoint = new Point(entryX, lastPoint.Y);
 
-            if (approachPoint != lastPoint)
-                fixedPipePoints.Add(approachPoint);
+                if (approachPoint != lastPoint)
+                    fixedPipePoints.Add(approachPoint);
 
-            // Выравниваемся по высоте входного порта
-            Point entryPoint = new Point(entryX, targetPoint.Y);
+                Point entryPoint = new Point(entryX, targetPoint.Y);
 
-            if (entryPoint != approachPoint)
-                fixedPipePoints.Add(entryPoint);
+                if (entryPoint != approachPoint)
+                    fixedPipePoints.Add(entryPoint);
+            }
 
             // Последний участок всегда горизонтальный
-            if (targetPoint != entryPoint)
+            if (targetPoint != fixedPipePoints[fixedPipePoints.Count - 1])
                 fixedPipePoints.Add(targetPoint);
 
             completedPipes.Add(new PipeConnection(
-    pipeSourceView,
-    targetView,
-    new List<Point>(fixedPipePoints),
-    fixedPipePoints[0],
-    targetPoint
+                pipeSourceView,
+                targetView,
+                new List<Point>(fixedPipePoints),
+                fixedPipePoints[0],
+                targetPoint
             ));
 
             fixedPipePoints.Clear();
@@ -1000,4 +1031,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c77
+//checkpoint c78
