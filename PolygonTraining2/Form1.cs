@@ -727,6 +727,20 @@ namespace PolygonTraining2
             return false;
         }
 
+        private bool CanConnect(Machine source, Machine target)
+        {
+            foreach (ResourceType outputResource in source.OutputResources)
+            {
+                foreach (ResourceType inputResource in target.InputResources)
+                {
+                    if (outputResource == inputResource)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
         private Point GetPortPosition(MachineView view, bool isOutput)
         {
             Point portCenter = isOutput
@@ -890,6 +904,20 @@ namespace PolygonTraining2
             if (targetView == pipeSourceView)
                 return;
 
+            if (!CanConnect(
+                pipeSourceView.AssociatedMachine,
+                targetView.AssociatedMachine))
+            {
+                MessageBox.Show(
+                    "These machines cannot be connected!",
+                    "Pipe Connection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
             Point targetPoint = mainWorkspace.PointToClient(
                 targetView.PointToScreen(targetView.InputPortCenter)
             );
@@ -1031,4 +1059,4 @@ namespace PolygonTraining2
     }
 }
 
-//checkpoint c79
+//checkpoint c80
